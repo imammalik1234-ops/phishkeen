@@ -1,0 +1,19 @@
+[theme]
+primaryColor = "#00D4FF"
+backgroundColor = "#0F1419"
+secondaryBackgroundColor = "#1A1F2E"
+textColor = "#E8EAED"
+font = "sans serif"
+base = "dark"
+
+[client]
+showErrorDetails = true
+toolbarMode = "minimal"
+
+[logger]
+level = "info"
+
+[server]
+headless = true
+port = 8501
+runOnSave = true
