@@ -5,7 +5,7 @@ import joblib
 # PAGE CONFIGURATION
 # ============================================================================
 st.set_page_config(
-    page_title="PhishGuard AI - Email Security",
+    page_title="PhishKeen | Email Security",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -246,8 +246,8 @@ except FileNotFoundError as e:
 # ============================================================================
 st.markdown("""
 <div class="header-container">
-    <h1 class="header-title">🛡️ PhishGuard AI</h1>
-    <p class="header-subtitle">AI-powered phishing email detection</p>
+    <h1 class="header-title">🛡️ PhishKeen</h1>
+    <p class="header-subtitle">Machine learning analysis of email content for phishing characteristics</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -357,7 +357,7 @@ st.markdown("<br><br>", unsafe_allow_html=True)
 st.markdown("""
 <div class="info-box">
     <strong>ℹ️ Security Information:</strong><br>
-    PhishGuard AI uses machine learning to analyze email content for phishing characteristics. 
+    PhishKeen uses machine learning to analyze email content for phishing characteristics.
     Always exercise caution with suspicious emails, verify sender addresses independently, 
     and never click links or download attachments from untrusted sources.
 </div>

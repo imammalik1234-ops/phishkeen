@@ -1,5 +1,48 @@
 ﻿venv/
 __pycache__/
+.venv/
 *.pyc
 *.CSV
 *.csv
+!reports/**/*.csv
+
+# Local source material and generated email content must stay outside Git.
+/data/
+
+# Credentials, local configuration and newly generated model artifacts.
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+*.pem
+*.key
+*.pkl
+*.joblib
+.pytest_cache/
+.streamlit/secrets.toml
+*.p12
+*.pfx
+
+# Runtime state, backups and source-message material never belong in checkpoints.
+/.runtime/
+/state/
+/backups/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.sock
+*.mbox
+*.eml
+*.jsonl
+*.zip
+
+# Granular research derivatives include pseudonymous per-message metadata.
+# Keep these local; aggregate inventories and narrative qualification remain trackable.
+/reports/dataset-inspection/metadata-audit.json
+/reports/dataset-inspection/phase1-quality-review.json
+/reports/dataset-inspection/phase1-record-qualification.json
+/reports/dataset-inspection/phase1-ingestion-summary.json

@@ -1,0 +1,29 @@
+{
+    "schema_version":  1,
+    "sources":  [
+                    {
+                        "source_file":  "phishing-2024.txt",
+                        "source_sha256":  "60afa40a2757170093a2bde31ec9cda4e54d33992203ce04bfbbc86d2e5e5b99",
+                        "source_label":  "phishing",
+                        "label_provenance":  {
+                                                 "provider":  "original dataset collector",
+                                                 "methodology":  "manually classified by the original dataset collector",
+                                                 "evidence":  "Collector dataset description, as supplied by the project owner",
+                                                 "independently_verified":  false,
+                                                 "may_contain_errors":  true
+                                             }
+                    },
+                    {
+                        "source_file":  "phishing-2025.txt",
+                        "source_sha256":  "f1fa7e0fe35c9a16f36d9aa20ade7e1d3908d1d0c1d917b8c53c8aa799ec1c8f",
+                        "source_label":  "phishing",
+                        "label_provenance":  {
+                                                 "provider":  "original dataset collector",
+                                                 "methodology":  "manually classified by the original dataset collector",
+                                                 "evidence":  "Collector dataset description, as supplied by the project owner",
+                                                 "independently_verified":  false,
+                                                 "may_contain_errors":  true
+                                             }
+                    }
+                ]
+}
