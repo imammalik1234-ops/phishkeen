@@ -29,6 +29,20 @@ are retryable after interruption. Originals remain temporary unless preservation
 is explicitly requested with a separately configured duration. Unsaved work
 expires after one day; saved reports default to 30 configurable days.
 
+An explicitly selected preservation duration is frozen when the investigation is
+created. Changing settings affects future investigations; it cannot break a run
+already receiving or analyzing input, extend old originals indefinitely, or
+rewrite a historical snapshot. Reanalysis can reuse a still-available preserved
+original and creates a fresh run. An expired or missing original is rejected.
+Startup adds the internal preservation-policy table idempotently and backfills
+existing preserved objects with their earliest recorded expiration.
+
+The current database format is 1.0.0. The normal `tools/phishkeen.py start`
+command performs transactional schema initialization and the idempotent internal
+upgrade; there is no separate destructive migration command. Unknown format
+versions fail closed. Future format upgrades require a separately versioned
+migration and rollback/recovery qualification before changing that version.
+
 Offline backup requires stopped application ownership. It reconciles abandoned
 work, uses SQLite's Backup API, verifies retained object bytes and the v1
 BackupManifest, then encrypts the complete set with AES-256-GCM and a fresh salt

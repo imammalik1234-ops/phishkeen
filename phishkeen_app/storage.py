@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS deletion_tasks(id TEXT PRIMARY KEY,investigation_id T
  payload BLOB NOT NULL);
 CREATE INDEX IF NOT EXISTS deletion_investigation ON deletion_tasks(investigation_id);
 CREATE TABLE IF NOT EXISTS object_expiry(id TEXT PRIMARY KEY REFERENCES objects(id),expires_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS preservation_policy(investigation_id TEXT PRIMARY KEY REFERENCES investigations(id),expires_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS diagnostics(id TEXT PRIMARY KEY,code TEXT NOT NULL,created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS configurations(sha256 TEXT PRIMARY KEY,payload BLOB NOT NULL);
 """
@@ -81,6 +82,8 @@ class Store:
         if self.db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='schema_version'").fetchone():
             require([r[0] for r in self.db.execute("SELECT version FROM schema_version")] == ["1.0.0"], "VERSION_INCOMPATIBLE")
         self.db.executescript("BEGIN IMMEDIATE;\n" + SCHEMA + "\nINSERT OR IGNORE INTO schema_version VALUES ('1.0.0');\nCOMMIT;")
+        self.db.execute("INSERT OR IGNORE INTO preservation_policy SELECT r.investigation_id,MIN(e.expires_at) "
+                        "FROM object_expiry e JOIN objects o ON o.id=e.id JOIN runs r ON r.id=o.run_id GROUP BY r.investigation_id")
         require([r[0] for r in self.db.execute("SELECT version FROM schema_version")] == ["1.0.0"], "VERSION_INCOMPATIBLE")
         self.db.execute("INSERT OR IGNORE INTO settings VALUES(1,?)", (canonical({"schema_version": "1.0.0",
             "revision": 0, "saved_report_retention_days": 30, "preserved_evidence_retention_days": None,
@@ -141,8 +144,15 @@ class Store:
             db.execute("INSERT INTO investigations(id,payload,expires_at) VALUES(?,?,?)",
                        (inv_id, canonical(inv), after_days(1)))
             db.execute("INSERT INTO runs VALUES(?,?,?,?)", (run_id, inv_id, run["state"], canonical(run)))
+            if request["preserve_evidence"]:
+                db.execute("INSERT INTO preservation_policy VALUES(?,?)", (inv_id, after_days(settings["preserved_evidence_retention_days"])))
             db.execute("INSERT OR IGNORE INTO configurations VALUES(?,?)", (manifest["configuration_sha256"], canonical(manifest)))
         return inv
+
+    def preservation_deadline(self, inv_id):
+        with self.lock:
+            row=self.db.execute("SELECT expires_at FROM preservation_policy WHERE investigation_id=?",(inv_id,)).fetchone()
+        return row[0] if row else None
 
     def investigation(self, inv_id):
         validate("InvestigationId", inv_id)
@@ -311,9 +321,9 @@ class Store:
                 else:
                     db.execute("INSERT INTO objects VALUES(?,?,?,?)", (obj["id"], run_id, canonical(obj), obj["storage_state"]))
                 if obj["retention"] in {"preserved_original", "preserved_derivative"}:
-                    days = self.settings()["preserved_evidence_retention_days"]
-                    require(inv["preserve_evidence"] and days is not None, "STATE_CONFLICT")
-                    db.execute("INSERT INTO object_expiry VALUES(?,?)", (obj["id"], after_days(days)))
+                    expires = self.preservation_deadline(inv["id"])
+                    require(inv["preserve_evidence"] and expires is not None and expires > utc(), "STATE_CONFLICT")
+                    db.execute("INSERT INTO object_expiry VALUES(?,?)", (obj["id"], expires))
             for node in report["graph"]["evidence"]:
                 db.execute("INSERT INTO evidence VALUES(?,?,?,?)", (node["id"], run_id, node["object_id"], canonical(node)))
             for edge in report["graph"]["edges"]:
@@ -322,6 +332,8 @@ class Store:
                 db.execute("INSERT INTO findings VALUES(?,?,?)", (finding["id"], run_id, canonical(finding)))
             for row in report["coverage"]:
                 db.execute("INSERT INTO coverage VALUES(?,?,?,?)", (run_id, row["target_id"], row["analyzer"]["id"], canonical(row)))
+                if row["diagnostic_id"] is not None:
+                    db.execute("INSERT OR IGNORE INTO diagnostics VALUES(?,?,?)",(row["diagnostic_id"],"INSPECTION_FAILURE",utc()))
             db.execute("INSERT INTO snapshots VALUES(?,?,?,?)", (report["id"], run_id, report["snapshot_sha256"], canonical(report)))
             run.update(state=target, assessment_id=report["id"], ended_at=utc(), coverage=report["coverage"],
                        coverage_plan=report["coverage_plan"])

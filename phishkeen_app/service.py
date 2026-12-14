@@ -102,10 +102,9 @@ class Manager:
             if run["state"] == "cancelling": return run
             run = self.store.update(run_id, "cancel_requested")
             self.event(run_id).set()
-            if run["started_at"] is None and run_id not in [x.manifest["run_id"] for x in list(self.jobs.queue)]:
-                # Receiving uploads finish their own cleanup after observing the event.
-                if run_id not in getattr(self, "receiving", set()):
-                    run = self.store.update(run_id, "cancel_confirmed")
+            if run_id not in self.inflight:
+                run = self.store.update(run_id, "cancel_confirmed")
+                self.cancel_events.pop(run_id,None)
             return run
 
     def admitted(self, stream, inv, expected):
@@ -175,6 +174,8 @@ class Manager:
                 run = self.store.run(run_id)
                 if run["state"] == "cancelling": self.store.update(run_id, "cancel_confirmed")
                 elif run["state"] == "receiving": self.store.update(run_id, "upload_aborted")
+                elif run["state"] == "queued" and reserved: self.store.update(run_id,"fatal")
+            if isinstance(error,queue.Full):raise ContractError("QUEUE_BUSY") from None
             if isinstance(error, TimeoutError): raise ContractError("UPLOAD_TIMEOUT") from None
             if type(error).__name__ == "ClientDisconnect": raise ContractError("UPLOAD_INCOMPLETE") from None
             raise
@@ -182,7 +183,9 @@ class Manager:
             if run_id is not None:
                 with self.lock:
                     self.receiving = getattr(self, "receiving", set()) - {run_id}
-                    if reserved: self.inflight.discard(run_id)
+                    if reserved:
+                        self.inflight.discard(run_id)
+                        self.cancel_events.pop(run_id,None)
             if reserved: self.slots.release()
             self.uploads.release()
 
@@ -191,8 +194,10 @@ class Manager:
         with self.lock:
             run = self.store.run(run_id)
             if run["state"] == "cancelling": reason = "cancelled"
-            elif run["state"] == "running": run = self.store.update(run_id, "worker_terminal")
-            run = dict(run, preserve_evidence=self.store.investigation(run["investigation_id"])["preserve_evidence"])
+            elif run["state"] == "running" and reason != "interrupted": run = self.store.update(run_id, "worker_terminal")
+            deadline=self.store.preservation_deadline(run["investigation_id"])
+            run = dict(run, preserve_evidence=self.store.investigation(run["investigation_id"])["preserve_evidence"]
+                       and deadline is not None and deadline > utc())
             report = build(run, result, reason=reason)
             for obj in report["graph"]["objects"][1:]:
                 self.store.put(obj["id"], [result.read_descriptor(obj["id"])])
@@ -201,7 +206,7 @@ class Manager:
 
     def execute(self, admitted):
         run_id, inv_id = admitted.manifest["run_id"], admitted.manifest["investigation_id"]
-        provision, snapshot, removal, session, analysis_limit = None, None, False, None, False
+        provision, snapshot, removal, session, analysis_limit, worker_lost = None, None, False, None, False, False
         try:
             run = self.store.run(run_id)
             if run["state"] == "cancelled": return
@@ -219,10 +224,16 @@ class Manager:
                     self.store.update(run_id, "dispatch", started_at=utc(), worker_generation=registration.worker_generation)
                 snapshot = session.run((raw[i:i+65536] for i in range(0, len(raw), 65536)), assigned=assigned,
                                        commit=lambda result,reason: self.commit(admitted, result, reason))
-        except Exception:
+        except Exception as error:
             analysis_limit = (session is not None and session.admission.analysis_deadline is not None
                               and time.monotonic() >= session.admission.analysis_deadline)
-            self.store.diagnostic("WORKER_ANALYSIS_LIMIT" if analysis_limit else "WORKER_EXECUTION_FAILED")
+            worker_lost = session is not None and session.admission.scope is not None and isinstance(error, (EOFError, OSError))
+            if not self.event(run_id).is_set():
+                self.store.diagnostic("WORKER_ANALYSIS_LIMIT" if analysis_limit else "WORKER_LOST" if worker_lost else "WORKER_EXECUTION_FAILED")
+                # ContractError carries a stable category, never an input value
+                # or exception string. Preserve it for local failure diagnosis.
+                if isinstance(error,ContractError): self.store.diagnostic(error.code)
+                elif isinstance(error,TimeoutError): self.store.diagnostic("WORKER_IO_TIMEOUT")
         finally:
             if provision is not None:
                 try:
@@ -237,7 +248,7 @@ class Manager:
                 cancelled = self.event(run_id).is_set() and removal
                 if cancelled and run["state"] != "cancelling": self.store.update(run_id, "cancel_requested")
                 failure = _result(admitted, failure="PARSER_CANCELLED" if cancelled else "PARSER_TIMEOUT" if analysis_limit else "PARSER_FAILURE", policy=POLICY)
-                try: self.commit(admitted, failure, "cancelled" if cancelled else "finished" if analysis_limit else "failed")
+                try: self.commit(admitted, failure, "cancelled" if cancelled else "finished" if analysis_limit else "interrupted" if worker_lost else "failed")
                 finally: failure.close()
             self.store.reconcile(startup=False)
 

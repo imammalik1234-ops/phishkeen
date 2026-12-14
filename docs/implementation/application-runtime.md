@@ -1,6 +1,8 @@
 # Batch 2 application and worker integration
 
-This implementation is under active qualification. Passing component tests does
+The local implementation has component, container, native Windows Chrome and
+fault/recovery evidence. The [implementation report](../../BATCH2_IMPLEMENTATION_REPORT.md)
+records each tested image and remaining release gates. Component tests alone do
 not establish container isolation, browser qualification or release readiness.
 
 The FastAPI factory is `phishkeen_app.application.create_app`. HTTP handlers,
@@ -62,5 +64,6 @@ restart reconciles only this installation's explicitly labelled worker container
 
 Component tests exercise the actual Unix socket framing, authenticated complete
 worker/parser/object/SQLite workflow and application HTTP/browser guards. Docker
-runtime qualification, integrated ingress workflow, automated browser tests and
-separate-device LAN validation must be recorded separately when demonstrated.
+runtime qualification, integrated ingress workflow and automated browser tests
+are recorded separately under `reports/batch2/`. Separate-device LAN validation
+and manual browser qualification remain release gates.

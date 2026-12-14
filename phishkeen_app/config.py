@@ -2,9 +2,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
+import re
 import secrets
 
-from phishkeen_contracts.validation import digest, identifier, validate_manifest
+from phishkeen_contracts.validation import digest, identifier, require, validate_manifest
 from phishkeen_parser.policy import ParserPolicy
 from phishkeen_parser.version import ANALYZER
 
@@ -28,6 +29,14 @@ class Config:
     upload_ms: int = 120000
     upload_idle_ms: int = 10000
     queue_size: int = 1
+
+    def __post_init__(self):
+        require(self.state.is_absolute() and bool(re.fullmatch(r"sha256:[a-f0-9]{64}", self.image)), "INVALID_REQUEST")
+        require(self.host == "127.0.0.1:18766" and type(self.queue_size) is int and self.queue_size == 1, "INVALID_REQUEST")
+        require(type(self.upload_ms) is int and type(self.upload_idle_ms) is int
+                and 0 < self.upload_idle_ms <= self.upload_ms <= 120000, "INVALID_REQUEST")
+        require(all(Path(p).is_absolute() and len(os_path.encode()) <= 100
+                    for p in (self.http_socket, self.worker_socket, self.control_socket) for os_path in (str(p),)), "INVALID_REQUEST")
 
     @property
     def origin(self):

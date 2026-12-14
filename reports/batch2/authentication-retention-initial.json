@@ -1,0 +1,17 @@
+{
+  "image": "sha256:72d28cbff591f74d135bbbd6a5d410403dedb0dc3e91c81555f14f8131eb62de",
+  "all_passed": false,
+  "scenarios": {
+    "invalid_key_denied": true,
+    "replayed_nonce_denied": true,
+    "arbitrary_image_field_denied": true,
+    "unregistered_worker_rejected": true,
+    "valid_workflow_after_rejection": true
+  },
+  "error": "UNEXPECTED_TERMINAL_PARTIAL",
+  "affected_run_id": "run_5c7e2070-6963-4190-b2cb-0ebe1162d27d",
+  "coverage_outcome": "limit_exceeded",
+  "limit": {"name": "analysis_ms", "maximum": 15000},
+  "fixture_only": true,
+  "note": "Recorded after diagnostic inspection because the original qualification driver exited without writing failure evidence. Full multipart preservation fixture reached the unchanged analysis deadline; the subsequent policy-specific check uses a smaller inert input. This is not a passing result."
+}

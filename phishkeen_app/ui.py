@@ -86,11 +86,20 @@ class UI:
         assessment = report["assessment"]
         body = '<section class="card"><p class="eyebrow">ASSESSMENT</p><h2>Concern: ' + escape(assessment["concern"]) + '</h2><p>' + escape(assessment["rationale"]) + '</p><p>Selected MIME inventory: ' + escape(assessment["completeness"]) + ' · Run: ' + escape(report["run_state"]) + '</p>'
         body += '<button data-action="save" data-run="' + escape(run_id) + '">Save report</button> <a class="button secondary" href="/runs/' + escape(run_id) + '/export">Export JSON snapshot</a> <button class="secondary" data-action="delete" data-investigation="' + escape(run["investigation_id"]) + '">Delete investigation</button></section>'
-        body += '<section class="card"><h2>Observed input identity</h2><p>SHA-256 is byte identity, not sender authenticity.</p><pre>' + escape(json.dumps(report["graph"]["objects"][0], indent=2)) + '</pre></section>'
+        original = report["graph"]["objects"][0]
+        try:
+            self.store.live_object(original["id"])
+            availability = "Original source is currently retained under the configured policy."
+        except ContractError:
+            availability = "Original source bytes are unavailable. Temporary source is removed after the report commits."
+        body += '<section class="card"><h2>Observed input identity</h2><p>SHA-256 is byte identity, not sender authenticity.</p><p>' + availability + '</p><p>Input bytes: ' + str(original["byte_length"]) + '</p><p class="mono">SHA-256: ' + escape(original["sha256"]) + '</p><details><summary>Historical object metadata at snapshot creation</summary><pre>' + escape(json.dumps(original, indent=2)) + '</pre></details></section>'
         body += '<section class="card"><h2>Findings</h2>' + (''.join('<article><h3>' + escape(f["statement"]) + '</h3><p>' + escape(f["explanation"]) + '</p><p>' + escape(' '.join(f["limitations"])) + '</p></article>' for f in report["findings"]) or '<p>No structural findings were produced. Safety remains undetermined.</p>') + '</section>'
         body += '<section class="card"><h2>Coverage and limitations</h2><pre>' + escape(json.dumps(report["coverage"], indent=2)) + '</pre><ul>' + ''.join('<li>' + escape(x) + '</li>' for x in assessment["uncertainties"]) + '</ul></section>'
         body += '<section class="card"><h2>MIME structure and evidence</h2><p>Parsed structure remains analyzer-reported. Indentation follows validated parent relationships.</p><ul class="evidence">'
+        depths = {}
         for node in report["graph"]["evidence"]:
-            body += '<li><a href="/runs/' + escape(run_id) + '/evidence/' + escape(node["id"]) + '">' + escape(node["representation"]) + ' · ' + escape(node["id"]) + '</a><small>' + escape(node["trust"]) + ' · Parent: ' + escape(', '.join(node["parent_ids"]) or 'original input') + '</small></li>'
+            depth = min(20, max((depths.get(parent, 0) + 1 for parent in node["parent_ids"]), default=0))
+            depths[node["id"]] = depth
+            body += '<li class="depth-' + str(depth) + '"><a href="/runs/' + escape(run_id) + '/evidence/' + escape(node["id"]) + '">' + escape(node["representation"]) + ' · ' + escape(node["id"]) + '</a><small>' + escape(node["trust"]) + ' · Parent: ' + escape(', '.join(node["parent_ids"]) or 'original input') + '</small></li>'
         body += '</ul></section><section class="card"><h2>Frozen versions and provenance</h2><pre>' + escape(json.dumps(report["manifest"], indent=2)) + '</pre><p class="mono">Snapshot: ' + escape(report["snapshot_sha256"]) + '</p></section>'
         return document("Investigation report", body, csrf)

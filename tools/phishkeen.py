@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import secrets
+import shutil
 import signal
 import socket
 import struct
@@ -58,8 +59,24 @@ def build():
     require(base["Architecture"] == "amd64" and base["Os"] == "linux", "SUPPORTED_PLATFORM")
     digest = BASE
     LOCAL.mkdir(exist_ok=True)
-    result = subprocess.run(["docker", "--context", "rootless", "build", "--build-arg", "BASE_IMAGE=" + digest,
-        "--iidfile", str(LOCAL / "image.id"), "--tag", "phishkeen:development", str(ROOT)], timeout=600)
+    with tempfile.TemporaryDirectory(prefix="pk-build-",dir="/tmp") as directory:
+        context=Path(directory)
+        for name in ("Dockerfile",".dockerignore","requirements-app.lock"):
+            shutil.copyfile(ROOT/name,context/name);(context/name).chmod(0o644)
+        for package in ("phishkeen_app","phishkeen_runtime","phishkeen_contracts","phishkeen_input","phishkeen_parser"):
+            for source in (ROOT/package).rglob("*"):
+                if not source.is_file() or source.suffix not in {".py",".css",".js"}:continue
+                require(not source.is_symlink(),"BUILD_CONTEXT_SYMLINK")
+                target=context/source.relative_to(ROOT)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(source,target);target.chmod(0o644)
+        destination=context/"docs/contracts/v1"
+        destination.mkdir(parents=True)
+        for source in (ROOT/"docs/contracts/v1").glob("*.json"):
+            require(not source.is_symlink(),"BUILD_CONTEXT_SYMLINK")
+            shutil.copyfile(source,destination/source.name);(destination/source.name).chmod(0o644)
+        result = subprocess.run(["docker", "--context", "rootless", "build", "--build-arg", "BASE_IMAGE=" + digest,
+            "--iidfile", str(LOCAL / "image.id"), "--tag", "phishkeen:development", str(context)], timeout=600)
     require(result.returncode == 0, "IMAGE_BUILD_FAILED")
     image = (LOCAL / "image.id").read_text().strip()
     require(inspect(image, "image")["Id"] == image, "IMAGE_IDENTITY")

@@ -3,6 +3,7 @@ import http.client
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import re
+import signal
 import socket
 import threading
 import time
@@ -132,4 +133,9 @@ class Server(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    Server(("0.0.0.0", 8080), Ingress).serve_forever()
+    server = Server(("0.0.0.0", 8080), Ingress)
+    def shutdown(*args):
+        threading.Thread(target=server.shutdown,daemon=True).start()
+    for event in (signal.SIGTERM,signal.SIGINT):signal.signal(event,shutdown)
+    try:server.serve_forever()
+    finally:server.server_close()

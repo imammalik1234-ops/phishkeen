@@ -12,8 +12,8 @@ def fixture(name):
     return json.loads((FIXTURES / (name + ".json")).read_text())
 
 
-def prepare(store):
-    inv = store.create({"schema_version": "1.0.0", "input_kind": "eml", "preserve_evidence": False,
+def prepare(store, *, preserve=False):
+    inv = store.create({"schema_version": "1.0.0", "input_kind": "eml", "preserve_evidence": preserve,
                         "profile_id": "synthetic-contract-only"},
                        fixture("manifest"), identifier("epoch"))
     run = inv["current_run_id"]
@@ -27,7 +27,9 @@ def prepare(store):
     report["created_at"] = utc()
     material = fixture("object-bytes-hex")
     for obj in report["graph"]["objects"]:
-        if obj["retention"] != "temporary_input":
+        if preserve:
+            obj["retention"]="preserved_original" if obj["representation"]=="raw_eml" else "preserved_derivative"
+        elif obj["retention"] != "temporary_input":
             obj["retention"] = "saved_report"
         store.put(obj["id"], [bytes.fromhex(material[obj["id"]])])
     report["snapshot_sha256"] = digest({k:v for k,v in report.items() if k != "snapshot_sha256"})

@@ -81,6 +81,14 @@ kernel I/O are not claimed to have a mathematical hard cancellation bound.
 
 ## Existing ResourceLimits ownership audit
 
+This table records the Batch 1 offline boundary. Batch 2 adds a separate live
+binding in `phishkeen_app.config`, `phishkeen_runtime.session` and the trusted
+controller: retained descriptor reservations, proactive analysis deadlines and
+verified memory/swap/PID/CPU cgroups are now exercised in the local container
+installation. The standalone offline harness still makes only the claims below.
+See the [Batch 2 report](../../BATCH2_IMPLEMENTATION_REPORT.md) for tested images,
+runtime probes and the remaining disk-I/O limitation.
+
 | Frozen field | Owner / enforcement point | Limit outcome / status |
 |---|---|---|
 | `raw_input_bytes` | InputStore actual-byte counting; IPC assignment before mutation; parser before traversal | Upload refusal / `INPUT_LIMIT`; implemented |

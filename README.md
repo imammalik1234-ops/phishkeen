@@ -8,7 +8,10 @@ graph, report inspection coverage, and clean up temporary storage.
 Batch 2 now includes FastAPI handlers, local browser sessions, server-rendered
 views, SQLite persistence, encrypted backup/restore and authenticated Unix worker
 IPC. The rootless container workflow and native Windows Chrome upload-to-report
-workflow have been demonstrated. Recovery and fault qualification continue.
+workflow have been demonstrated. Eleven actual fault/recovery scenarios and
+252 component regression tests pass. See the
+[Batch 2 implementation report](BATCH2_IMPLEMENTATION_REPORT.md) for evidence,
+remaining qualification results and release gates.
 Attachment-content inspection is not implemented. Inventory completion does not
 establish email safety or professional release readiness.
 
@@ -39,8 +42,8 @@ Day 1 unit tests, Day 2 contracts, Day 3 input tests, and Batch 1 parser tests.
 To retain new verification evidence without replacing historical records:
 
 ```sh
-.venv/bin/python -B tools/test_all.py --report reports/batch1/my-checks.json
-.venv/bin/python -B tools/demo_offline.py --report reports/batch1/my-demo.json
+.venv/app/bin/python -B tools/test_all.py --report reports/batch2/my-checks.json
+.venv/app/bin/python -B tools/demo_offline.py --report reports/batch1/my-demo.json
 ```
 
 The demo constructs an inert synthetic mixed/alternative email with repeated
@@ -54,6 +57,9 @@ coverage, evidence counts, reference revocation, and scratch cleanup.
 | `phishkeen_input/` | Byte admission, hashing, private temporary storage, cancellable Unix-socket reads |
 | `phishkeen_parser/` | Versioned descriptors, guarded parser, finite subprocess supervisor, offline evidence adapter |
 | `phishkeen_contracts/` | Existing API/IPC v1.0.0 validation and reference state models |
+| `phishkeen_app/` | Guarded FastAPI application, bounded orchestration, immutable reports, SQLite/object storage and browser views |
+| `phishkeen_runtime/` | Host lifecycle controller, authenticated worker IPC, disposable worker and fixed ingress |
+| `tools/phishkeen.py` | Rootless build, start, stop, diagnostics and offline backup/restore commands |
 | `docs/contracts/v1/` | Existing API/IPC/evidence contract; historical schema unchanged |
 | `docs/contracts/descriptors/v1/` | Separately selected descriptor v1.0.0 payload schema |
 | `docs/implementation/offline-parser.md` | Descriptor semantics, budgets, enforcement ownership, and containment limits |
@@ -70,7 +76,7 @@ Ordinary regression tests do not assert that historical source files can never
 change. Historical preservation comparisons are a separate, explicit operation:
 
 ```sh
-.venv/bin/python -B tools/check_preservation.py reports/batch1/baseline.json
+.venv/app/bin/python -B tools/check_preservation.py reports/batch1/baseline.json
 ```
 
 This command reports changed or missing baseline files and exits nonzero when it
@@ -88,8 +94,10 @@ The legacy `main.py` training script and `phishing_ui.py` demo are preserved.
 They are outside the reproducible offline-parser entry point; this batch does
 not load, retrain, or qualify their ML artifacts.
 
-Live production dispatch stays disabled until the approved host-controller direction
-in [ADR-004](docs/architecture/decisions/ADR-004-contract-boundary.md) is implemented and verified.
+The approved host controller in
+[ADR-004](docs/architecture/decisions/ADR-004-contract-boundary.md) now dispatches
+fresh workers in the qualified local development installation. The profile remains
+explicitly unqualified for a professional release.
 
 Current integration boundaries are described in
 [application-runtime.md](docs/implementation/application-runtime.md), with storage

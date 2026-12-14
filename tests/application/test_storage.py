@@ -118,6 +118,17 @@ class StorageTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             self.store.patch_settings(patch)
 
+    def test_selected_preservation_policy_survives_later_settings_change(self):
+        self.store.patch_settings({"schema_version":"1.0.0","expected_revision":0,"preserved_evidence_retention_days":1})
+        inv,report=prepare(self.store,preserve=True)
+        deadline=self.store.preservation_deadline(inv["id"])
+        self.store.patch_settings({"schema_version":"1.0.0","expected_revision":1,"preserved_evidence_retention_days":None})
+        self.store.commit_report(report["run_id"],report)
+        self.store.reconcile(startup=False)
+        original=self.store.live_object(report["graph"]["objects"][0]["id"])
+        self.assertEqual(original["retention"],"preserved_original")
+        self.assertEqual({row[0] for row in self.store.db.execute("SELECT expires_at FROM object_expiry")},{deadline})
+
 
 class CrashTests(unittest.TestCase):
     def test_sigkill_before_and_after_sqlite_commit(self):

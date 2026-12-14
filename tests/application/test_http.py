@@ -6,6 +6,7 @@ import unittest
 from starlette.testclient import TestClient
 from phishkeen_app.application import create_app
 from phishkeen_app.config import Config
+from phishkeen_contracts.validation import ContractError
 
 
 class HTTPTests(unittest.TestCase):
@@ -90,3 +91,8 @@ class HTTPTests(unittest.TestCase):
             self.assertIn("PhishKeen", response.text)
         self.assertEqual(self.client.post("/logout", headers=headers).status_code, 200)
         self.assertEqual(self.client.get("/api/v1/capabilities").status_code, 401)
+
+    def test_remote_host_and_unbounded_queue_configuration_rejected(self):
+        for changes in ({"host":"0.0.0.0:18766"}, {"queue_size":0}, {"queue_size":10}, {"upload_ms":0}):
+            with self.subTest(changes=changes), self.assertRaises(ContractError):
+                Config(self.config.state,self.config.image,**changes)

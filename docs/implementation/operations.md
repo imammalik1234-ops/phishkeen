@@ -90,6 +90,23 @@ It does not represent a hosted runner as qualified rootless-container evidence.
 Separate-device LAN testing and manual Windows browser coverage remain release
 gates even when automated Chromium qualification passes.
 
+Fault qualification deliberately cancels uploads/analysis, kills synthetic worker
+and app processes, restarts the controller, and verifies saved snapshot identity.
+The security driver checks private-controller authorization, unregistered worker
+rejection and preservation/reanalysis policy. Run these only against the local
+development installation, with no unrelated work active:
+
+```sh
+.venv/app/bin/python -B tools/qualify_faults.py --restart --report reports/batch2/my-fault-checks.json
+.venv/app/bin/python -B tools/qualify_security.py --restart --report reports/batch2/my-security-checks.json
+```
+
+Both commands restart the installation and consume the fresh pairing code.
+Report files are created exclusively; choose a new name for every run. Stop/start
+after qualification to obtain an unused operator pairing code. Tests never print
+that code. Keep the 15-second analysis budget unchanged while measuring timing;
+host contention can cause a truthful partial result even for a small message.
+
 The native Windows Chrome driver uses the installed browser and an isolated
 test environment; it never disables the browser sandbox. From PowerShell:
 
