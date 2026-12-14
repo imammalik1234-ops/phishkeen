@@ -1,0 +1,150 @@
+{
+  "overall": "CONDITIONAL_NOT_FULLY_SIGNED_OFF",
+  "runtime": "WSL2 rootless Docker Engine only",
+  "latest_automated_groups": {
+    "environment": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "unit": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "existing_repository_tests": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "build": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "deployment": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "cleanup": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "repository_preservation": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "effective_boundaries": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "ipc": {
+      "status": "PASS",
+      "run": "pkday1-b0f8c38800"
+    },
+    "network_isolation": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    },
+    "browser_http_ingress": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    },
+    "resource_limits": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    },
+    "lifecycle": {
+      "status": "PASS",
+      "run": "pkday1-cb7d9b63aa"
+    },
+    "crash_recovery": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    },
+    "interrupted_commit": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    },
+    "internal_publication_comparison": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    },
+    "restart_policy_observation": {
+      "status": "PASS",
+      "run": "pkday1-c398ee9524"
+    }
+  },
+  "full_suite": {
+    "run": "pkday1-c398ee9524",
+    "passed": 17,
+    "failed": 0
+  },
+  "unit_tests": 13,
+  "existing_tests": 12,
+  "http_cases": 23,
+  "internal_ingress_port_publication": {
+    "status": "FAIL",
+    "observation": {
+      "internal_ingress_ready": true,
+      "host_observation": {
+        "connection_errno": 111,
+        "error": "[Errno 111] Connection refused"
+      },
+      "regular_bridge_http": 200,
+      "note": "Comparison result, not a claim that internal port publication passed"
+    }
+  },
+  "regular_bridge_ingress": "PASS",
+  "windows_host_http": {
+    "test": "windows_host_loopback_http",
+    "status": "PASS",
+    "status_code": 200,
+    "csp": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    "note": "HTTP client only; not a browser or LAN test"
+  },
+  "manual_browsers": "NOT_TESTED",
+  "separate_lan_device": "NOT_TESTED",
+  "https_secure_cookie_profile": "NOT_TESTED",
+  "io_max": "UNAVAILABLE",
+  "docker_desktop": "NOT_TESTED",
+  "native_linux": "NOT_TESTED",
+  "history": [
+    {
+      "run": "pkday1-adc226aa4c",
+      "passed": 6,
+      "failed": [
+        "deployment"
+      ]
+    },
+    {
+      "run": "pkday1-1060e85d1a",
+      "passed": 6,
+      "failed": [
+        "deployment"
+      ]
+    },
+    {
+      "run": "pkday1-6a3c41f22f",
+      "passed": 12,
+      "failed": [
+        "ipc",
+        "browser_http_ingress",
+        "interrupted_commit"
+      ]
+    },
+    {
+      "run": "pkday1-c398ee9524",
+      "passed": 17,
+      "failed": []
+    },
+    {
+      "run": "pkday1-b0f8c38800",
+      "passed": 8,
+      "failed": [
+        "lifecycle"
+      ]
+    },
+    {
+      "run": "pkday1-cb7d9b63aa",
+      "passed": 9,
+      "failed": []
+    }
+  ]
+}

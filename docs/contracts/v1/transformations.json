@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "allowed_pairs": {
+    "parse_message": [
+      [
+        "raw_eml",
+        "parsed_message"
+      ]
+    ],
+    "select_mime_part": [
+      [
+        "parsed_message",
+        "mime_part"
+      ],
+      [
+        "mime_part",
+        "mime_part"
+      ]
+    ],
+    "decode_transfer": [
+      [
+        "mime_part",
+        "decoded_bytes"
+      ]
+    ],
+    "decode_charset": [
+      [
+        "decoded_bytes",
+        "decoded_text"
+      ]
+    ],
+    "extract_url": [
+      [
+        "decoded_text",
+        "extracted_url"
+      ],
+      [
+        "qr_payload",
+        "extracted_url"
+      ]
+    ],
+    "identify_image": [
+      [
+        "decoded_bytes",
+        "raster_image"
+      ]
+    ],
+    "decode_qr": [
+      [
+        "raster_image",
+        "qr_payload"
+      ]
+    ],
+    "normalize_domain": [
+      [
+        "extracted_url",
+        "normalized_domain"
+      ]
+    ]
+  }
+}

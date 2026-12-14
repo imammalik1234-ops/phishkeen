@@ -1,0 +1,14 @@
+{
+  "container": [],
+  "volume": [],
+  "network": [],
+  "poc_image_tags": [],
+  "rootless_user_service": "active",
+  "rootful_services": [
+    "inactive",
+    "inactive"
+  ],
+  "status": "PASS",
+  "container_python": "3.13.18",
+  "retained": "official base dependency image and build cache only; no POC runtime resources"
+}

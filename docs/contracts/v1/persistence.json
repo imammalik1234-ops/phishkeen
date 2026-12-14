@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "object_transitions": {
+    "staging": [
+      "finalized_unreferenced",
+      "pending_delete"
+    ],
+    "finalized_unreferenced": [
+      "available",
+      "pending_delete"
+    ],
+    "available": [
+      "corrupt",
+      "expired",
+      "missing",
+      "pending_delete"
+    ],
+    "expired": [
+      "pending_delete"
+    ],
+    "pending_delete": [
+      "deleted"
+    ],
+    "missing": [
+      "available",
+      "pending_delete"
+    ],
+    "corrupt": [
+      "available",
+      "pending_delete"
+    ],
+    "deleted": []
+  },
+  "deletion_task_transitions": {
+    "pending": [
+      "running"
+    ],
+    "running": [
+      "retry",
+      "completed"
+    ],
+    "retry": [
+      "running"
+    ],
+    "completed": []
+  },
+  "scratch_transitions": {
+    "fresh": [
+      "in_use",
+      "discarded"
+    ],
+    "in_use": [
+      "discarded"
+    ],
+    "discarded": []
+  },
+  "default_source_retention": "temporary",
+  "default_preserve_evidence": false,
+  "saved_report_retention_days": {
+    "value": 30,
+    "status": "proposed_configurable_default"
+  },
+  "preserved_retention_unset": "preservation must be rejected until explicitly configured",
+  "automatic_external_backup": false
+}

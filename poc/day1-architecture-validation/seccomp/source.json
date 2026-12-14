@@ -1,0 +1,6 @@
+{
+  "url": "https://raw.githubusercontent.com/moby/profiles/main/seccomp/default.json",
+  "upstream_sha256": "3320527d4568265ac97a077609b1bfd4cfd0d789eeb9239b7e094b1526675406",
+  "candidate_sha256": "40f49438cbb4e0be9d0955298d032f8d14ab3a0948b6702de7921e39516c998a",
+  "note": "Vendored snapshot; not an assertion of equivalence to Engine builtin profile."
+}

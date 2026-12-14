@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Synthetic cross-origin test fixture</title>
+<p>Manual fixture only. Serve from a different controlled localhost port.</p>
+<p>Expected: pairing POST rejected, fetch unreadable/rejected, iframe blocked.</p>
+<form action="http://localhost:18765/pair" method="post" target="result">
+  <input name="synthetic" value="synthetic-poc-code">
+  <button>Attempt cross-origin form</button>
+</form>
+<button id="fetch">Attempt cross-origin simple fetch</button>
+<pre id="output"></pre>
+<iframe name="result" title="Expected blocked frame" src="http://localhost:18765/"></iframe>
+<script>
+document.querySelector('#fetch').onclick = async () => {
+  try {
+    const response = await fetch('http://localhost:18765/mutate', {
+      method: 'POST', credentials: 'include', body: 'synthetic only'
+    });
+    document.querySelector('#output').textContent = 'HTTP ' + response.status;
+  } catch (error) {
+    document.querySelector('#output').textContent = String(error);
+  }
+};
+</script>

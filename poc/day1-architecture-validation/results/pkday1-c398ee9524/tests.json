@@ -1,0 +1,663 @@
+[
+  {
+    "test": "environment",
+    "status": "PASS",
+    "detail": {
+      "ServerVersion": "29.10.1",
+      "Driver": "overlayfs",
+      "CgroupDriver": "systemd",
+      "CgroupVersion": "2",
+      "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+      "OperatingSystem": "Ubuntu 26.04.1 LTS",
+      "Architecture": "x86_64",
+      "SecurityOptions": [
+        "name=seccomp,profile=builtin",
+        "name=rootless",
+        "name=cgroupns"
+      ],
+      "Warnings": [
+        "WARNING: No cpuset support",
+        "WARNING: No io.weight support",
+        "WARNING: No io.weight (per device) support",
+        "WARNING: No io.max (rbps) support",
+        "WARNING: No io.max (wbps) support",
+        "WARNING: No io.max (riops) support",
+        "WARNING: No io.max (wiops) support"
+      ],
+      "MemoryLimit": true,
+      "PidsLimit": true,
+      "CpuCfsQuota": true,
+      "MemTotal": 7211741184,
+      "NCPU": 8,
+      "context": "rootless",
+      "endpoint": "unix:///run/user/1000/docker.sock",
+      "compose": "Docker Compose version v5.8.1",
+      "python_host": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "rootful": "inactive\ninactive"
+    },
+    "seconds": 0.6316
+  },
+  {
+    "test": "unit",
+    "status": "PASS",
+    "detail": {
+      "output": "test_csrf_and_session (test_unit.BrowserTests.test_csrf_and_session) ... ok\ntest_forwarding_and_get (test_unit.BrowserTests.test_forwarding_and_get) ... ok\ntest_hosts (test_unit.BrowserTests.test_hosts) ... ok\ntest_inert_headers_and_content (test_unit.BrowserTests.test_inert_headers_and_content) ... ok\ntest_logout_reuse (test_unit.BrowserTests.test_logout_reuse) ... ok\ntest_origin_missing_null_and_other (test_unit.BrowserTests.test_origin_missing_null_and_other) ... ok\ntest_pair_expiration (test_unit.BrowserTests.test_pair_expiration) ... ok\ntest_pair_single_use (test_unit.BrowserTests.test_pair_single_use) ... ok\ntest_absolute_slow_frame_deadline (test_unit.ProtocolTests.test_absolute_slow_frame_deadline) ... ok\ntest_blocked_write_deadline (test_unit.ProtocolTests.test_blocked_write_deadline) ... ok\ntest_roundtrip (test_unit.ProtocolTests.test_roundtrip) ... ok\ntest_size_before_allocation (test_unit.ProtocolTests.test_size_before_allocation) ... ok\ntest_truncated (test_unit.ProtocolTests.test_truncated) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.856s\n\nOK\n"
+    },
+    "seconds": 1.1235
+  },
+  {
+    "test": "existing_repository_tests",
+    "status": "PASS",
+    "detail": {
+      "output": "test_dates_traceability_privacy_and_preservation (test_audit_mbox_metadata.MetadataAuditTests.test_dates_traceability_privacy_and_preservation) ... ok\ntest_duplicates_across_files_and_no_payload_decoding (test_audit_mbox_metadata.MetadataAuditTests.test_duplicates_across_files_and_no_payload_decoding) ... ok\ntest_every_date_header_is_inspected (test_audit_mbox_metadata.MetadataAuditTests.test_every_date_header_is_inspected) ... ok\ntest_missing_file_not_created_and_ambiguous_names_rejected (test_audit_mbox_metadata.MetadataAuditTests.test_missing_file_not_created_and_ambiguous_names_rejected) ... ok\ntest_multiple_ids_agree_conflict_and_secondary_ids_are_grouped (test_audit_mbox_metadata.MetadataAuditTests.test_multiple_ids_agree_conflict_and_secondary_ids_are_grouped) ... ok\ntest_normalization_unknown_year_and_multiple_headers (test_audit_mbox_metadata.MetadataAuditTests.test_normalization_unknown_year_and_multiple_headers) ... ok\ntest_duplicate_detection_independent_of_ids_no_deletion (test_ingest_nazario.IngestionTests.test_duplicate_detection_independent_of_ids_no_deletion) ... ok\ntest_html_inert_conversion_and_charset_fallback (test_ingest_nazario.IngestionTests.test_html_inert_conversion_and_charset_fallback) ... ok\ntest_limits_and_empty_body_are_flagged (test_ingest_nazario.IngestionTests.test_limits_and_empty_body_are_flagged) ... ok\ntest_mime_selection_and_attachment_not_decoded (test_ingest_nazario.IngestionTests.test_mime_selection_and_attachment_not_decoded) ... ok\ntest_provenance_labels_anomalies_and_reproducibility (test_ingest_nazario.IngestionTests.test_provenance_labels_anomalies_and_reproducibility) ... ok\ntest_unregistered_source_rejected (test_ingest_nazario.IngestionTests.test_unregistered_source_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.050s\n\nOK\n"
+    },
+    "seconds": 0.6102
+  },
+  {
+    "test": "build",
+    "status": "PASS",
+    "detail": {
+      "base": "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+      "image": "pkday1-c398ee9524:poc"
+    },
+    "seconds": 3.3809
+  },
+  {
+    "test": "deployment",
+    "status": "PASS",
+    "detail": {
+      "worker_ready": true
+    },
+    "seconds": 4.0789
+  },
+  {
+    "test": "effective_boundaries",
+    "status": "PASS",
+    "detail": {
+      "application": {
+        "user": "10001:20001",
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "pkday1-c398ee9524-http",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-c398ee9524-http/_data",
+            "Destination": "/http",
+            "Driver": "local",
+            "Mode": "rw",
+            "RW": true,
+            "Propagation": ""
+          },
+          {
+            "Type": "volume",
+            "Name": "pkday1-c398ee9524-ipc",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-c398ee9524-ipc/_data",
+            "Destination": "/ipc",
+            "Driver": "local",
+            "Mode": "rw",
+            "RW": true,
+            "Propagation": ""
+          },
+          {
+            "Type": "volume",
+            "Name": "pkday1-c398ee9524-state",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-c398ee9524-state/_data",
+            "Destination": "/state",
+            "Driver": "local",
+            "Mode": "rw",
+            "RW": true,
+            "Propagation": ""
+          }
+        ],
+        "network": "none",
+        "ports": {},
+        "readonly": true,
+        "cap_drop": [
+          "ALL"
+        ]
+      },
+      "worker": {
+        "user": "10002:20002",
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "pkday1-c398ee9524-ipc",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-c398ee9524-ipc/_data",
+            "Destination": "/ipc",
+            "Driver": "local",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": ""
+          }
+        ],
+        "network": "none",
+        "ports": {},
+        "readonly": true,
+        "cap_drop": [
+          "ALL"
+        ]
+      },
+      "ingress": {
+        "user": "10000:20001",
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "pkday1-c398ee9524-http",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-c398ee9524-http/_data",
+            "Destination": "/http",
+            "Driver": "local",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": ""
+          }
+        ],
+        "network": "pkday1-c398ee9524_ingress",
+        "ports": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "18765"
+            }
+          ]
+        },
+        "readonly": true,
+        "cap_drop": [
+          "ALL"
+        ]
+      }
+    },
+    "seconds": 1.2622
+  },
+  {
+    "test": "ipc",
+    "status": "PASS",
+    "detail": {
+      "permissions": {
+        "socket": {
+          "uid": 10001,
+          "gid": 20002,
+          "mode": "0o660"
+        },
+        "create": 30,
+        "unlink": 30,
+        "replace": 30
+      },
+      "frames": {
+        "commit_delay": 0.3194208219997563,
+        "truncated": "closed",
+        "oversized": "closed",
+        "badjson": "closed",
+        "stall_closed_seconds": 0.750979701000233,
+        "lost_ack_duplicate": true
+      },
+      "unauthorized_worker": {
+        "connect": 13
+      },
+      "ingress": {
+        "only_http_mount": true
+      },
+      "duplicate_owner": {
+        "exclusive_owner": true
+      },
+      "unauthorized_http_client": "PermissionError"
+    },
+    "seconds": 6.5888
+  },
+  {
+    "test": "network_isolation",
+    "status": "PASS",
+    "detail": {
+      "none_only_baseline": {
+        "parent": {
+          "inherited": [],
+          "creation": {
+            "ipv4_tcp": "created",
+            "ipv4_udp": "created",
+            "ipv6_tcp": "created",
+            "ipv6_udp": "created",
+            "raw": 93,
+            "packet": 1
+          },
+          "pairs": {
+            "2": 95,
+            "10": 95,
+            "17": 1
+          },
+          "unix": "unix",
+          "loopback": 111
+        },
+        "analyzer_child": {
+          "parent": {
+            "inherited": [],
+            "creation": {
+              "ipv4_tcp": "created",
+              "ipv4_udp": "created",
+              "ipv6_tcp": "created",
+              "ipv6_udp": "created",
+              "raw": 93,
+              "packet": 1
+            },
+            "pairs": {
+              "2": 95,
+              "10": 95,
+              "17": 1
+            },
+            "unix": "unix",
+            "loopback": 111
+          }
+        }
+      },
+      "application": {
+        "parent": {
+          "inherited": [],
+          "creation": {
+            "ipv4_tcp": 1,
+            "ipv4_udp": 1,
+            "ipv6_tcp": 1,
+            "ipv6_udp": 1,
+            "raw": 1,
+            "packet": 1
+          },
+          "pairs": {
+            "2": 1,
+            "10": 1,
+            "17": 1
+          },
+          "unix": "unix",
+          "loopback": 1,
+          "dns": {
+            "errno": -3,
+            "type": "gaierror"
+          }
+        },
+        "analyzer_child": {
+          "parent": {
+            "inherited": [],
+            "creation": {
+              "ipv4_tcp": 1,
+              "ipv4_udp": 1,
+              "ipv6_tcp": 1,
+              "ipv6_udp": 1,
+              "raw": 1,
+              "packet": 1
+            },
+            "pairs": {
+              "2": 1,
+              "10": 1,
+              "17": 1
+            },
+            "unix": "unix",
+            "loopback": 1,
+            "dns": {
+              "errno": -3,
+              "type": "gaierror"
+            }
+          }
+        }
+      },
+      "worker": {
+        "parent": {
+          "inherited": [],
+          "creation": {
+            "ipv4_tcp": 1,
+            "ipv4_udp": 1,
+            "ipv6_tcp": 1,
+            "ipv6_udp": 1,
+            "raw": 1,
+            "packet": 1
+          },
+          "pairs": {
+            "2": 1,
+            "10": 1,
+            "17": 1
+          },
+          "unix": "unix",
+          "loopback": 1,
+          "dns": {
+            "errno": -3,
+            "type": "gaierror"
+          }
+        },
+        "analyzer_child": {
+          "parent": {
+            "inherited": [],
+            "creation": {
+              "ipv4_tcp": 1,
+              "ipv4_udp": 1,
+              "ipv6_tcp": 1,
+              "ipv6_udp": 1,
+              "raw": 1,
+              "packet": 1
+            },
+            "pairs": {
+              "2": 1,
+              "10": 1,
+              "17": 1
+            },
+            "unix": "unix",
+            "loopback": 1,
+            "dns": {
+              "errno": -3,
+              "type": "gaierror"
+            }
+          }
+        }
+      },
+      "application_startup_inherited_sockets": []
+    },
+    "seconds": 5.7905
+  },
+  {
+    "test": "browser_http_ingress",
+    "status": "PASS",
+    "detail": {
+      "http_client_cases": [
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/pair",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/pair",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/pair",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/pair",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "OPTIONS",
+          "path": "/mutate",
+          "expected": 405,
+          "actual": 405
+        },
+        {
+          "method": "CONNECT",
+          "path": "example.test:443",
+          "expected": 405,
+          "actual": 405
+        },
+        {
+          "method": "GET",
+          "path": "http://example.test/",
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "method": "GET",
+          "path": "//example.test/",
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "method": "GET",
+          "path": "/",
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "method": "GET",
+          "path": "/mutate",
+          "expected": 405,
+          "actual": 405
+        },
+        {
+          "method": "POST",
+          "path": "/pair",
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "method": "POST",
+          "path": "/pair",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/mutate",
+          "expected": 401,
+          "actual": 401
+        },
+        {
+          "method": "POST",
+          "path": "/mutate",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/mutate",
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "method": "POST",
+          "path": "/mutate",
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "method": "POST",
+          "path": "/logout",
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "method": "POST",
+          "path": "/mutate",
+          "expected": 401,
+          "actual": 401
+        }
+      ],
+      "listeners": [
+        "LISTEN 0      4096        127.0.0.1:18765      0.0.0.0:*   "
+      ],
+      "manual_browsers": "NOT_TESTED",
+      "separate_lan_device": "NOT_TESTED",
+      "http_cookie_secure_attribute": "NOT_SET; HTTPS/Secure-cookie qualification OPEN"
+    },
+    "seconds": 0.126
+  },
+  {
+    "test": "resource_limits",
+    "status": "PASS",
+    "detail": {
+      "cpu": {
+        "wall": 2.000009715000033,
+        "cpu": 0.498442124,
+        "cpu_stat": "usage_usec 745655\nuser_usec 700464\nsystem_usec 45191\nnice_usec 0\nnr_periods 29\nnr_throttled 28\nthrottled_usec 2084700\nnr_bursts 0\nburst_usec 0\n",
+        "cpu_max": "25000 100000\n"
+      },
+      "pids": {
+        "errno": 11,
+        "spawned": 15
+      },
+      "oom": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": true,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-11-29T08:43:46.823981128Z",
+        "FinishedAt": "2026-11-29T08:43:47.852419275Z"
+      },
+      "filesystem": {
+        "scratch": "marker",
+        "root_errno": 30
+      },
+      "io_max": "UNAVAILABLE: runtime warning; no throttling claim"
+    },
+    "seconds": 9.1186
+  },
+  {
+    "test": "lifecycle",
+    "status": "PASS",
+    "detail": {
+      "measurements": {
+        "create_start_seconds": 0.48074404299995876,
+        "ready_seconds": 1.5880401220001659,
+        "cooperative_stop_seconds": 0.27295114299977286,
+        "replacement_create_start_seconds": 0.5152727940003388,
+        "forced_stop_seconds": 1.3714282119999552
+      },
+      "namespace_processes": {
+        "parent": 1,
+        "child": 7,
+        "detached": 8
+      },
+      "top_before_stop": "PID                 PPID                STARTED             COMMAND\n10464               10436               Sun                 Nov 29 16:43:48 2026 python -u workload.py tree\n10530               10464               Sun                 Nov 29 16:43:50 2026 /usr/local/bin/python -u /poc/workload.py leaf\n10531               10464               Sun                 Nov 29 16:43:50 2026 /usr/local/bin/python -u /poc/workload.py leaf\n",
+      "initial_container": "4ec733200c2f813591974ac6abaae36cf54787a98d1c3246468d47581341b84d",
+      "restart_container": "4ec733200c2f813591974ac6abaae36cf54787a98d1c3246468d47581341b84d",
+      "replacement_container": "b27437c07a13cd47a4b36e585a30498b788b055b6b18467b75d3d6d5ccca0af8",
+      "replacement_scratch": "empty",
+      "writable_layer_survives_restart": true,
+      "host_proc_witness": {
+        "10464": "260799",
+        "10530": "260902",
+        "10531": "260902"
+      },
+      "descendants_after_stop": "all original PID/starttime identities absent",
+      "tmpfs_survives_restart": false
+    },
+    "seconds": 14.4684
+  },
+  {
+    "test": "crash_recovery",
+    "status": "PASS",
+    "detail": {
+      "application_state": "preserved-and-clean",
+      "worker_replaced": true,
+      "generation": {
+        "stale_rejected_fresh_committed": true
+      },
+      "application_kill_creates_stale_sockets": "restart succeeded with owner-only stale cleanup"
+    },
+    "seconds": 9.8242
+  },
+  {
+    "test": "interrupted_commit",
+    "status": "PASS",
+    "detail": {
+      "interrupted_before_commit": "no successful acknowledgement or promoted object"
+    },
+    "seconds": 4.5441
+  },
+  {
+    "test": "internal_publication_comparison",
+    "status": "PASS",
+    "detail": {
+      "internal_ingress_ready": true,
+      "host_observation": {
+        "connection_errno": 111,
+        "error": "[Errno 111] Connection refused"
+      },
+      "regular_bridge_http": 200,
+      "note": "Comparison result, not a claim that internal port publication passed"
+    },
+    "seconds": 3.342
+  },
+  {
+    "test": "restart_policy_observation",
+    "status": "PASS",
+    "detail": {
+      "container_id": "75a9ec200f272700b0a27d697005df11051f819d0208137bb1a2e74c3170b290",
+      "same_container_all_runs": true,
+      "records": [
+        {
+          "start": 2641.905458592,
+          "end": 2641.956897894
+        },
+        {
+          "start": 2644.168326594,
+          "end": 2644.218874844
+        },
+        {
+          "start": 2646.262724018,
+          "end": 2656.463231333
+        },
+        {
+          "start": 2658.476482035,
+          "end": 2658.526925589
+        },
+        {
+          "start": 2660.719110444
+        }
+      ],
+      "exit_to_next_process_start_seconds": [
+        2.211428699999942,
+        2.0438491740001155,
+        2.0132507020002777,
+        2.1921848550000504
+      ],
+      "restart_count": "4",
+      "manual_stop_suppressed_restart": true,
+      "note": "Intervals include runtime overhead; not a backoff implementation proof"
+    },
+    "seconds": 23.554
+  },
+  {
+    "test": "cleanup",
+    "status": "PASS",
+    "detail": {
+      "container": "",
+      "volume": "",
+      "network": "",
+      "compose_containers": "",
+      "compose_networks": ""
+    },
+    "seconds": 14.8194
+  },
+  {
+    "test": "repository_preservation",
+    "status": "PASS",
+    "detail": {
+      "existing_files_unchanged": 23
+    },
+    "seconds": 0.2828
+  }
+]

@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0.0",
+  "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+  "run_id": "run_00000000-0000-4000-8000-000000000001",
+  "objects": [
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000001",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 19,
+      "sha256": "b5e342dc306d29ee2e57047b757df3a56ae84d9e82d34e95b03aa280bc0b9221",
+      "representation": "raw_eml",
+      "character_length": null,
+      "retention": "temporary_input",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000002",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 26,
+      "sha256": "e70f53154f62a39e764e37dc502bbfc5f6047d7e51578b8a163f317fdca870ad",
+      "representation": "parsed_message",
+      "character_length": null,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000003",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 21,
+      "sha256": "07d0d1a3a6ec922b9e94202e4aeea70c4d99060be249e8b8d60fb5ea842eb9cc",
+      "representation": "mime_part",
+      "character_length": null,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000004",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 25,
+      "sha256": "24844bfd8eb57a04d27af92cc2e3bf19b599f8e7c1f5d7703ee64db89164bab8",
+      "representation": "decoded_bytes",
+      "character_length": null,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000005",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 24,
+      "sha256": "7670fdd23a1c97bdaffca0e73bdc17c84a7c9a1af0d0de86de4c201b4394b335",
+      "representation": "decoded_text",
+      "character_length": 24,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000006",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 26,
+      "sha256": "73905bb407ec1fdf54962d7040a18a096b306c6e20072489ea4a3497a6c0db6c",
+      "representation": "extracted_url",
+      "character_length": 26,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000007",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 12,
+      "sha256": "9b263fbcb589853137b33ddcafa5bcc5403464ead4da766d0f819348bf8d472c",
+      "representation": "normalized_domain",
+      "character_length": 12,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000008",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 24,
+      "sha256": "4c292e175510195769fe81e13e94409e029ed54313bf74552159df8d97e855ec",
+      "representation": "raster_image",
+      "character_length": null,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-000000000009",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 22,
+      "sha256": "35e2bea584887e3c036ccd6f5005e7a6163ec963a9989a68decdb201eefc9199",
+      "representation": "qr_payload",
+      "character_length": 22,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "obj_00000000-0000-4000-8000-00000000000a",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "byte_length": 26,
+      "sha256": "73905bb407ec1fdf54962d7040a18a096b306c6e20072489ea4a3497a6c0db6c",
+      "representation": "extracted_url",
+      "character_length": 26,
+      "retention": "temporary_result",
+      "storage_state": "available"
+    }
+  ],
+  "evidence": [
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000001",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "raw_eml",
+      "representation": "raw_eml",
+      "object_id": "obj_00000000-0000-4000-8000-000000000001",
+      "sha256": "b5e342dc306d29ee2e57047b757df3a56ae84d9e82d34e95b03aa280bc0b9221",
+      "trust": "application_verified_bytes",
+      "parent_ids": [],
+      "locator": {
+        "type": "message"
+      },
+      "analyzer": null,
+      "limitations": []
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000002",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "parsed_message",
+      "representation": "parsed_message",
+      "object_id": "obj_00000000-0000-4000-8000-000000000002",
+      "sha256": "e70f53154f62a39e764e37dc502bbfc5f6047d7e51578b8a163f317fdca870ad",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000001"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000003",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "mime_part",
+      "representation": "mime_part",
+      "object_id": "obj_00000000-0000-4000-8000-000000000003",
+      "sha256": "07d0d1a3a6ec922b9e94202e4aeea70c4d99060be249e8b8d60fb5ea842eb9cc",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000002"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000004",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "decoded_bytes",
+      "representation": "decoded_bytes",
+      "object_id": "obj_00000000-0000-4000-8000-000000000004",
+      "sha256": "24844bfd8eb57a04d27af92cc2e3bf19b599f8e7c1f5d7703ee64db89164bab8",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000003"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000005",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "decoded_text",
+      "representation": "decoded_text",
+      "object_id": "obj_00000000-0000-4000-8000-000000000005",
+      "sha256": "7670fdd23a1c97bdaffca0e73bdc17c84a7c9a1af0d0de86de4c201b4394b335",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000004"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000006",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "extracted_url",
+      "representation": "extracted_url",
+      "object_id": "obj_00000000-0000-4000-8000-000000000006",
+      "sha256": "73905bb407ec1fdf54962d7040a18a096b306c6e20072489ea4a3497a6c0db6c",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000005"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000007",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "normalized_domain",
+      "representation": "normalized_domain",
+      "object_id": "obj_00000000-0000-4000-8000-000000000007",
+      "sha256": "9b263fbcb589853137b33ddcafa5bcc5403464ead4da766d0f819348bf8d472c",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000006"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000008",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "raster_image",
+      "representation": "raster_image",
+      "object_id": "obj_00000000-0000-4000-8000-000000000008",
+      "sha256": "4c292e175510195769fe81e13e94409e029ed54313bf74552159df8d97e855ec",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000004"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-000000000009",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "qr_payload",
+      "representation": "qr_payload",
+      "object_id": "obj_00000000-0000-4000-8000-000000000009",
+      "sha256": "35e2bea584887e3c036ccd6f5005e7a6163ec963a9989a68decdb201eefc9199",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000008"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "ev_00000000-0000-4000-8000-00000000000a",
+      "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+      "run_id": "run_00000000-0000-4000-8000-000000000001",
+      "kind": "extracted_url",
+      "representation": "extracted_url",
+      "object_id": "obj_00000000-0000-4000-8000-00000000000a",
+      "sha256": "73905bb407ec1fdf54962d7040a18a096b306c6e20072489ea4a3497a6c0db6c",
+      "trust": "analyzer_reported",
+      "parent_ids": [
+        "ev_00000000-0000-4000-8000-000000000009"
+      ],
+      "locator": {
+        "type": "mime_part",
+        "path": [
+          0
+        ]
+      },
+      "analyzer": {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      },
+      "limitations": [
+        "Synthetic claim; not independent semantic verification."
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000001",
+      "child_id": "ev_00000000-0000-4000-8000-000000000002",
+      "transformation": {
+        "name": "parse_message",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "e70f53154f62a39e764e37dc502bbfc5f6047d7e51578b8a163f317fdca870ad"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000002",
+      "child_id": "ev_00000000-0000-4000-8000-000000000003",
+      "transformation": {
+        "name": "select_mime_part",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "07d0d1a3a6ec922b9e94202e4aeea70c4d99060be249e8b8d60fb5ea842eb9cc"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000003",
+      "child_id": "ev_00000000-0000-4000-8000-000000000004",
+      "transformation": {
+        "name": "decode_transfer",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "24844bfd8eb57a04d27af92cc2e3bf19b599f8e7c1f5d7703ee64db89164bab8"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000004",
+      "child_id": "ev_00000000-0000-4000-8000-000000000005",
+      "transformation": {
+        "name": "decode_charset",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "7670fdd23a1c97bdaffca0e73bdc17c84a7c9a1af0d0de86de4c201b4394b335"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000005",
+      "child_id": "ev_00000000-0000-4000-8000-000000000006",
+      "transformation": {
+        "name": "extract_url",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "73905bb407ec1fdf54962d7040a18a096b306c6e20072489ea4a3497a6c0db6c"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000006",
+      "child_id": "ev_00000000-0000-4000-8000-000000000007",
+      "transformation": {
+        "name": "normalize_domain",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "9b263fbcb589853137b33ddcafa5bcc5403464ead4da766d0f819348bf8d472c"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000004",
+      "child_id": "ev_00000000-0000-4000-8000-000000000008",
+      "transformation": {
+        "name": "identify_image",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "4c292e175510195769fe81e13e94409e029ed54313bf74552159df8d97e855ec"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000008",
+      "child_id": "ev_00000000-0000-4000-8000-000000000009",
+      "transformation": {
+        "name": "decode_qr",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "35e2bea584887e3c036ccd6f5005e7a6163ec963a9989a68decdb201eefc9199"
+    },
+    {
+      "parent_id": "ev_00000000-0000-4000-8000-000000000009",
+      "child_id": "ev_00000000-0000-4000-8000-00000000000a",
+      "transformation": {
+        "name": "extract_url",
+        "version": "1.0.0",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "source_locator": {
+          "type": "message"
+        },
+        "limitations": [
+          "Synthetic representation only."
+        ]
+      },
+      "child_sha256": "73905bb407ec1fdf54962d7040a18a096b306c6e20072489ea4a3497a6c0db6c"
+    }
+  ]
+}

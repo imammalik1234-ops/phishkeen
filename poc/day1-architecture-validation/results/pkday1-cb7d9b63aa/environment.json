@@ -1,0 +1,33 @@
+{
+  "ServerVersion": "29.10.1",
+  "Driver": "overlayfs",
+  "CgroupDriver": "systemd",
+  "CgroupVersion": "2",
+  "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+  "OperatingSystem": "Ubuntu 26.04.1 LTS",
+  "Architecture": "x86_64",
+  "SecurityOptions": [
+    "name=seccomp,profile=builtin",
+    "name=rootless",
+    "name=cgroupns"
+  ],
+  "Warnings": [
+    "WARNING: No cpuset support",
+    "WARNING: No io.weight support",
+    "WARNING: No io.weight (per device) support",
+    "WARNING: No io.max (rbps) support",
+    "WARNING: No io.max (wbps) support",
+    "WARNING: No io.max (riops) support",
+    "WARNING: No io.max (wiops) support"
+  ],
+  "MemoryLimit": true,
+  "PidsLimit": true,
+  "CpuCfsQuota": true,
+  "MemTotal": 7211741184,
+  "NCPU": 8,
+  "context": "rootless",
+  "endpoint": "unix:///run/user/1000/docker.sock",
+  "compose": "Docker Compose version v5.8.1",
+  "python_host": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "rootful": "inactive\ninactive"
+}

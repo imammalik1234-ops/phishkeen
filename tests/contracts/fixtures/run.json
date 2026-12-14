@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "run_00000000-0000-4000-8000-000000000001",
+  "investigation_id": "inv_00000000-0000-4000-8000-000000000001",
+  "state": "awaiting_input",
+  "created_at": "2026-11-29T00:00:00Z",
+  "started_at": null,
+  "ended_at": null,
+  "application_epoch": "epoch_00000000-0000-4000-8000-000000000001",
+  "worker_generation": null,
+  "manifest": {
+    "schema_version": "1.0.0",
+    "application_version": "0.0.0-fixture",
+    "api_version": "1.0.0",
+    "worker_protocol_version": "1.0.0",
+    "worker_image_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "parser": {
+      "id": "fixture.static",
+      "version": "1.0.0"
+    },
+    "analyzers": [
+      {
+        "id": "fixture.static",
+        "version": "1.0.0"
+      }
+    ],
+    "ruleset_version": "1.0.0",
+    "configuration_sha256": "7bcab86b83768f64296fab3e69b18520127cbfacd9ffc76e09b00908bb8e44f0",
+    "profile_id": "synthetic-contract-only",
+    "profile_version": "1.0.0",
+    "mime_features": [],
+    "image_codecs": [],
+    "qualified_profiles": [
+      "synthetic-contract-only"
+    ],
+    "capabilities": [
+      {
+        "id": "fixture-contract-check",
+        "operation": "inspect",
+        "status": "qualified",
+        "reason": "synthetic_only",
+        "analyzer": {
+          "id": "fixture.static",
+          "version": "1.0.0"
+        },
+        "qualification_id": "fixture-tests-not-runtime-qualification"
+      }
+    ],
+    "resource_limits": {
+      "raw_input_bytes": 26214400,
+      "derived_bytes": 104857600,
+      "object_count": 256,
+      "mime_depth": 20,
+      "mime_parts": 1024,
+      "image_pixels": 25000000,
+      "analysis_ms": 120000,
+      "memory_bytes": 268435456,
+      "pids": 32,
+      "cpu_millicores": 500,
+      "disk_io_throttling": "unavailable"
+    }
+  },
+  "assessment_id": null,
+  "coverage": [],
+  "coverage_plan": [],
+  "failure": null
+}

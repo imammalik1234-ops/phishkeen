@@ -1,0 +1,235 @@
+{
+  "api_version": "1.0.0",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/investigations",
+      "request": "CreateRequest",
+      "response": "InvestigationResponse",
+      "success_status": 201,
+      "path_parameters": {},
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error",
+      "response_states": [
+        "awaiting_input"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/investigations/{id}/input",
+      "request": "raw_eml",
+      "response": "RunResponse",
+      "success_status": 202,
+      "path_parameters": {
+        "id": "InvestigationId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error",
+      "response_states": [
+        "queued"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/investigations/{id}",
+      "request": null,
+      "response": "InvestigationResponse",
+      "success_status": 200,
+      "path_parameters": {
+        "id": "InvestigationId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/runs/{id}",
+      "request": null,
+      "response": "RunResponse",
+      "success_status": 200,
+      "path_parameters": {
+        "id": "RunId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/runs/{id}/cancel",
+      "request": "Empty",
+      "response": "RunResponse",
+      "success_status": 202,
+      "path_parameters": {
+        "id": "RunId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error",
+      "response_states": [
+        "cancelling",
+        "cancelled"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/runs/{id}/report",
+      "request": null,
+      "response": "ReportResponse",
+      "success_status": 200,
+      "path_parameters": {
+        "id": "RunId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/runs/{id}/evidence/{evidence_id}",
+      "request": null,
+      "response": "EvidenceResponse",
+      "success_status": 200,
+      "path_parameters": {
+        "id": "RunId",
+        "evidence_id": "EvidenceId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/runs/{id}/save",
+      "request": "SaveRequest",
+      "response": "SaveResponse",
+      "success_status": 200,
+      "path_parameters": {
+        "id": "RunId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/investigations/{id}/reanalyze",
+      "request": "ReanalyzeRequest",
+      "response": "RunResponse",
+      "success_status": 202,
+      "path_parameters": {
+        "id": "InvestigationId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error",
+      "response_states": [
+        "queued"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/history",
+      "request": null,
+      "response": "HistoryResponse",
+      "success_status": 200,
+      "path_parameters": {},
+      "query": "PageQuery",
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/investigations/{id}",
+      "request": null,
+      "response": "DeleteResponse",
+      "success_status": 202,
+      "path_parameters": {
+        "id": "InvestigationId"
+      },
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/capabilities",
+      "request": null,
+      "response": "CapabilitiesResponse",
+      "success_status": 200,
+      "path_parameters": {},
+      "query": null,
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/settings",
+      "request": null,
+      "response": "SettingsResponse",
+      "success_status": 200,
+      "path_parameters": {},
+      "query": null,
+      "session_required": true,
+      "csrf_required": false,
+      "error_schema": "Error"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/settings",
+      "request": "SettingsPatch",
+      "response": "SettingsResponse",
+      "success_status": 200,
+      "path_parameters": {},
+      "query": null,
+      "session_required": true,
+      "csrf_required": true,
+      "error_schema": "Error"
+    }
+  ],
+  "error_status": {
+    "INVALID_REQUEST": 400,
+    "INVALID_IDENTIFIER": 400,
+    "UNAUTHORIZED": 401,
+    "CSRF_FAILED": 403,
+    "FORBIDDEN": 403,
+    "NOT_FOUND": 404,
+    "EVIDENCE_MISSING": 404,
+    "STATE_CONFLICT": 409,
+    "QUEUE_BUSY": 409,
+    "CANCEL_CONFLICT": 409,
+    "RETENTION_EXPIRED": 410,
+    "INPUT_UNAVAILABLE": 410,
+    "UPLOAD_TOO_LARGE": 413,
+    "UNSUPPORTED_INPUT": 415,
+    "UPLOAD_INCOMPLETE": 400,
+    "UPLOAD_TIMEOUT": 408,
+    "UPLOAD_QUOTA": 507,
+    "INTERRUPTED": 409,
+    "VERSION_INCOMPATIBLE": 409,
+    "WORKER_UNAVAILABLE": 503,
+    "INTERNAL_ERROR": 500
+  },
+  "raw_input": {
+    "content_type": "application/octet-stream",
+    "content_encoding": "identity",
+    "body_kind": "raw_eml",
+    "actual_byte_count_required": true,
+    "parser_before_finalization": false
+  }
+}

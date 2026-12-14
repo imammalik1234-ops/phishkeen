@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_id": "snap_00000000-0000-4000-8000-000000000001",
+  "snapshot_sha256": "4d0f652c5384fdb27de4527776d9142e6f452e9488d7dad1b6e94686c489d434",
+  "text_mode": "plain_untrusted",
+  "sections": [
+    {
+      "id": "facts",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [
+        "ev_00000000-0000-4000-8000-000000000001"
+      ],
+      "finding_ids": []
+    },
+    {
+      "id": "indicators",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": [
+        "find_00000000-0000-4000-8000-000000000001"
+      ]
+    },
+    {
+      "id": "hypotheses",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "id": "analyst_context",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "id": "conflicts",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "id": "inspection_failures",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "id": "coverage",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": []
+    },
+    {
+      "id": "assessment",
+      "paragraphs": [
+        "Synthetic display text; escape at rendering."
+      ],
+      "evidence_ids": [],
+      "finding_ids": []
+    }
+  ]
+}

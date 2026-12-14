@@ -1,0 +1,434 @@
+[
+  {
+    "test": "environment",
+    "status": "PASS",
+    "detail": {
+      "ServerVersion": "29.10.1",
+      "Driver": "overlayfs",
+      "CgroupDriver": "systemd",
+      "CgroupVersion": "2",
+      "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+      "OperatingSystem": "Ubuntu 26.04.1 LTS",
+      "Architecture": "x86_64",
+      "SecurityOptions": [
+        "name=seccomp,profile=builtin",
+        "name=rootless",
+        "name=cgroupns"
+      ],
+      "Warnings": [
+        "WARNING: No cpuset support",
+        "WARNING: No io.weight support",
+        "WARNING: No io.weight (per device) support",
+        "WARNING: No io.max (rbps) support",
+        "WARNING: No io.max (wbps) support",
+        "WARNING: No io.max (riops) support",
+        "WARNING: No io.max (wiops) support"
+      ],
+      "MemoryLimit": true,
+      "PidsLimit": true,
+      "CpuCfsQuota": true,
+      "MemTotal": 7211741184,
+      "NCPU": 8,
+      "context": "rootless",
+      "endpoint": "unix:///run/user/1000/docker.sock",
+      "compose": "Docker Compose version v5.8.1",
+      "python_host": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "rootful": "inactive\ninactive"
+    },
+    "seconds": 0.6956
+  },
+  {
+    "test": "unit",
+    "status": "PASS",
+    "detail": {
+      "output": "test_csrf_and_session (test_unit.BrowserTests.test_csrf_and_session) ... ok\ntest_forwarding_and_get (test_unit.BrowserTests.test_forwarding_and_get) ... ok\ntest_hosts (test_unit.BrowserTests.test_hosts) ... ok\ntest_inert_headers_and_content (test_unit.BrowserTests.test_inert_headers_and_content) ... ok\ntest_logout_reuse (test_unit.BrowserTests.test_logout_reuse) ... ok\ntest_origin_missing_null_and_other (test_unit.BrowserTests.test_origin_missing_null_and_other) ... ok\ntest_pair_expiration (test_unit.BrowserTests.test_pair_expiration) ... ok\ntest_pair_single_use (test_unit.BrowserTests.test_pair_single_use) ... ok\ntest_absolute_slow_frame_deadline (test_unit.ProtocolTests.test_absolute_slow_frame_deadline) ... ok\ntest_blocked_write_deadline (test_unit.ProtocolTests.test_blocked_write_deadline) ... ok\ntest_roundtrip (test_unit.ProtocolTests.test_roundtrip) ... ok\ntest_size_before_allocation (test_unit.ProtocolTests.test_size_before_allocation) ... ok\ntest_truncated (test_unit.ProtocolTests.test_truncated) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.856s\n\nOK\n"
+    },
+    "seconds": 1.1592
+  },
+  {
+    "test": "existing_repository_tests",
+    "status": "PASS",
+    "detail": {
+      "output": "test_dates_traceability_privacy_and_preservation (test_audit_mbox_metadata.MetadataAuditTests.test_dates_traceability_privacy_and_preservation) ... ok\ntest_duplicates_across_files_and_no_payload_decoding (test_audit_mbox_metadata.MetadataAuditTests.test_duplicates_across_files_and_no_payload_decoding) ... ok\ntest_every_date_header_is_inspected (test_audit_mbox_metadata.MetadataAuditTests.test_every_date_header_is_inspected) ... ok\ntest_missing_file_not_created_and_ambiguous_names_rejected (test_audit_mbox_metadata.MetadataAuditTests.test_missing_file_not_created_and_ambiguous_names_rejected) ... ok\ntest_multiple_ids_agree_conflict_and_secondary_ids_are_grouped (test_audit_mbox_metadata.MetadataAuditTests.test_multiple_ids_agree_conflict_and_secondary_ids_are_grouped) ... ok\ntest_normalization_unknown_year_and_multiple_headers (test_audit_mbox_metadata.MetadataAuditTests.test_normalization_unknown_year_and_multiple_headers) ... ok\ntest_duplicate_detection_independent_of_ids_no_deletion (test_ingest_nazario.IngestionTests.test_duplicate_detection_independent_of_ids_no_deletion) ... ok\ntest_html_inert_conversion_and_charset_fallback (test_ingest_nazario.IngestionTests.test_html_inert_conversion_and_charset_fallback) ... ok\ntest_limits_and_empty_body_are_flagged (test_ingest_nazario.IngestionTests.test_limits_and_empty_body_are_flagged) ... ok\ntest_mime_selection_and_attachment_not_decoded (test_ingest_nazario.IngestionTests.test_mime_selection_and_attachment_not_decoded) ... ok\ntest_provenance_labels_anomalies_and_reproducibility (test_ingest_nazario.IngestionTests.test_provenance_labels_anomalies_and_reproducibility) ... ok\ntest_unregistered_source_rejected (test_ingest_nazario.IngestionTests.test_unregistered_source_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.045s\n\nOK\n"
+    },
+    "seconds": 0.5185
+  },
+  {
+    "test": "build",
+    "status": "PASS",
+    "detail": {
+      "base": "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+      "image": "pkday1-6a3c41f22f:poc"
+    },
+    "seconds": 3.7382
+  },
+  {
+    "test": "deployment",
+    "status": "PASS",
+    "detail": {
+      "worker_ready": true
+    },
+    "seconds": 4.5614
+  },
+  {
+    "test": "effective_boundaries",
+    "status": "PASS",
+    "detail": {
+      "application": {
+        "user": "10001:20001",
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "pkday1-6a3c41f22f-http",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-6a3c41f22f-http/_data",
+            "Destination": "/http",
+            "Driver": "local",
+            "Mode": "rw",
+            "RW": true,
+            "Propagation": ""
+          },
+          {
+            "Type": "volume",
+            "Name": "pkday1-6a3c41f22f-ipc",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-6a3c41f22f-ipc/_data",
+            "Destination": "/ipc",
+            "Driver": "local",
+            "Mode": "rw",
+            "RW": true,
+            "Propagation": ""
+          },
+          {
+            "Type": "volume",
+            "Name": "pkday1-6a3c41f22f-state",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-6a3c41f22f-state/_data",
+            "Destination": "/state",
+            "Driver": "local",
+            "Mode": "rw",
+            "RW": true,
+            "Propagation": ""
+          }
+        ],
+        "network": "none",
+        "ports": {},
+        "readonly": true,
+        "cap_drop": [
+          "ALL"
+        ]
+      },
+      "worker": {
+        "user": "10002:20002",
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "pkday1-6a3c41f22f-ipc",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-6a3c41f22f-ipc/_data",
+            "Destination": "/ipc",
+            "Driver": "local",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": ""
+          }
+        ],
+        "network": "none",
+        "ports": {},
+        "readonly": true,
+        "cap_drop": [
+          "ALL"
+        ]
+      },
+      "ingress": {
+        "user": "10000:20001",
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "pkday1-6a3c41f22f-http",
+            "Source": "/home/imamm/.local/share/docker/volumes/pkday1-6a3c41f22f-http/_data",
+            "Destination": "/http",
+            "Driver": "local",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": ""
+          }
+        ],
+        "network": "pkday1-6a3c41f22f_ingress",
+        "ports": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "18765"
+            }
+          ]
+        },
+        "readonly": true,
+        "cap_drop": [
+          "ALL"
+        ]
+      }
+    },
+    "seconds": 1.5225
+  },
+  {
+    "test": "ipc",
+    "status": "FAIL",
+    "error": "['docker', '--context', 'rootless', 'exec', '5b5acd6598d965eaba2a6299de783b7e9f0c916da164c8d957d458d988cdde28']: Traceback (most recent call last):\n  File \"/poc/exercise.py\", line 82, in <module>\n    assert sock.recv(1) == b\"\"\n           ~~~~~~~~~^^^\nTimeoutError: timed out\n ",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 52, in record\n    detail = function()\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 188, in ipc\n    out[mode] = json.loads(self.execute(\"worker\", \"exercise.py\", mode).stdout)\n                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 130, in execute\n    return self.docker(*command, self.cid(service), \"python\", \"-u\", *args, check=check)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 44, in docker\n    return self.command([\"docker\", \"--context\", \"rootless\", *map(str, args)], **kwargs)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 40, in command\n    raise RuntimeError(f\"{args[:5]}: {result.stderr[-2000:]} {result.stdout[-1000:]}\")\nRuntimeError: ['docker', '--context', 'rootless', 'exec', '5b5acd6598d965eaba2a6299de783b7e9f0c916da164c8d957d458d988cdde28']: Traceback (most recent call last):\n  File \"/poc/exercise.py\", line 82, in <module>\n    assert sock.recv(1) == b\"\"\n           ~~~~~~~~~^^^\nTimeoutError: timed out\n \n",
+    "seconds": 2.9557
+  },
+  {
+    "test": "network_isolation",
+    "status": "PASS",
+    "detail": {
+      "none_only_baseline": {
+        "parent": {
+          "inherited": [],
+          "creation": {
+            "ipv4_tcp": "created",
+            "ipv4_udp": "created",
+            "ipv6_tcp": "created",
+            "ipv6_udp": "created",
+            "raw": 93,
+            "packet": 1
+          },
+          "pairs": {
+            "2": 95,
+            "10": 95,
+            "17": 1
+          },
+          "unix": "unix",
+          "loopback": 111
+        },
+        "analyzer_child": {
+          "parent": {
+            "inherited": [],
+            "creation": {
+              "ipv4_tcp": "created",
+              "ipv4_udp": "created",
+              "ipv6_tcp": "created",
+              "ipv6_udp": "created",
+              "raw": 93,
+              "packet": 1
+            },
+            "pairs": {
+              "2": 95,
+              "10": 95,
+              "17": 1
+            },
+            "unix": "unix",
+            "loopback": 111
+          }
+        }
+      },
+      "application": {
+        "parent": {
+          "inherited": [],
+          "creation": {
+            "ipv4_tcp": 1,
+            "ipv4_udp": 1,
+            "ipv6_tcp": 1,
+            "ipv6_udp": 1,
+            "raw": 1,
+            "packet": 1
+          },
+          "pairs": {
+            "2": 1,
+            "10": 1,
+            "17": 1
+          },
+          "unix": "unix",
+          "loopback": 1,
+          "dns": {
+            "errno": -3,
+            "type": "gaierror"
+          }
+        },
+        "analyzer_child": {
+          "parent": {
+            "inherited": [],
+            "creation": {
+              "ipv4_tcp": 1,
+              "ipv4_udp": 1,
+              "ipv6_tcp": 1,
+              "ipv6_udp": 1,
+              "raw": 1,
+              "packet": 1
+            },
+            "pairs": {
+              "2": 1,
+              "10": 1,
+              "17": 1
+            },
+            "unix": "unix",
+            "loopback": 1,
+            "dns": {
+              "errno": -3,
+              "type": "gaierror"
+            }
+          }
+        }
+      },
+      "worker": {
+        "parent": {
+          "inherited": [],
+          "creation": {
+            "ipv4_tcp": 1,
+            "ipv4_udp": 1,
+            "ipv6_tcp": 1,
+            "ipv6_udp": 1,
+            "raw": 1,
+            "packet": 1
+          },
+          "pairs": {
+            "2": 1,
+            "10": 1,
+            "17": 1
+          },
+          "unix": "unix",
+          "loopback": 1,
+          "dns": {
+            "errno": -3,
+            "type": "gaierror"
+          }
+        },
+        "analyzer_child": {
+          "parent": {
+            "inherited": [],
+            "creation": {
+              "ipv4_tcp": 1,
+              "ipv4_udp": 1,
+              "ipv6_tcp": 1,
+              "ipv6_udp": 1,
+              "raw": 1,
+              "packet": 1
+            },
+            "pairs": {
+              "2": 1,
+              "10": 1,
+              "17": 1
+            },
+            "unix": "unix",
+            "loopback": 1,
+            "dns": {
+              "errno": -3,
+              "type": "gaierror"
+            }
+          }
+        }
+      }
+    },
+    "seconds": 5.0951
+  },
+  {
+    "test": "browser_http_ingress",
+    "status": "FAIL",
+    "error": "('GET', '//example.test/', 405, 400)",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 52, in record\n    detail = function()\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 228, in browser\n    expect(\"GET\", \"//example.test/\", 400)\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 211, in expect\n    assert code == status, (method, path, code, status)\n           ^^^^^^^^^^^^^^\nAssertionError: ('GET', '//example.test/', 405, 400)\n",
+    "seconds": 0.0658
+  },
+  {
+    "test": "resource_limits",
+    "status": "PASS",
+    "detail": {
+      "cpu": {
+        "wall": 2.0000250990001405,
+        "cpu": 0.498708746,
+        "cpu_stat": "usage_usec 745704\nuser_usec 710749\nsystem_usec 34954\nnice_usec 0\nnr_periods 29\nnr_throttled 28\nthrottled_usec 2061112\nnr_bursts 0\nburst_usec 0\n",
+        "cpu_max": "25000 100000\n"
+      },
+      "pids": {
+        "errno": 11,
+        "spawned": 15
+      },
+      "oom": {
+        "Status": "exited",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": true,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 137,
+        "Error": "",
+        "StartedAt": "2026-11-29T08:41:19.997630793Z",
+        "FinishedAt": "2026-11-29T08:41:21.090445564Z"
+      },
+      "filesystem": {
+        "scratch": "marker",
+        "root_errno": 30
+      },
+      "io_max": "UNAVAILABLE: runtime warning; no throttling claim"
+    },
+    "seconds": 9.1485
+  },
+  {
+    "test": "lifecycle",
+    "status": "PASS",
+    "detail": {
+      "measurements": {
+        "create_start_seconds": 0.4928204990001177,
+        "ready_seconds": 1.6145581229998243,
+        "cooperative_stop_seconds": 0.3680598569999347,
+        "replacement_create_start_seconds": 0.4656481669999266,
+        "forced_stop_seconds": 1.300993121999909
+      },
+      "namespace_processes": {
+        "parent": 1,
+        "child": 7,
+        "detached": 8
+      },
+      "top_before_stop": "PID                 PPID                STARTED             COMMAND\n6431                6405                Sun                 Nov 29 16:41:22 2026 python -u workload.py tree\n6498                6431                Sun                 Nov 29 16:41:23 2026 /usr/local/bin/python -u /poc/workload.py leaf\n6499                6431                Sun                 Nov 29 16:41:23 2026 /usr/local/bin/python -u /poc/workload.py leaf\n",
+      "initial_container": "6a58fc29c13aa30860f3ee31341c54de0aae661f784b0d662f7060bd3ff417c5",
+      "restart_container": "6a58fc29c13aa30860f3ee31341c54de0aae661f784b0d662f7060bd3ff417c5",
+      "replacement_container": "54c66b13e4fd00e4b0c66d9fee176c27a33e7ffff4ee4c9618d709d3446d84df",
+      "replacement_scratch": "empty",
+      "writable_layer_survives_restart": true,
+      "host_proc_witness": {
+        "6431": "246154",
+        "6498": "246261",
+        "6499": "246261"
+      },
+      "descendants_after_stop": "all original PID/starttime identities absent",
+      "tmpfs_survives_restart": false
+    },
+    "seconds": 15.5734
+  },
+  {
+    "test": "crash_recovery",
+    "status": "PASS",
+    "detail": {
+      "application_state": "preserved-and-clean",
+      "worker_replaced": true,
+      "generation": {
+        "stale_rejected_fresh_committed": true
+      },
+      "application_kill_creates_stale_sockets": "restart succeeded with owner-only stale cleanup"
+    },
+    "seconds": 9.868
+  },
+  {
+    "test": "interrupted_commit",
+    "status": "FAIL",
+    "error": "('', 'Traceback (most recent call last):\\n  File \"/poc/exercise.py\", line 114, in <module>\\n    raise AssertionError(terminal)\\nAssertionError: {\\'stage\\': \\'committed\\', \\'job\\': \\'interrupted\\'}\\n')",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 52, in record\n    detail = function()\n  File \"/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/run.py\", line 370, in interrupted_commit\n    assert process.returncode == 0 and \"incomplete_not_successful\" in output, (output, error)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('', 'Traceback (most recent call last):\\n  File \"/poc/exercise.py\", line 114, in <module>\\n    raise AssertionError(terminal)\\nAssertionError: {\\'stage\\': \\'committed\\', \\'job\\': \\'interrupted\\'}\\n')\n",
+    "seconds": 2.2798
+  },
+  {
+    "test": "cleanup",
+    "status": "PASS",
+    "detail": {
+      "container": "",
+      "volume": "",
+      "network": "",
+      "compose_containers": "",
+      "compose_networks": ""
+    },
+    "seconds": 14.2119
+  },
+  {
+    "test": "repository_preservation",
+    "status": "PASS",
+    "detail": {
+      "existing_files_unchanged": 23
+    },
+    "seconds": 0.2853
+  }
+]

@@ -1,0 +1,2 @@
+<img src="https://example.test/pixel" onerror="alert(1)">
+https://example.test/login

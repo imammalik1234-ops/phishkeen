@@ -1,0 +1,1130 @@
+[
+  {
+    "argv": [
+      "docker",
+      "context",
+      "show"
+    ],
+    "returncode": 0,
+    "seconds": 0.1324,
+    "stdout": "rootless\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "systemctl",
+      "--user",
+      "is-active",
+      "docker"
+    ],
+    "returncode": 0,
+    "seconds": 0.0114,
+    "stdout": "active\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "systemctl",
+      "is-active",
+      "docker.service",
+      "docker.socket"
+    ],
+    "returncode": 3,
+    "seconds": 0.0167,
+    "stdout": "inactive\ninactive\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "context",
+      "inspect",
+      "rootless",
+      "--format",
+      "{{.Endpoints.docker.Host}}"
+    ],
+    "returncode": 0,
+    "seconds": 0.1343,
+    "stdout": "unix:///run/user/1000/docker.sock\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "version"
+    ],
+    "returncode": 0,
+    "seconds": 0.1782,
+    "stdout": "Docker Compose version v5.8.1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "seconds": 1.1121,
+    "stdout": "",
+    "stderr": "test_csrf_and_session (test_unit.BrowserTests.test_csrf_and_session) ... ok\ntest_forwarding_and_get (test_unit.BrowserTests.test_forwarding_and_get) ... ok\ntest_hosts (test_unit.BrowserTests.test_hosts) ... ok\ntest_inert_headers_and_content (test_unit.BrowserTests.test_inert_headers_and_content) ... ok\ntest_logout_reuse (test_unit.BrowserTests.test_logout_reuse) ... ok\ntest_origin_missing_null_and_other (test_unit.BrowserTests.test_origin_missing_null_and_other) ... ok\ntest_pair_expiration (test_unit.BrowserTests.test_pair_expiration) ... ok\ntest_pair_single_use (test_unit.BrowserTests.test_pair_single_use) ... ok\ntest_absolute_slow_frame_deadline (test_unit.ProtocolTests.test_absolute_slow_frame_deadline) ... ok\ntest_blocked_write_deadline (test_unit.ProtocolTests.test_blocked_write_deadline) ... ok\ntest_roundtrip (test_unit.ProtocolTests.test_roundtrip) ... ok\ntest_size_before_allocation (test_unit.ProtocolTests.test_size_before_allocation) ... ok\ntest_truncated (test_unit.ProtocolTests.test_truncated) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.856s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "build",
+      "--network",
+      "none",
+      "--build-arg",
+      "BASE_IMAGE=python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "-t",
+      "pkday1-b0f8c38800:poc",
+      "."
+    ],
+    "returncode": 0,
+    "seconds": 2.5165,
+    "stdout": "",
+    "stderr": "#0 building with \"rootless\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 222B 0.0s done\n#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)\n#1 DONE 0.1s\n\n#2 [internal] load metadata for docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 76B 0.0s done\n#3 DONE 0.1s\n\n#4 [internal] load build context\n#4 ...\n\n#5 [1/4] FROM docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3\n#5 resolve docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.1s done\n#5 DONE 0.1s\n\n#4 [internal] load build context\n#4 transferring context: 6.68kB 0.1s done\n#4 DONE 0.2s\n\n#6 [2/4] WORKDIR /poc\n#6 CACHED\n\n#7 [3/4] COPY src/ /poc/\n#7 DONE 0.1s\n\n#8 [4/4] COPY fixtures/ /fixtures/\n#8 DONE 0.1s\n\n#9 exporting to image\n#9 exporting layers\n#9 exporting layers 0.2s done\n#9 exporting manifest sha256:15eca4561a5c08eafec944d45ca169154e4ddc052a9610dfc36a13f0cf7d6950 0.0s done\n#9 exporting config sha256:338e58a01df10b6f1afeffcc776f458727ccfab2e40b66c2e9e48229d9558604 0.0s done\n#9 exporting attestation manifest sha256:503cc224bc31e02e446f619d33b463b0bf9695d05fbb069ca590ffc4e5ef820c\n#9 exporting attestation manifest sha256:503cc224bc31e02e446f619d33b463b0bf9695d05fbb069ca590ffc4e5ef820c 0.0s done\n#9 exporting manifest list sha256:343d86fa99330f22e54b131f53c0984154aa9cf394553c393d587526cefbef85 0.0s done\n#9 naming to docker.io/library/pkday1-b0f8c38800:poc done\n#9 unpacking to docker.io/library/pkday1-b0f8c38800:poc 0.1s done\n#9 DONE 0.6s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "config",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "seconds": 0.3709,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "create",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "pkday1-b0f8c38800-http"
+    ],
+    "returncode": 0,
+    "seconds": 0.1303,
+    "stdout": "pkday1-b0f8c38800-http\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "create",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "pkday1-b0f8c38800-ipc"
+    ],
+    "returncode": 0,
+    "seconds": 0.1239,
+    "stdout": "pkday1-b0f8c38800-ipc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "create",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "pkday1-b0f8c38800-state"
+    ],
+    "returncode": 0,
+    "seconds": 0.1895,
+    "stdout": "pkday1-b0f8c38800-state\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "run",
+      "--rm",
+      "--name",
+      "pkday1-b0f8c38800-init",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "--network",
+      "none",
+      "--user",
+      "0",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "CHOWN",
+      "--cap-add",
+      "FOWNER",
+      "-v",
+      "pkday1-b0f8c38800-http:/http",
+      "-v",
+      "pkday1-b0f8c38800-ipc:/ipc",
+      "-v",
+      "pkday1-b0f8c38800-state:/state",
+      "pkday1-b0f8c38800:poc",
+      "init_volumes.py"
+    ],
+    "returncode": 0,
+    "seconds": 0.6618,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "up",
+      "-d"
+    ],
+    "returncode": 0,
+    "seconds": 1.4723,
+    "stdout": "",
+    "stderr": " Container pkday1-b0f8c38800-worker-1 Creating \n Container pkday1-b0f8c38800-application-1 Creating \n Network pkday1-b0f8c38800_ingress Creating \n Network pkday1-b0f8c38800_ingress Created \n Container pkday1-b0f8c38800-ingress-1 Creating \n Container pkday1-b0f8c38800-application-1 Created \n Container pkday1-b0f8c38800-worker-1 Created \n Container pkday1-b0f8c38800-ingress-1 Created \n Container pkday1-b0f8c38800-worker-1 Starting \n Container pkday1-b0f8c38800-application-1 Starting \n Container pkday1-b0f8c38800-ingress-1 Starting \n Container pkday1-b0f8c38800-worker-1 Started \n Container pkday1-b0f8c38800-application-1 Started \n Container pkday1-b0f8c38800-ingress-1 Started \n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "logs",
+      "--no-color",
+      "worker"
+    ],
+    "returncode": 0,
+    "seconds": 0.2897,
+    "stdout": "worker-1  | {\"startup_network\": {\"inherited\": [], \"creation\": {\"ipv4_tcp\": 1, \"ipv4_udp\": 1, \"ipv6_tcp\": 1, \"ipv6_udp\": 1, \"raw\": 1, \"packet\": 1}, \"pairs\": {\"2\": 1, \"10\": 1, \"17\": 1}, \"unix\": \"unix\", \"loopback\": 1, \"dns\": {\"errno\": -3, \"type\": \"gaierror\"}}}\nworker-1  | ready\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "ps",
+      "-aq",
+      "worker"
+    ],
+    "returncode": 0,
+    "seconds": 0.2913,
+    "stdout": "07fc6ffce356c9c6e845c8df3ed4610433c0458779f88e6cf6319e30691a1b43\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "07fc6ffce356c9c6e845c8df3ed4610433c0458779f88e6cf6319e30691a1b43",
+      "python",
+      "-u",
+      "exercise.py",
+      "permissions"
+    ],
+    "returncode": 0,
+    "seconds": 0.4912,
+    "stdout": "{\"socket\": {\"uid\": 10001, \"gid\": 20002, \"mode\": \"0o660\"}, \"create\": 30, \"unlink\": 30, \"replace\": 30}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "ps",
+      "-aq",
+      "worker"
+    ],
+    "returncode": 0,
+    "seconds": 0.275,
+    "stdout": "07fc6ffce356c9c6e845c8df3ed4610433c0458779f88e6cf6319e30691a1b43\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "07fc6ffce356c9c6e845c8df3ed4610433c0458779f88e6cf6319e30691a1b43",
+      "python",
+      "-u",
+      "exercise.py",
+      "frames"
+    ],
+    "returncode": 0,
+    "seconds": 2.0155,
+    "stdout": "{\"commit_delay\": 0.3129499409997152, \"truncated\": \"closed\", \"oversized\": \"closed\", \"badjson\": \"closed\", \"stall_closed_seconds\": 0.7511070030000155, \"lost_ack_duplicate\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "ps",
+      "-aq",
+      "worker"
+    ],
+    "returncode": 0,
+    "seconds": 0.2858,
+    "stdout": "07fc6ffce356c9c6e845c8df3ed4610433c0458779f88e6cf6319e30691a1b43\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "--user",
+      "10999:20999",
+      "07fc6ffce356c9c6e845c8df3ed4610433c0458779f88e6cf6319e30691a1b43",
+      "python",
+      "-u",
+      "exercise.py",
+      "unauthorized"
+    ],
+    "returncode": 0,
+    "seconds": 0.5003,
+    "stdout": "{\"connect\": 13}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "ps",
+      "-aq",
+      "ingress"
+    ],
+    "returncode": 0,
+    "seconds": 0.276,
+    "stdout": "a20e3b991b950c3ecf33e2327265dc276dcd49af27b5180cec1d937db575872d\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "a20e3b991b950c3ecf33e2327265dc276dcd49af27b5180cec1d937db575872d",
+      "python",
+      "-u",
+      "exercise.py",
+      "ingress-boundary"
+    ],
+    "returncode": 0,
+    "seconds": 0.6764,
+    "stdout": "{\"socket\": {\"uid\": 10001, \"gid\": 20001, \"mode\": \"0o660\"}, \"create\": 30, \"unlink\": 30, \"only_http_mount\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "ps",
+      "-aq",
+      "application"
+    ],
+    "returncode": 0,
+    "seconds": 0.3098,
+    "stdout": "473b2e878c6f04310a056284c658f903f6d6d95bb70a4acc4e2102653904bb32\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "473b2e878c6f04310a056284c658f903f6d6d95bb70a4acc4e2102653904bb32",
+      "python",
+      "-u",
+      "exercise.py",
+      "duplicate-owner"
+    ],
+    "returncode": 0,
+    "seconds": 0.6243,
+    "stdout": "{\"exclusive_owner\": true}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "ps",
+      "-aq",
+      "ingress"
+    ],
+    "returncode": 0,
+    "seconds": 0.2891,
+    "stdout": "a20e3b991b950c3ecf33e2327265dc276dcd49af27b5180cec1d937db575872d\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "--user",
+      "10999:20999",
+      "a20e3b991b950c3ecf33e2327265dc276dcd49af27b5180cec1d937db575872d",
+      "python",
+      "-u",
+      "-c",
+      "import socket; s=socket.socket(socket.AF_UNIX); s.connect('/http/app.sock')"
+    ],
+    "returncode": 1,
+    "seconds": 0.5989,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import socket; s=socket.socket(socket.AF_UNIX); s.connect('/http/app.sock')\n                                                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "run",
+      "--name",
+      "pkday1-b0f8c38800-tree",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "--network",
+      "none",
+      "--user",
+      "10002:20002",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--memory",
+      "96m",
+      "--pids-limit",
+      "16",
+      "--cpus",
+      "0.25",
+      "--read-only",
+      "--security-opt",
+      "seccomp=/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/seccomp/no-ip.json",
+      "--tmpfs",
+      "/scratch:rw,size=4m,uid=10002,gid=20002,mode=0700",
+      "-d",
+      "pkday1-b0f8c38800:poc",
+      "workload.py",
+      "tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.5461,
+    "stdout": "30894a34cda964908190e2ac8822a35abfb9a0908b44d1f8dcedfbc2d788ea3a\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "logs",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1336,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "logs",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.134,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "logs",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1975,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "logs",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.2105,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "logs",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1361,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "logs",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1309,
+    "stdout": "{\"parent\": 1, \"child\": 7, \"detached\": 8}\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "top",
+      "pkday1-b0f8c38800-tree",
+      "-eo",
+      "pid,ppid,lstart,args"
+    ],
+    "returncode": 0,
+    "seconds": 0.1468,
+    "stdout": "PID                 PPID                STARTED             COMMAND\n15293               15266               Sun                 Nov 29 16:46:23 2026 python -u workload.py tree\n15359               15293               Sun                 Nov 29 16:46:24 2026 /usr/local/bin/python -u /poc/workload.py leaf\n15360               15293               Sun                 Nov 29 16:46:24 2026 /usr/local/bin/python -u /poc/workload.py leaf\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "stop",
+      "--time",
+      "2",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.3001,
+    "stdout": "Flag --time has been deprecated, use --timeout instead\npkday1-b0f8c38800-tree\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "inspect",
+      "--format",
+      "{{.State.Running}}",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1213,
+    "stdout": "false\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "top",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 1,
+    "seconds": 0.1234,
+    "stdout": "",
+    "stderr": "Error response from daemon: container 30894a34cda964908190e2ac8822a35abfb9a0908b44d1f8dcedfbc2d788ea3a is not running\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "start",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.3311,
+    "stdout": "pkday1-b0f8c38800-tree\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1609,
+    "stdout": "30894a34cda964908190e2ac8822a35abfb9a0908b44d1f8dcedfbc2d788ea3a\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "kill",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.2963,
+    "stdout": "pkday1-b0f8c38800-tree\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "wait",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1222,
+    "stdout": "137\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "rm",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1852,
+    "stdout": "pkday1-b0f8c38800-tree\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "run",
+      "--name",
+      "pkday1-b0f8c38800-replacement",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "--network",
+      "none",
+      "--user",
+      "10002:20002",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--memory",
+      "96m",
+      "--pids-limit",
+      "16",
+      "--cpus",
+      "0.25",
+      "--read-only",
+      "--security-opt",
+      "seccomp=/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/seccomp/no-ip.json",
+      "--tmpfs",
+      "/scratch:rw,size=4m,uid=10002,gid=20002,mode=0700",
+      "-d",
+      "pkday1-b0f8c38800:poc",
+      "workload.py",
+      "idle"
+    ],
+    "returncode": 0,
+    "seconds": 0.4732,
+    "stdout": "59619564d60ddb8edabaa830969f21ada3716cb35e6254755a107e50b9d566e4\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "59619564d60ddb8edabaa830969f21ada3716cb35e6254755a107e50b9d566e4",
+      "python",
+      "-c",
+      "from pathlib import Path; assert not Path('/scratch/marker').exists(); print('empty')"
+    ],
+    "returncode": 0,
+    "seconds": 1.5453,
+    "stdout": "empty\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "run",
+      "--name",
+      "pkday1-b0f8c38800-persistence",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "--network",
+      "none",
+      "--user",
+      "10002:20002",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--memory",
+      "96m",
+      "--pids-limit",
+      "16",
+      "--cpus",
+      "0.25",
+      "--security-opt",
+      "seccomp=/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/seccomp/no-ip.json",
+      "--tmpfs",
+      "/scratch:rw,size=4m,uid=10002,gid=20002,mode=0700",
+      "-d",
+      "pkday1-b0f8c38800:poc",
+      "workload.py",
+      "idle"
+    ],
+    "returncode": 0,
+    "seconds": 0.4605,
+    "stdout": "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa",
+      "python",
+      "-c",
+      "from pathlib import Path; Path('/tmp/restart-marker').write_text('synthetic')"
+    ],
+    "returncode": 0,
+    "seconds": 1.5227,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa",
+      "python",
+      "-c",
+      "from pathlib import Path; Path('/scratch/restart-marker').write_text('synthetic')"
+    ],
+    "returncode": 0,
+    "seconds": 0.6936,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "stop",
+      "--time",
+      "1",
+      "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa"
+    ],
+    "returncode": 0,
+    "seconds": 1.296,
+    "stdout": "Flag --time has been deprecated, use --timeout instead\n151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "start",
+      "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa"
+    ],
+    "returncode": 0,
+    "seconds": 0.3256,
+    "stdout": "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa",
+      "python",
+      "-c",
+      "from pathlib import Path; print(Path('/tmp/restart-marker').read_text())"
+    ],
+    "returncode": 0,
+    "seconds": 1.4973,
+    "stdout": "synthetic\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "exec",
+      "151686a86a9ee016735aa35c6c8e2b45f34f16c6d25ed61a8ee2800e68ba5eaa",
+      "python",
+      "-c",
+      "from pathlib import Path; assert not Path('/scratch/restart-marker').exists()"
+    ],
+    "returncode": 0,
+    "seconds": 0.8163,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "run",
+      "--name",
+      "pkday1-b0f8c38800-stubborn",
+      "--label",
+      "phishkeen.day1=pkday1-b0f8c38800",
+      "--network",
+      "none",
+      "--user",
+      "10002:20002",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--memory",
+      "96m",
+      "--pids-limit",
+      "16",
+      "--cpus",
+      "0.25",
+      "--read-only",
+      "--security-opt",
+      "seccomp=/mnt/c/Users/imamm/Documents/GitHub/PhishKeen/poc/day1-architecture-validation/seccomp/no-ip.json",
+      "--tmpfs",
+      "/scratch:rw,size=4m,uid=10002,gid=20002,mode=0700",
+      "-d",
+      "pkday1-b0f8c38800:poc",
+      "workload.py",
+      "stubborn"
+    ],
+    "returncode": 0,
+    "seconds": 0.5044,
+    "stdout": "2e5022ef97e8af6aff1b621f85f49c124a656a94d08d3a48f8d7d6e25482c646\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "top",
+      "2e5022ef97e8af6aff1b621f85f49c124a656a94d08d3a48f8d7d6e25482c646",
+      "-eo",
+      "pid,args"
+    ],
+    "returncode": 0,
+    "seconds": 0.1447,
+    "stdout": "PID                 COMMAND\n16011               python -u workload.py stubborn\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-b0f8c38800",
+      "down",
+      "--volumes",
+      "--remove-orphans"
+    ],
+    "returncode": 0,
+    "seconds": 11.1455,
+    "stdout": "",
+    "stderr": " Container pkday1-b0f8c38800-ingress-1 Stopping \n Container pkday1-b0f8c38800-worker-1 Stopping \n Container pkday1-b0f8c38800-application-1 Stopping \n Container pkday1-b0f8c38800-worker-1 Stopped \n Container pkday1-b0f8c38800-worker-1 Removing \n Container pkday1-b0f8c38800-application-1 Stopped \n Container pkday1-b0f8c38800-application-1 Removing \n Container pkday1-b0f8c38800-worker-1 Removed \n Container pkday1-b0f8c38800-application-1 Removed \n Container pkday1-b0f8c38800-ingress-1 Stopped \n Container pkday1-b0f8c38800-ingress-1 Removing \n Container pkday1-b0f8c38800-ingress-1 Removed \n Network pkday1-b0f8c38800_ingress Removing \n Network pkday1-b0f8c38800_ingress Removed \n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "rm",
+      "-f",
+      "pkday1-b0f8c38800-tree"
+    ],
+    "returncode": 0,
+    "seconds": 0.1255,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "rm",
+      "-f",
+      "pkday1-b0f8c38800-replacement"
+    ],
+    "returncode": 0,
+    "seconds": 0.2917,
+    "stdout": "pkday1-b0f8c38800-replacement\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "rm",
+      "-f",
+      "pkday1-b0f8c38800-persistence"
+    ],
+    "returncode": 0,
+    "seconds": 0.2933,
+    "stdout": "pkday1-b0f8c38800-persistence\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "rm",
+      "-f",
+      "pkday1-b0f8c38800-stubborn"
+    ],
+    "returncode": 0,
+    "seconds": 0.3047,
+    "stdout": "pkday1-b0f8c38800-stubborn\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "rm",
+      "pkday1-b0f8c38800-http"
+    ],
+    "returncode": 0,
+    "seconds": 0.1277,
+    "stdout": "pkday1-b0f8c38800-http\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "rm",
+      "pkday1-b0f8c38800-ipc"
+    ],
+    "returncode": 0,
+    "seconds": 0.1357,
+    "stdout": "pkday1-b0f8c38800-ipc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "rm",
+      "pkday1-b0f8c38800-state"
+    ],
+    "returncode": 0,
+    "seconds": 0.125,
+    "stdout": "pkday1-b0f8c38800-state\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "image",
+      "rm",
+      "pkday1-b0f8c38800:poc"
+    ],
+    "returncode": 0,
+    "seconds": 0.1541,
+    "stdout": "Untagged: pkday1-b0f8c38800:poc\nDeleted: sha256:343d86fa99330f22e54b131f53c0984154aa9cf394553c393d587526cefbef85\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "container",
+      "ls",
+      "-q",
+      "--filter",
+      "label=phishkeen.day1=pkday1-b0f8c38800"
+    ],
+    "returncode": 0,
+    "seconds": 0.1239,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "ls",
+      "-q",
+      "--filter",
+      "label=phishkeen.day1=pkday1-b0f8c38800"
+    ],
+    "returncode": 0,
+    "seconds": 0.1243,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "label=phishkeen.day1=pkday1-b0f8c38800"
+    ],
+    "returncode": 0,
+    "seconds": 0.1258,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "ps",
+      "-aq",
+      "--filter",
+      "label=com.docker.compose.project=pkday1-b0f8c38800"
+    ],
+    "returncode": 0,
+    "seconds": 0.1484,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "label=com.docker.compose.project=pkday1-b0f8c38800"
+    ],
+    "returncode": 0,
+    "seconds": 0.1674,
+    "stdout": "",
+    "stderr": ""
+  }
+]

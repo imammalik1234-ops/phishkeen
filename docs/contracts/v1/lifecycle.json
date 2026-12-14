@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "owner": "application",
+  "terminal": [
+    "cancelled",
+    "completed",
+    "failed",
+    "interrupted",
+    "partial"
+  ],
+  "transitions": {
+    "awaiting_input": {
+      "input_started": "receiving",
+      "cancel_requested": "cancelling",
+      "fatal": "failed"
+    },
+    "receiving": {
+      "input_finalized": "queued",
+      "cancel_requested": "cancelling",
+      "upload_aborted": "failed",
+      "fatal": "failed"
+    },
+    "queued": {
+      "dispatch": "running",
+      "cancel_requested": "cancelling",
+      "fatal": "failed"
+    },
+    "running": {
+      "worker_terminal": "finalizing",
+      "cancel_requested": "cancelling",
+      "fatal": "failed",
+      "worker_lost": "interrupted",
+      "lease_expired": "interrupted"
+    },
+    "finalizing": {
+      "commit_completed": "completed",
+      "commit_partial": "partial",
+      "cancel_requested": "cancelling",
+      "fatal": "failed",
+      "worker_lost": "interrupted"
+    },
+    "cancelling": {
+      "cancel_confirmed": "cancelled",
+      "worker_lost": "interrupted",
+      "lease_expired": "interrupted"
+    }
+  },
+  "restart": "terminal/awaiting_input unchanged; all other states interrupted",
+  "object_transitions": {
+    "staging": [
+      "finalized_unreferenced",
+      "pending_delete"
+    ],
+    "finalized_unreferenced": [
+      "available",
+      "pending_delete"
+    ],
+    "available": [
+      "corrupt",
+      "expired",
+      "missing",
+      "pending_delete"
+    ],
+    "expired": [
+      "pending_delete"
+    ],
+    "pending_delete": [
+      "deleted"
+    ],
+    "missing": [
+      "available",
+      "pending_delete"
+    ],
+    "corrupt": [
+      "available",
+      "pending_delete"
+    ],
+    "deleted": []
+  }
+}

@@ -1,0 +1,7 @@
+# Offline parsing / development environment. Python 3.13 or 3.14; Linux/WSL for containment.
+# Exact versions already installed in the historical WSL validation environment.
+jsonschema==4.19.2
+referencing==0.36.2
+attrs==25.4.0
+jsonschema-specifications==2023.12.1
+rpds-py==0.27.1

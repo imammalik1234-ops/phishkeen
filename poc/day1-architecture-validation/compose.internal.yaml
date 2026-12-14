@@ -1,0 +1,5 @@
+# Reproduce the internal-network port-publication candidate separately.
+# The initial two recorded runs used this setting and failed HTTP readiness.
+networks:
+  ingress:
+    internal: true

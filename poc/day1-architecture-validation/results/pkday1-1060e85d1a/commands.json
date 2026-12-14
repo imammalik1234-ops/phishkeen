@@ -1,0 +1,384 @@
+[
+  {
+    "argv": [
+      "docker",
+      "context",
+      "show"
+    ],
+    "returncode": 0,
+    "seconds": 0.1681,
+    "stdout": "rootless\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "systemctl",
+      "--user",
+      "is-active",
+      "docker"
+    ],
+    "returncode": 0,
+    "seconds": 0.0116,
+    "stdout": "active\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "systemctl",
+      "is-active",
+      "docker.service",
+      "docker.socket"
+    ],
+    "returncode": 3,
+    "seconds": 0.0169,
+    "stdout": "inactive\ninactive\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "context",
+      "inspect",
+      "rootless",
+      "--format",
+      "{{.Endpoints.docker.Host}}"
+    ],
+    "returncode": 0,
+    "seconds": 0.1396,
+    "stdout": "unix:///run/user/1000/docker.sock\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "version"
+    ],
+    "returncode": 0,
+    "seconds": 0.1888,
+    "stdout": "Docker Compose version v5.8.1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "seconds": 1.156,
+    "stdout": "",
+    "stderr": "test_csrf_and_session (test_unit.BrowserTests.test_csrf_and_session) ... ok\ntest_forwarding_and_get (test_unit.BrowserTests.test_forwarding_and_get) ... ok\ntest_hosts (test_unit.BrowserTests.test_hosts) ... ok\ntest_inert_headers_and_content (test_unit.BrowserTests.test_inert_headers_and_content) ... ok\ntest_logout_reuse (test_unit.BrowserTests.test_logout_reuse) ... ok\ntest_origin_missing_null_and_other (test_unit.BrowserTests.test_origin_missing_null_and_other) ... ok\ntest_pair_expiration (test_unit.BrowserTests.test_pair_expiration) ... ok\ntest_pair_single_use (test_unit.BrowserTests.test_pair_single_use) ... ok\ntest_absolute_slow_frame_deadline (test_unit.ProtocolTests.test_absolute_slow_frame_deadline) ... ok\ntest_blocked_write_deadline (test_unit.ProtocolTests.test_blocked_write_deadline) ... ok\ntest_roundtrip (test_unit.ProtocolTests.test_roundtrip) ... ok\ntest_size_before_allocation (test_unit.ProtocolTests.test_size_before_allocation) ... ok\ntest_truncated (test_unit.ProtocolTests.test_truncated) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.856s\n\nOK\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "build",
+      "--network",
+      "none",
+      "--build-arg",
+      "BASE_IMAGE=python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3",
+      "--label",
+      "phishkeen.day1=pkday1-1060e85d1a",
+      "-t",
+      "pkday1-1060e85d1a:poc",
+      "."
+    ],
+    "returncode": 0,
+    "seconds": 2.4083,
+    "stdout": "",
+    "stderr": "#0 building with \"rootless\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 222B 0.0s done\n#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)\n#1 DONE 0.1s\n\n#2 [internal] load metadata for docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3\n#2 DONE 0.1s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 76B 0.0s done\n#3 DONE 0.1s\n\n#4 [internal] load build context\n#4 ...\n\n#5 [1/4] FROM docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3\n#5 resolve docker.io/library/python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 0.1s done\n#5 DONE 0.1s\n\n#4 [internal] load build context\n#4 transferring context: 473B 0.1s done\n#4 DONE 0.2s\n\n#6 [2/4] WORKDIR /poc\n#6 CACHED\n\n#7 [3/4] COPY src/ /poc/\n#7 CACHED\n\n#8 [4/4] COPY fixtures/ /fixtures/\n#8 CACHED\n\n#9 exporting to image\n#9 exporting layers 0.0s done\n#9 exporting manifest sha256:b9563e7d8e6725ac4b005e7bc0b7a8e630b231aa2016adda59e8aae1151d1d8c 0.0s done\n#9 exporting config sha256:381fa2d34c4eefe0894a8c749efedb0c7b7e1d709d15445d790f7b425a9bb8a6\n#9 exporting config sha256:381fa2d34c4eefe0894a8c749efedb0c7b7e1d709d15445d790f7b425a9bb8a6 0.0s done\n#9 exporting attestation manifest sha256:2cc2f30716ad8947d440879eb69199c01da595e15a23bf11a65883779f62301f 0.1s done\n#9 exporting manifest list sha256:4ec65e6084f6c8bf085f1b355017fef7116644bcecda7d18db0003fd0997af61\n#9 exporting manifest list sha256:4ec65e6084f6c8bf085f1b355017fef7116644bcecda7d18db0003fd0997af61 0.0s done\n#9 naming to docker.io/library/pkday1-1060e85d1a:poc done\n#9 unpacking to docker.io/library/pkday1-1060e85d1a:poc\n#9 unpacking to docker.io/library/pkday1-1060e85d1a:poc 0.2s done\n#9 DONE 0.5s\n\n \u001b[33m1 warning found (use docker --debug to expand):\n\u001b[0m - InvalidDefaultArgInFrom: Default value for ARG ${BASE_IMAGE} results in empty or invalid base image name (line 2)\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "config",
+      "--quiet"
+    ],
+    "returncode": 0,
+    "seconds": 0.3488,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "create",
+      "--label",
+      "phishkeen.day1=pkday1-1060e85d1a",
+      "pkday1-1060e85d1a-http"
+    ],
+    "returncode": 0,
+    "seconds": 0.1498,
+    "stdout": "pkday1-1060e85d1a-http\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "create",
+      "--label",
+      "phishkeen.day1=pkday1-1060e85d1a",
+      "pkday1-1060e85d1a-ipc"
+    ],
+    "returncode": 0,
+    "seconds": 0.1538,
+    "stdout": "pkday1-1060e85d1a-ipc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "create",
+      "--label",
+      "phishkeen.day1=pkday1-1060e85d1a",
+      "pkday1-1060e85d1a-state"
+    ],
+    "returncode": 0,
+    "seconds": 0.1516,
+    "stdout": "pkday1-1060e85d1a-state\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "run",
+      "--rm",
+      "--name",
+      "pkday1-1060e85d1a-init",
+      "--label",
+      "phishkeen.day1=pkday1-1060e85d1a",
+      "--network",
+      "none",
+      "--user",
+      "0",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "CHOWN",
+      "--cap-add",
+      "FOWNER",
+      "-v",
+      "pkday1-1060e85d1a-http:/http",
+      "-v",
+      "pkday1-1060e85d1a-ipc:/ipc",
+      "-v",
+      "pkday1-1060e85d1a-state:/state",
+      "pkday1-1060e85d1a:poc",
+      "init_volumes.py"
+    ],
+    "returncode": 0,
+    "seconds": 0.773,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-1060e85d1a",
+      "up",
+      "-d"
+    ],
+    "returncode": 0,
+    "seconds": 1.9289,
+    "stdout": "",
+    "stderr": " Container pkday1-1060e85d1a-worker-1 Creating \n Container pkday1-1060e85d1a-application-1 Creating \n Network pkday1-1060e85d1a_ingress Creating \n Network pkday1-1060e85d1a_ingress Created \n Container pkday1-1060e85d1a-ingress-1 Creating \n Container pkday1-1060e85d1a-application-1 Created \n Container pkday1-1060e85d1a-worker-1 Created \n Container pkday1-1060e85d1a-ingress-1 Created \n Container pkday1-1060e85d1a-worker-1 Starting \n Container pkday1-1060e85d1a-application-1 Starting \n Container pkday1-1060e85d1a-ingress-1 Starting \n Container pkday1-1060e85d1a-worker-1 Started \n Container pkday1-1060e85d1a-application-1 Started \n Container pkday1-1060e85d1a-ingress-1 Started \n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-1060e85d1a",
+      "logs",
+      "--no-color"
+    ],
+    "returncode": 0,
+    "seconds": 0.3999,
+    "stdout": "worker-1  | {\"startup_network\": {\"inherited\": [], \"creation\": {\"ipv4_tcp\": 1, \"ipv4_udp\": 1, \"ipv6_tcp\": 1, \"ipv6_udp\": 1, \"raw\": 1, \"packet\": 1}, \"pairs\": {\"2\": 1, \"10\": 1, \"17\": 1}, \"unix\": \"unix\", \"loopback\": 1, \"dns\": {\"errno\": -3, \"type\": \"gaierror\"}}}\napplication-1  | ready\nworker-1       | ready\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "compose",
+      "--project-name",
+      "pkday1-1060e85d1a",
+      "down",
+      "--volumes",
+      "--remove-orphans"
+    ],
+    "returncode": 0,
+    "seconds": 10.9706,
+    "stdout": "",
+    "stderr": " Container pkday1-1060e85d1a-application-1 Stopping \n Container pkday1-1060e85d1a-worker-1 Stopping \n Container pkday1-1060e85d1a-ingress-1 Stopping \n Container pkday1-1060e85d1a-application-1 Stopped \n Container pkday1-1060e85d1a-application-1 Removing \n Container pkday1-1060e85d1a-worker-1 Stopped \n Container pkday1-1060e85d1a-worker-1 Removing \n Container pkday1-1060e85d1a-application-1 Removed \n Container pkday1-1060e85d1a-worker-1 Removed \n Container pkday1-1060e85d1a-ingress-1 Stopped \n Container pkday1-1060e85d1a-ingress-1 Removing \n Container pkday1-1060e85d1a-ingress-1 Removed \n Network pkday1-1060e85d1a_ingress Removing \n Network pkday1-1060e85d1a_ingress Removed \n"
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "rm",
+      "pkday1-1060e85d1a-http"
+    ],
+    "returncode": 0,
+    "seconds": 0.1503,
+    "stdout": "pkday1-1060e85d1a-http\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "rm",
+      "pkday1-1060e85d1a-ipc"
+    ],
+    "returncode": 0,
+    "seconds": 0.144,
+    "stdout": "pkday1-1060e85d1a-ipc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "rm",
+      "pkday1-1060e85d1a-state"
+    ],
+    "returncode": 0,
+    "seconds": 0.1421,
+    "stdout": "pkday1-1060e85d1a-state\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "image",
+      "rm",
+      "pkday1-1060e85d1a:poc"
+    ],
+    "returncode": 0,
+    "seconds": 0.177,
+    "stdout": "Untagged: pkday1-1060e85d1a:poc\nDeleted: sha256:4ec65e6084f6c8bf085f1b355017fef7116644bcecda7d18db0003fd0997af61\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "container",
+      "ls",
+      "-q",
+      "--filter",
+      "label=phishkeen.day1=pkday1-1060e85d1a"
+    ],
+    "returncode": 0,
+    "seconds": 0.1791,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "volume",
+      "ls",
+      "-q",
+      "--filter",
+      "label=phishkeen.day1=pkday1-1060e85d1a"
+    ],
+    "returncode": 0,
+    "seconds": 0.1478,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "label=phishkeen.day1=pkday1-1060e85d1a"
+    ],
+    "returncode": 0,
+    "seconds": 0.1442,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "ps",
+      "-aq",
+      "--filter",
+      "label=com.docker.compose.project=pkday1-1060e85d1a"
+    ],
+    "returncode": 0,
+    "seconds": 0.1409,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "--context",
+      "rootless",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "label=com.docker.compose.project=pkday1-1060e85d1a"
+    ],
+    "returncode": 0,
+    "seconds": 0.1504,
+    "stdout": "",
+    "stderr": ""
+  }
+]
