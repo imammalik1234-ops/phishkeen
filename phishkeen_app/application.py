@@ -1,0 +1,108 @@
+"""Integrated FastAPI application factory and safe browser endpoints."""
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, Request
+from starlette.exceptions import HTTPException
+from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+
+from phishkeen_contracts.validation import ContractError, ROUTES, canonical, public_error, require, validate
+from phishkeen_input import InputRejected
+from .api import API, json_body
+from .security import SecurityMiddleware, Sessions
+from .service import Manager
+from .storage import Store
+from .ui import UI, document
+
+
+def create_app(config):
+    store = Store(config.state)
+    try:
+        sessions = Sessions(config.state)
+        manager = Manager(config, store)
+    except BaseException:
+        store.close()
+        raise
+    api, ui = API(manager, sessions), UI(manager)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            manager.start()
+            yield
+        finally:
+            try: manager.close()
+            finally: store.close()
+
+    app = FastAPI(title="PhishKeen", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    app.state.manager, app.state.sessions = manager, sessions
+    app.add_middleware(SecurityMiddleware, config=config, sessions=sessions)
+
+    async def error(request, exception):
+        code = getattr(exception, "code", "INTERNAL_ERROR")
+        if isinstance(exception, HTTPException): code = "NOT_FOUND"
+        if code not in ROUTES["error_status"]:
+            code = "INVALID_REQUEST" if isinstance(exception, (ContractError, InputRejected)) else "INTERNAL_ERROR"
+        envelope = public_error(code)
+        if code == "INTERNAL_ERROR":
+            envelope["error"]["diagnostic_id"] = store.diagnostic(code)
+        return JSONResponse(envelope, status_code=ROUTES["error_status"][code])
+
+    for exception in (ContractError, InputRejected, HTTPException, Exception):
+        app.add_exception_handler(exception, error)
+
+    @app.get("/health")
+    async def health():
+        return JSONResponse({"status": "ready" if manager.healthy and manager.thread.is_alive() else "unavailable"},
+                            status_code=200 if manager.healthy and manager.thread.is_alive() else 503)
+
+    @app.get("/pair")
+    async def pair_page():
+        cookie, token = sessions.bootstrap()
+        body = '<section class="card"><h2>Connect this browser</h2><p>Get the one-time pairing code with the local PhishKeen pair-code command. The code expires after ten minutes.</p><form id="pair-form"><label>Pairing code<input name="code" type="password" autocomplete="off" required></label><button type="submit">Connect browser</button></form></section>'
+        response = HTMLResponse(document("Connect browser", body, token))
+        response.set_cookie("pk_bootstrap", cookie, httponly=True, samesite="strict", secure=False, max_age=300, path="/")
+        return response
+
+    @app.post("/pair")
+    async def pair(request: Request):
+        body = await json_body(request, 4096)
+        require(isinstance(body, dict) and set(body) == {"code", "csrf"}, "INVALID_REQUEST")
+        cookie = sessions.pair(request.state.cookies.get("pk_bootstrap"), body["csrf"], body["code"])
+        response = JSONResponse({"connected": True})
+        response.set_cookie("pk_session", cookie, httponly=True, samesite="strict", secure=False, max_age=28800, path="/")
+        response.delete_cookie("pk_bootstrap", path="/", samesite="strict", httponly=True)
+        return response
+
+    @app.get("/session")
+    async def session(request: Request):
+        return JSONResponse({"csrf": request.state.session["csrf"]})
+
+    @app.post("/logout")
+    async def logout(request: Request):
+        with sessions.lock: sessions.records.pop(request.state.cookies.get("pk_session"), None)
+        response = JSONResponse({"disconnected": True})
+        response.delete_cookie("pk_session", path="/", httponly=True, samesite="strict")
+        return response
+
+    @app.get("/assets/{name}")
+    async def asset(name: str):
+        require(name in {"app.js", "app.css"}, "NOT_FOUND")
+        return Response((Path(__file__).parent / "assets" / name).read_bytes(),
+                        media_type="text/javascript" if name.endswith(".js") else "text/css")
+
+    @app.api_route("/api/v1/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
+    async def api_route(request: Request):
+        return await api.dispatch(request)
+
+    @app.get("/runs/{run_id}/export")
+    async def export(run_id: str):
+        validate("RunId", run_id)
+        report = store.report(run_id)
+        return Response(canonical(report), media_type="application/json", headers={"Content-Disposition": 'attachment; filename="' + run_id + '.json"'})
+
+    @app.get("/{path:path}")
+    async def browser(request: Request, path: str):
+        return HTMLResponse(ui.render(request, "/" + path))
+
+    return app

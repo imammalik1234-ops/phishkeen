@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, help="Write a new JSON result; existing files are never replaced")
+    parser.add_argument("--lock", type=Path, default=ROOT / "requirements-app.lock", help="Exact installed dependency lock")
     args = parser.parse_args()
     if args.report and args.report.exists():
         parser.error("Report exists; choose a new destination")
@@ -33,7 +34,7 @@ def main():
         except (SyntaxError, ValueError) as error:
             static_errors.append({"file": str(source.relative_to(ROOT)), "error": type(error).__name__})
     locked = {}
-    for line in (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines():
+    for line in args.lock.read_text(encoding="utf-8").splitlines():
         if line.strip() and not line.startswith("#"):
             name, version = line.split("==")
             locked[name] = version

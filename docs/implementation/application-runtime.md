@@ -1,0 +1,66 @@
+# Batch 2 application and worker integration
+
+This implementation is under active qualification. Passing component tests does
+not establish container isolation, browser qualification or release readiness.
+
+The FastAPI factory is `phishkeen_app.application.create_app`. HTTP handlers,
+browser guards, upload/orchestration services, reports, storage and escaped views
+are separate modules. The worker service implements the existing v1 JSON/binary
+protocol over AF_UNIX. A separate host controller selects fixed Docker settings;
+it does not accept images, commands, environments, mounts or arbitrary arguments
+from its client. Containers receive no Docker API endpoint.
+
+The local browser endpoint is HTTP at exactly `127.0.0.1:18766`, with ingress
+publication restricted to host loopback by deployment tooling. This profile uses
+HttpOnly, host-only, SameSite=Strict cookies without Secure because it serves
+HTTP. It deliberately does not use the __Host- cookie prefix, which requires
+Secure. Host, Origin, Fetch Metadata, CSRF tokens and a short-lived one-time
+pairing code protect browser access; there is no CORS allowance. The threat
+model trusts the local host account and loopback routing. HTTP does not defend
+against privileged local interception. Non-loopback/remote deployment would need
+a separately reviewed HTTPS, authentication and cookie configuration.
+
+Sessions and CSRF authority are process-local and expire after eight hours or
+one hour idle. Restart invalidates them and rotates the application epoch and
+pairing code. Pairing requires a pre-session browser nonce and token, the code,
+same Origin and local Host. Codes expire after ten minutes, are one-time and
+are never returned through HTTP or logs. Get a code only through the explicitly
+invoked local operator command. Browser views escape email observations and
+load only local assets under a restrictive CSP; email HTML is never activated.
+
+Uploads require Content-Length, application/octet-stream and identity encoding.
+The ingress rejects chunked transfer and ambiguous framing. The application
+counts actual bytes independently, feeds the existing InputStore through a
+bounded two-chunk queue, detects EOF/disconnect/timeout/cancellation and finalizes
+source bytes before queued state. The current profile is 4 MiB, 128 MIME parts,
+depth 12, 512 KiB retained descriptors and a 15-second analysis/transfer budget.
+Concurrency is one active worker and one queued/admitting run, with one upload.
+Inventories and reports never assign a numeric risk or establish email safety.
+
+The v1 contract permits null job identifiers only for challenge, hello, register
+and ready. Accordingly the handshake is challenge → hello → register → ready →
+job_assign; register/job_assign are the transmitted handshake acceptance points.
+No invalid unscoped ACK envelope is invented. Subsequent control frames use
+received and accepted ACKs. Binary ACK binding uses the active object's
+object_begin message_id and the chunk's byte offset as sequence; streams are
+serialized, so the identity is unambiguous. Accepted credit is released only
+after the acceptance frame has been written. Committed ACK is sent only after
+object fsync and SQLite snapshot commit. Exact terminal replay returns the
+original committed snapshot rather than committing another report.
+
+Controller protocol v1 is separate from worker IPC. It uses a fresh per-connection
+nonce, installation identity, HMAC-authenticated fixed-shape requests/responses,
+exact Linux peer UID, bounded frames and I/O deadlines. Operations are create,
+stop and status. Worker keys are generated per generation and delivered over
+private controller IPC and container stdin, never Docker arguments/environment
+or logs. Parser children inherit no provisioning channel or worker socket.
+Image identity and effective worker settings are inspected before provisioning.
+The controller is part of the trusted computing base; compromise grants control
+over its rootless Docker daemon and host-account assets. Rootless Docker does not
+remove host/kernel/supply-chain risks. The watchdog enforces finite lifetimes;
+restart reconciles only this installation's explicitly labelled worker containers.
+
+Component tests exercise the actual Unix socket framing, authenticated complete
+worker/parser/object/SQLite workflow and application HTTP/browser guards. Docker
+runtime qualification, integrated ingress workflow, automated browser tests and
+separate-device LAN validation must be recorded separately when demonstrated.

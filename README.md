@@ -5,9 +5,11 @@ admit a bounded binary email, run a guarded MIME inventory in a disposable Linux
 process, validate versioned descriptor bytes, build an application-owned evidence
 graph, report inspection coverage, and clean up temporary storage.
 
-This is a development harness. Production worker dispatch, container lifecycle
-provisioning, durable persistence, attachment-content inspection, and a production
-UI remain unfinished. Inventory completion does not establish email safety.
+Batch 2 now includes FastAPI handlers, local browser sessions, server-rendered
+views, SQLite persistence, encrypted backup/restore and authenticated Unix worker
+IPC. Container deployment and end-to-end qualification remain in progress.
+Attachment-content inspection is not implemented. Inventory completion does not
+establish email safety or professional release readiness.
 
 ## Development setup
 
@@ -19,15 +21,16 @@ there. Docker Desktop and other deployment platforms have not been qualified.
 From a Linux/WSL shell in the repository:
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -B tools/test_all.py
-.venv/bin/python -B tools/demo_offline.py
+python3 -m venv .venv/app
+.venv/app/bin/python -m pip install -r requirements-app.lock
+.venv/app/bin/python -B tools/test_all.py
+.venv/app/bin/python -B tools/demo_offline.py
 ```
 
-The lock-style requirements file pins the core dependency and its transitive
-dependencies. No email corpus, model artifact, browser, Docker daemon, or network
-access is needed to run tests after dependencies are installed. The aggregate
+The application lock pins direct and transitive dependencies. The original
+`requirements.txt` remains the historical core lock. No email corpus, model
+artifact, browser, Docker daemon, or network access is needed for component tests
+after dependencies are installed. Container and browser qualification are separate. The aggregate
 runner discovers test directories under `tests/` and `poc/`, runs each in a fresh
 interpreter, and rejects empty suites. This includes the original research tests,
 Day 1 unit tests, Day 2 contracts, Day 3 input tests, and Batch 1 parser tests.
@@ -86,6 +89,10 @@ not load, retrain, or qualify their ML artifacts.
 
 Live production dispatch stays disabled until the approved host-controller direction
 in [ADR-004](docs/architecture/decisions/ADR-004-contract-boundary.md) is implemented and verified.
+
+Current integration boundaries are described in
+[application-runtime.md](docs/implementation/application-runtime.md), with storage
+and recovery semantics in [persistence.md](docs/implementation/persistence.md).
 
 The owner authorizes reviewed, tested checkpoints and pushes on the development
 branch. Follow [AGENTS.md](AGENTS.md); inspect staged content with

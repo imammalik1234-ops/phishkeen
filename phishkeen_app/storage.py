@@ -115,6 +115,7 @@ class Store:
             settings.update({k: v for k, v in patch.items() if k not in {"schema_version", "expected_revision"}})
             settings["revision"] += 1
             validate("Settings", settings)
+            require(not settings["default_preserve_evidence"] or settings["preserved_evidence_retention_days"] is not None, "STATE_CONFLICT")
             db.execute("UPDATE settings SET payload=? WHERE id=1", (canonical(settings),))
         return settings
 
@@ -149,6 +150,25 @@ class Store:
             row = self.db.execute("SELECT * FROM investigations WHERE id=?", (inv_id,)).fetchone()
         require(row is not None and not row["hidden"] and row["expires_at"] > utc(), "NOT_FOUND")
         return json.loads(row["payload"])
+
+    def reanalyze(self, inv_id, manifest, epoch):
+        inv = self.investigation(inv_id)
+        require(self.run(inv["current_run_id"])["state"] in TERMINAL, "STATE_CONFLICT")
+        validate_manifest(manifest)
+        now, run_id = utc(), identifier("run")
+        run = {"schema_version": "1.0.0", "id": run_id, "investigation_id": inv_id, "state": "awaiting_input",
+               "created_at": now, "started_at": None, "ended_at": None, "application_epoch": epoch,
+               "worker_generation": None, "manifest": manifest, "assessment_id": None,
+               "coverage": [], "coverage_plan": [], "failure": None}
+        validate_run(run)
+        inv["current_run_id"] = run_id
+        inv["run_ids"].append(run_id)
+        inv["status"] = "awaiting_input"
+        validate("Investigation", inv)
+        with self.tx() as db:
+            db.execute("INSERT INTO runs VALUES(?,?,?,?)", (run_id, inv_id, "awaiting_input", canonical(run)))
+            db.execute("UPDATE investigations SET payload=? WHERE id=?", (canonical(inv), inv_id))
+        return inv
 
     def run(self, run_id):
         validate("RunId", run_id)
