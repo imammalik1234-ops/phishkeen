@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "production_dispatch": false,
+  "outcome": "completed",
+  "parts": 5,
+  "objects": 7,
+  "edges": 6,
+  "source_sha256": "52b5bbdd64972a1717e8445f619432b6022af0ce61d0299ba9177e438e57358c",
+  "derived_trust": [
+    "analyzer_reported"
+  ],
+  "assessment": "No risk assessment or safety conclusion is produced.",
+  "references_revoked": true,
+  "scratch_children_after_cleanup": 0
+}

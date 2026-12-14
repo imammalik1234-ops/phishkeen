@@ -1,0 +1,7 @@
+{
+  "compared": 131,
+  "changed_or_missing": [
+    "phishkeen_contracts/ipc.py",
+    ".gitignore"
+  ]
+}

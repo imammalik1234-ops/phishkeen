@@ -1,0 +1,12 @@
+{
+  "stage": "before IPC fix",
+  "command": "python3 -B -m unittest discover -s tests/contracts -p test_per_run_limits.py -v",
+  "tests": 3,
+  "failures": 3,
+  "observations": [
+    "19-byte input assignment was accepted with raw_input_bytes=1",
+    "heartbeat at 1000ms was accepted with analysis_ms=1",
+    "heartbeat at exact 10ms deadline was accepted with analysis_ms=10"
+  ],
+  "fixtures": "synthetic manifests, identifiers, and deterministic clocks; no dataset or model loading"
+}

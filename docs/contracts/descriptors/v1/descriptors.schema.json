@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phishkeen:descriptors:1.0.0",
+  "$defs": {
+    "Limit": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-z_]+$"
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "bytes",
+            "items",
+            "depth",
+            "milliseconds"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "maximum",
+        "observed",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "Header": {
+      "type": "object",
+      "properties": {
+        "header_id": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9-]+$"
+        },
+        "occurrence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        },
+        "raw_value_base64": {
+          "type": "string",
+          "maxLength": 5464,
+          "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+        },
+        "decoded_value": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decode_defects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "header_id",
+        "index",
+        "name",
+        "occurrence",
+        "raw_value_base64",
+        "decoded_value",
+        "decode_defects"
+      ],
+      "additionalProperties": false
+    },
+    "MimePart": {
+      "type": "object",
+      "properties": {
+        "descriptor_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "mime_part"
+        },
+        "part_id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^part:(root|[0-9]+(?:\\.[0-9]+)*)$"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1023
+          },
+          "maxItems": 20
+        },
+        "parent_part_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^part:(root|[0-9]+(?:\\.[0-9]+)*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "child_part_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^part:(root|[0-9]+(?:\\.[0-9]+)*)$"
+          },
+          "maxItems": 254
+        },
+        "headers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Header"
+          },
+          "maxItems": 128
+        },
+        "headers_complete": {
+          "type": "boolean"
+        },
+        "children_complete": {
+          "type": "boolean"
+        },
+        "declared": {
+          "type": "object",
+          "properties": {
+            "content_type": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "disposition": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "transfer_encoding": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "filename": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "content_type",
+            "disposition",
+            "transfer_encoding",
+            "filename"
+          ],
+          "additionalProperties": false
+        },
+        "effective_content_type": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "body_kind": {
+          "enum": [
+            "plain_text",
+            "html",
+            "multipart",
+            "attachment",
+            "embedded_message",
+            "opaque"
+          ]
+        },
+        "encoded_body_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 104857600
+        },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "maxItems": 32
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "descriptor_version",
+        "kind",
+        "part_id",
+        "path",
+        "parent_part_id",
+        "child_part_ids",
+        "headers",
+        "headers_complete",
+        "children_complete",
+        "declared",
+        "effective_content_type",
+        "body_kind",
+        "encoded_body_bytes",
+        "defects",
+        "complete",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "ParsedMessage": {
+      "type": "object",
+      "properties": {
+        "descriptor_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "parsed_message"
+        },
+        "parser": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "const": "phishkeen.mime_inventory"
+            },
+            "version": {
+              "const": "1.0.0"
+            },
+            "python_version": {
+              "type": "string",
+              "maxLength": 32,
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "python_version"
+          ],
+          "additionalProperties": false
+        },
+        "input_sha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104857600
+        },
+        "policy_sha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "root_part_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^part:(root|[0-9]+(?:\\.[0-9]+)*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "part_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^part:(root|[0-9]+(?:\\.[0-9]+)*)$"
+          },
+          "maxItems": 254
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "completed",
+            "partial",
+            "unsupported",
+            "limit_exceeded",
+            "failed"
+          ]
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Limit"
+          },
+          "maxItems": 16
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "descriptor_version",
+        "kind",
+        "parser",
+        "input_sha256",
+        "input_bytes",
+        "policy_sha256",
+        "root_part_id",
+        "part_ids",
+        "complete",
+        "truncated",
+        "outcome",
+        "limits",
+        "reasons"
+      ],
+      "additionalProperties": false
+    },
+    "DescriptorObject": {
+      "type": "object",
+      "properties": {
+        "representation": {
+          "enum": [
+            "parsed_message",
+            "mime_part"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152
+        },
+        "bytes_base64": {
+          "type": "string",
+          "maxLength": 2796204,
+          "pattern": "^[A-Za-z0-9+/]*={0,2}$"
+        }
+      },
+      "required": [
+        "representation",
+        "sha256",
+        "byte_length",
+        "bytes_base64"
+      ],
+      "additionalProperties": false
+    },
+    "Bundle": {
+      "type": "object",
+      "properties": {
+        "descriptor_version": {
+          "const": "1.0.0"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DescriptorObject"
+          },
+          "maxItems": 255
+        }
+      },
+      "required": [
+        "descriptor_version",
+        "objects"
+      ],
+      "additionalProperties": false
+    },
+    "ParserPolicy": {
+      "type": "object",
+      "properties": {
+        "descriptor_version": {
+          "const": "1.0.0"
+        },
+        "raw_input_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104857600
+        },
+        "mime_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "mime_parts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 254
+        },
+        "header_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        "header_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "header_value_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "metadata_bytes": {
+          "type": "integer",
+          "minimum": 4096,
+          "maximum": 1048576
+        },
+        "retained_bytes": {
+          "type": "integer",
+          "minimum": 12288,
+          "maximum": 2097152
+        },
+        "analysis_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        },
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 67108864,
+          "maximum": 8589934592
+        }
+      },
+      "required": [
+        "descriptor_version",
+        "raw_input_bytes",
+        "mime_depth",
+        "mime_parts",
+        "header_bytes",
+        "header_count",
+        "header_value_bytes",
+        "metadata_bytes",
+        "retained_bytes",
+        "analysis_ms",
+        "memory_bytes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/Bundle"
+}

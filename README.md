@@ -1,0 +1,95 @@
+# PhishKeen
+
+PhishKeen is an offline email-inspection project. The current implementation can
+admit a bounded binary email, run a guarded MIME inventory in a disposable Linux
+process, validate versioned descriptor bytes, build an application-owned evidence
+graph, report inspection coverage, and clean up temporary storage.
+
+This is a development harness. Production worker dispatch, container lifecycle
+provisioning, durable persistence, attachment-content inspection, and a production
+UI remain unfinished. Inventory completion does not establish email safety.
+
+## Development setup
+
+Use Python **3.13 or 3.14** on Linux. The qualified development execution in this
+repository uses Ubuntu under WSL. Native Windows can inspect sources, but Linux
+descriptor-relative storage and subprocess resource tests intentionally fail closed
+there. Docker Desktop and other deployment platforms have not been qualified.
+
+From a Linux/WSL shell in the repository:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -B tools/test_all.py
+.venv/bin/python -B tools/demo_offline.py
+```
+
+The lock-style requirements file pins the core dependency and its transitive
+dependencies. No email corpus, model artifact, browser, Docker daemon, or network
+access is needed to run tests after dependencies are installed. The aggregate
+runner discovers test directories under `tests/` and `poc/`, runs each in a fresh
+interpreter, and rejects empty suites. This includes the original research tests,
+Day 1 unit tests, Day 2 contracts, Day 3 input tests, and Batch 1 parser tests.
+
+To retain new verification evidence without replacing historical records:
+
+```sh
+.venv/bin/python -B tools/test_all.py --report reports/batch1/my-checks.json
+.venv/bin/python -B tools/demo_offline.py --report reports/batch1/my-demo.json
+```
+
+The demo constructs an inert synthetic mixed/alternative email with repeated
+headers and attachment metadata. It prints a content-free summary of hashes,
+coverage, evidence counts, reference revocation, and scratch cleanup.
+
+## Code and contracts
+
+| Location | Purpose |
+|---|---|
+| `phishkeen_input/` | Byte admission, hashing, private temporary storage, cancellable Unix-socket reads |
+| `phishkeen_parser/` | Versioned descriptors, guarded parser, finite subprocess supervisor, offline evidence adapter |
+| `phishkeen_contracts/` | Existing API/IPC v1.0.0 validation and reference state models |
+| `docs/contracts/v1/` | Existing API/IPC/evidence contract; historical schema unchanged |
+| `docs/contracts/descriptors/v1/` | Separately selected descriptor v1.0.0 payload schema |
+| `docs/implementation/offline-parser.md` | Descriptor semantics, budgets, enforcement ownership, and containment limits |
+| `scripts/`, `docs/research/`, `reports/dataset-inspection/` | Preserved dataset qualification work |
+| `poc/day1-architecture-validation/` | Historical three-container experiments and evidence |
+
+API/IPC envelopes remain version 1.0.0. New MIME payloads explicitly identify the
+separate descriptor version. Old readers and fixture bytes remain intact. Derived
+observations retain `analyzer_reported` trust after independent hash verification.
+
+## Preservation and data handling
+
+Ordinary regression tests do not assert that historical source files can never
+change. Historical preservation comparisons are a separate, explicit operation:
+
+```sh
+.venv/bin/python -B tools/check_preservation.py reports/batch1/baseline.json
+```
+
+This command reports changed or missing baseline files and exits nonzero when it
+finds any. Batch 1 intentionally changes `.gitignore` and `phishkeen_contracts/ipc.py`;
+the comparison records these changes rather than rewriting the old baseline.
+Old Day 2/3 verification runners and their results remain archival evidence.
+
+Private datasets and generated content belong under ignored `data/`; source
+mailboxes remain outside the repository. Intended CSV reports under `reports/`
+can be tracked. Credentials and newly generated model binaries are ignored.
+Previously tracked `phishing_model.pkl` and `vectorizer.pkl` remain preserved
+locally and in old history; the checkpoint policy removes them from current tracking.
+
+The legacy `main.py` training script and `phishing_ui.py` demo are preserved.
+They are outside the reproducible offline-parser entry point; this batch does
+not load, retrain, or qualify their ML artifacts.
+
+Live production dispatch stays disabled until the approved host-controller direction
+in [ADR-004](docs/architecture/decisions/ADR-004-contract-boundary.md) is implemented and verified.
+
+The owner authorizes reviewed, tested checkpoints and pushes on the development
+branch. Follow [AGENTS.md](AGENTS.md); inspect staged content with
+`python3 -B tools/audit_git_checkpoint.py` before every commit. Granular per-message
+research JSON remains local alongside the ignored source datasets. Existing model
+binaries are retained locally while being removed from future Git tracking; old
+commits are preserved and can still contain those historical artifacts.
