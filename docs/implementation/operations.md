@@ -117,6 +117,23 @@ python -m venv .venv/windows-browser
 .venv/windows-browser/Scripts/python.exe -B tools/qualify_windows_browser.py --previous-report reports/batch2/container-workflow.json --report reports/batch2/my-windows-browser-checks.json
 ```
 
+Pairing-specific acceptance uses headed native Windows Chrome and fresh incognito
+contexts. It restarts the local development installation, checks two pairing tabs
+and reloads, enters the code with both Enter and the button, and demonstrates the
+authenticated dashboard. It also verifies that old codes, bootstrap nonces and
+sessions fail after restart. Keep unrelated investigations idle before running:
+
+```powershell
+.venv/windows-browser/Scripts/python.exe -B tools/qualify_pairing_windows.py --report reports/batch2/my-pairing-checks.json
+```
+
+Only redacted request checks are recorded. Screenshots stay in ignored `.runtime/`;
+the driver never writes browser storage, HAR, credential values or token traces.
+It consumes the test code. Stop/start afterward for manual acceptance and obtain
+the fresh code privately with `tools/phishkeen.py pair-code`. A code copied before
+restart is invalid. Pairing forms expire after five minutes; reload an old form
+after expiry or restart before entering a fresh code.
+
 Stop the installation before offline backup or restore. Supply an absolute path
 in a private Linux directory; the passphrase is read from the terminal and never
 placed in command arguments, Docker environment or reports:

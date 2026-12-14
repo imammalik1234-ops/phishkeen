@@ -2,6 +2,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from starlette.testclient import TestClient
 from phishkeen_app.application import create_app
@@ -53,6 +54,68 @@ class HTTPTests(unittest.TestCase):
         self.assertIn("frame-ancestors 'none'", response.headers["content-security-policy"])
         self.assertEqual(response.headers["cache-control"], "no-store")
         self.assertEqual(self.client.post("/pair", json={"code": code, "csrf": token}, headers={"Origin": self.config.origin}).status_code, 403)
+
+    def test_another_pairing_page_and_redirect_do_not_invalidate_displayed_form(self):
+        first = self.client.get("/pair")
+        token = re.search(r'<meta name="csrf" content="([^"]+)"', first.text)[1]
+        cookie = self.client.cookies.get("pk_bootstrap")
+        deadline = self.app.state.sessions.bootstraps[cookie]
+        for path in ("/pair", "/", "/pair"):
+            page = self.client.get(path, headers={"Accept": "text/html"})
+            self.assertEqual(self.client.cookies.get("pk_bootstrap"), cookie)
+            self.assertIn('content="' + token + '"', page.text)
+            self.assertEqual(self.app.state.sessions.bootstraps[cookie], deadline)
+        response = self.client.post("/pair", json={"code": self.app.state.sessions.code, "csrf": token}, headers={"Origin": self.config.origin})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.client.get("/").status_code, 200)
+        self.assertIn("Investigations", self.client.get("/").text)
+
+    def test_unknown_expired_and_restarted_bootstraps_are_not_adopted(self):
+        sessions = self.app.state.sessions
+        cookie, token = sessions.bootstrap("client-selected-nonce")
+        self.assertNotEqual(cookie, "client-selected-nonce")
+        deadline = sessions.bootstraps[cookie]
+        with patch("phishkeen_app.security.time.monotonic", return_value=deadline + 1):
+            replacement, _ = sessions.bootstrap(cookie)
+        self.assertNotEqual(replacement, cookie)
+        with self.assertRaisesRegex(ContractError, "CSRF_FAILED"):
+            sessions.pair(cookie, token, sessions.code)
+        # A new application has different in-memory authority, even with the
+        # same persistent directory and browser-supplied cookie/token.
+        from phishkeen_app.security import Sessions
+        restarted = Sessions(self.config.state)
+        replacement, _ = restarted.bootstrap(cookie)
+        self.assertNotEqual(replacement, cookie)
+        with self.assertRaisesRegex(ContractError, "CSRF_FAILED"):
+            restarted.pair(cookie, token, restarted.code)
+
+    def test_pairing_still_requires_matching_cookie_token_origin_and_fetch_site(self):
+        page = self.client.get("/pair")
+        token = re.search(r'<meta name="csrf" content="([^"]+)"', page.text)[1]
+        code = self.app.state.sessions.code
+        headers = {"Origin": self.config.origin}
+        # A second independent cookie cannot authenticate another browser's form.
+        other, _ = self.app.state.sessions.bootstrap()
+        response = self.client.post("/pair", json={"code": code, "csrf": token}, headers=headers | {"Cookie": "pk_bootstrap=" + other})
+        self.assertEqual(response.status_code, 403)
+        for changed in ({}, {"Origin": "https://example.invalid"}, headers | {"Sec-Fetch-Site": "cross-site"}):
+            self.assertEqual(self.client.post("/pair", json={"code": code, "csrf": token}, headers=changed).status_code, 403)
+        response = self.client.post("/pair", json={"code": code, "csrf": token}, headers=headers | {"Cookie": ""})
+        self.assertEqual(response.status_code, 403)
+        response = self.client.post("/pair", json={"code": code, "csrf": token}, headers=headers)
+        self.assertEqual(response.status_code, 200)
+
+    def test_pairing_error_identifiers_resolve_to_bounded_content_free_diagnostics(self):
+        self.client.get("/pair")
+        response = self.client.post("/pair", json={"code": self.app.state.sessions.code, "csrf": "wrong"}, headers={"Origin": self.config.origin})
+        diagnostic = response.json()["error"]["diagnostic_id"]
+        repeated = self.client.post("/pair", json={"code": "wrong", "csrf": "wrong"}, headers={"Origin": self.config.origin})
+        self.assertEqual(repeated.json()["error"]["diagnostic_id"], diagnostic)
+        guard = self.client.post("/pair", json={}, headers={"Origin": "https://example.invalid"})
+        rows = dict(self.app.state.manager.store.db.execute("SELECT id,code FROM diagnostics"))
+        self.assertEqual(rows[diagnostic], "PAIR_FORM_CSRF_FAILED")
+        self.assertEqual(rows[guard.json()["error"]["diagnostic_id"]], "PAIR_GUARD_CSRF_FAILED")
+        self.assertEqual(len(rows), 2)
 
     def test_closed_create_contract_lifecycle_and_cancel(self):
         headers = self.pair()

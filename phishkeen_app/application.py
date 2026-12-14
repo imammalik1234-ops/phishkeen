@@ -37,7 +37,7 @@ def create_app(config):
 
     app = FastAPI(title="PhishKeen", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.manager, app.state.sessions = manager, sessions
-    app.add_middleware(SecurityMiddleware, config=config, sessions=sessions)
+    app.add_middleware(SecurityMiddleware, config=config, sessions=sessions, diagnostic=store.diagnostic)
 
     async def error(request, exception):
         code = getattr(exception, "code", "INTERNAL_ERROR")
@@ -47,6 +47,8 @@ def create_app(config):
         envelope = public_error(code)
         if code == "INTERNAL_ERROR":
             envelope["error"]["diagnostic_id"] = store.diagnostic(code)
+        elif request.url.path == "/pair":
+            envelope["error"]["diagnostic_id"] = sessions.pairing_diagnostic(code, "FORM", store.diagnostic)
         return JSONResponse(envelope, status_code=ROUTES["error_status"][code])
 
     for exception in (ContractError, InputRejected, HTTPException, Exception):
@@ -61,8 +63,8 @@ def create_app(config):
         return JSONResponse({"status": "ready" if ready else "unavailable"}, status_code=200 if ready else 503)
 
     @app.get("/pair")
-    async def pair_page():
-        cookie, token = sessions.bootstrap()
+    async def pair_page(request: Request):
+        cookie, token = sessions.bootstrap(request.state.cookies.get("pk_bootstrap"))
         body = '<section class="card"><h2>Connect this browser</h2><p>Get the one-time pairing code with the local PhishKeen pair-code command. The code expires after ten minutes.</p><form id="pair-form"><label>Pairing code<input name="code" type="password" autocomplete="off" required></label><button type="submit">Connect browser</button></form></section>'
         response = HTMLResponse(document("Connect browser", body, token))
         response.set_cookie("pk_bootstrap", cookie, httponly=True, samesite="strict", secure=False, max_age=300, path="/")

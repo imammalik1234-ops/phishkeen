@@ -30,6 +30,15 @@ are never returned through HTTP or logs. Get a code only through the explicitly
 invoked local operator command. Browser views escape email observations and
 load only local assets under a restrictive CSP; email HTML is never activated.
 
+Pairing pages reuse the browser's current, server-issued bootstrap nonce while
+it remains valid. Opening or reloading another tab does not replace that nonce
+or invalidate the first form. Reuse never extends its original five-minute
+deadline. Unknown, expired, consumed and pre-restart nonces remain invalid, and
+the form token must still match the supplied cookie. Pairing error IDs now resolve
+to durable `PAIR_FORM_*` or `PAIR_GUARD_*` diagnostic categories without storing
+request values; repeated denials share a category record for at most one minute
+to bound unauthenticated writes. Earlier error IDs were generated without records.
+
 Uploads require Content-Length, application/octet-stream and identity encoding.
 The ingress rejects chunked transfer and ambiguous framing. The application
 counts actual bytes independently, feeds the existing InputStore through a

@@ -24,6 +24,7 @@ class Sessions:
         self.code = secrets.token_urlsafe(24)
         self.code_deadline = time.monotonic() + 600
         self.records, self.bootstraps = {}, {}
+        self.pairing_denials = {}
         self.attempts = []
         self.lock = threading.RLock()
         self.path = root / "pairing.code"
@@ -36,14 +37,34 @@ class Sessions:
             stream.flush()
             os.fsync(stream.fileno())
 
-    def bootstrap(self):
+    def bootstrap(self, existing=None):
         with self.lock:
             now = time.monotonic()
             self.bootstraps = {k:v for k,v in self.bootstraps.items() if v > now}
+            # Cookies are shared by tabs. Replacing a live nonce on every GET
+            # invalidates the token in every previously displayed pairing form.
+            # Reuse only a nonce already issued by this process; never adopt a
+            # client-selected value or extend its original five-minute deadline.
+            if isinstance(existing, str) and existing in self.bootstraps:
+                return existing, hmac.new(self.key, existing.encode(), hashlib.sha256).hexdigest()
             require(len(self.bootstraps) < 64, "QUEUE_BUSY")
             cookie = secrets.token_urlsafe(32)
             self.bootstraps[cookie] = now + 300
             return cookie, hmac.new(self.key, cookie.encode(), hashlib.sha256).hexdigest()
+
+    def pairing_diagnostic(self, code, stage, record):
+        require(code in ROUTES["error_status"] and stage in {"FORM", "GUARD"}, "INVALID_REQUEST")
+        category = "PAIR_" + stage + "_" + code
+        with self.lock:
+            now = time.monotonic()
+            previous = self.pairing_denials.get(category)
+            # Bound unauthenticated diagnostic writes to one per category/minute.
+            # The response ID always identifies a durable category record.
+            if previous is not None and now - previous[0] < 60:
+                return previous[1]
+            diagnostic = record(category)
+            self.pairing_denials[category] = (now, diagnostic)
+            return diagnostic
 
     def pair(self, cookie, token, code):
         with self.lock:
@@ -83,8 +104,9 @@ def cookies(raw):
 
 
 class SecurityMiddleware:
-    def __init__(self, app, *, config, sessions):
+    def __init__(self, app, *, config, sessions, diagnostic=None):
         self.app, self.config, self.sessions = app, config, sessions
+        self.diagnostic = diagnostic
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -124,6 +146,9 @@ class SecurityMiddleware:
             if code == "UNAUTHORIZED" and scope["method"] == "GET" and b"text/html" in dict(scope["headers"]).get(b"accept", b""):
                 response = RedirectResponse("/pair", status_code=303)
             else:
-                response = JSONResponse(public_error(code), status_code=ROUTES["error_status"][code])
+                envelope = public_error(code)
+                if scope["path"] == "/pair" and self.diagnostic is not None:
+                    envelope["error"]["diagnostic_id"] = self.sessions.pairing_diagnostic(code, "GUARD", self.diagnostic)
+                response = JSONResponse(envelope, status_code=ROUTES["error_status"][code])
             return await response(scope, receive, secured_send)
         await self.app(scope, receive, secured_send)

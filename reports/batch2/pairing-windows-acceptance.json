@@ -1,0 +1,50 @@
+{
+  "all_passed": true,
+  "browser": "Chrome 158.0.8127.109",
+  "headed": true,
+  "image": "sha256:43b69aeec48ede3b4ea9502b361d00b4ae5c59b44cede6086740dc345fabf53f",
+  "checks": {
+    "unused_code_revoked_on_restart": true,
+    "old_bootstrap_revoked_on_restart": true,
+    "two_pages_and_reload_preserve_first_form": true,
+    "keyboard_pairing": true,
+    "first_dashboard_access": true,
+    "old_session_revoked_on_restart": true,
+    "fresh_browser_after_restart": true,
+    "button_pairing": true,
+    "second_dashboard_access": true,
+    "host_only_httponly_samesite_strict": true
+  },
+  "request_checks": [
+    {
+      "status": 403,
+      "error": "CSRF_FAILED",
+      "diagnostic_id": "diag_8e952a7d-bfaf-47b5-8e96-94a567e932e5",
+      "origin_matches": true,
+      "fetch_site": "same-origin",
+      "bootstrap_cookie_sent": true,
+      "csrf_header_matches_body": true
+    },
+    {
+      "status": 401,
+      "error": "UNAUTHORIZED",
+      "diagnostic_id": "diag_9ce7d3a3-65db-43d0-b709-e343bea91bf5",
+      "origin_matches": true,
+      "fetch_site": "same-origin",
+      "bootstrap_cookie_sent": true,
+      "csrf_header_matches_body": true
+    },
+    {
+      "status": 200,
+      "error": null,
+      "diagnostic_id": null
+    },
+    {
+      "status": 200,
+      "error": null,
+      "diagnostic_id": null
+    }
+  ],
+  "screenshots_local_only": true,
+  "credentials_recorded": false
+}

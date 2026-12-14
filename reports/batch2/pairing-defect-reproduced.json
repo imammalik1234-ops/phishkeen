@@ -1,0 +1,27 @@
+{
+  "reproduced": true,
+  "browser": "Chrome 158.0.8127.109",
+  "headed": true,
+  "image": "sha256:ea3172d3c64ae8cc1d7ff0c0c24962f50c0e670e01e78b79ce03e39d4f550cc5",
+  "checks": {
+    "second_page_replaced_bootstrap": true,
+    "displayed_form_token_is_stale": true,
+    "valid_code_rejected_on_first_page": true,
+    "same_code_accepted_on_current_page": true,
+    "dashboard_access": true
+  },
+  "request_checks": [
+    {
+      "status": 403,
+      "error": "CSRF_FAILED",
+      "origin_matches": true,
+      "fetch_site": "same-origin",
+      "bootstrap_cookie_sent": true,
+      "csrf_header_matches_body": true
+    },
+    {
+      "status": 200,
+      "error": null
+    }
+  ]
+}
