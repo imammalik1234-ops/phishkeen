@@ -1,0 +1,17 @@
+{
+  "platform": "Windows",
+  "browser": "Chrome 158.0.8127.109",
+  "pairing": true,
+  "upload_to_report": true,
+  "saved_history": true,
+  "selected_inventory": "completed",
+  "concern": "undetermined",
+  "input_sha256": "ff2338c10ee11dd2963abbb54796c33874ac593c6b2cca67ea2f1740dcec3db6",
+  "run_id": "run_0afe1308-b03b-45bd-97ea-4c96afed3d2d",
+  "snapshot_sha256": "e99feec68331f34b02233b2c55a94adbb5a8a4ecac5517c4ebc48270faaf9439",
+  "image": "sha256:1d39128ccfcc693dbc979107cd6e41141a6a536c7e3f83bb0f8c1506b1abbe17",
+  "seconds": 16.874,
+  "active_email_blocked": true,
+  "external_page_requests": 0,
+  "saved_report_after_restart": true
+}

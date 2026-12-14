@@ -1,5 +1,6 @@
 """Integrated FastAPI application factory and safe browser endpoints."""
 from contextlib import asynccontextmanager
+import asyncio
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -53,8 +54,11 @@ def create_app(config):
 
     @app.get("/health")
     async def health():
-        return JSONResponse({"status": "ready" if manager.healthy and manager.thread.is_alive() else "unavailable"},
-                            status_code=200 if manager.healthy and manager.thread.is_alive() else 503)
+        ready = manager.healthy and manager.thread.is_alive()
+        if ready:
+            try: ready = (await asyncio.to_thread(manager.controller.request, "status"))["ready"]
+            except Exception: ready = False
+        return JSONResponse({"status": "ready" if ready else "unavailable"}, status_code=200 if ready else 503)
 
     @app.get("/pair")
     async def pair_page():

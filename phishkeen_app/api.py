@@ -120,10 +120,10 @@ class API:
                 run = store.run(inv["current_run_id"])
                 if run["state"] not in TERMINAL:
                     manager.cancel(run["id"])
-                    deadline = time.monotonic() + 45
-                    while store.run(run["id"])["state"] not in TERMINAL:
-                        require(time.monotonic() < deadline, "WORKER_UNAVAILABLE")
-                        await asyncio.sleep(0.05)
+                deadline = time.monotonic() + 45
+                while run["id"] in manager.inflight or store.run(run["id"])["state"] not in TERMINAL:
+                    require(time.monotonic() < deadline, "WORKER_UNAVAILABLE")
+                    await asyncio.sleep(0.05)
             data = store.delete(params["id"])
         elif key == ("GET", "/api/v1/capabilities"): data = manager.manifest
         elif key == ("GET", "/api/v1/settings"): data = store.settings()

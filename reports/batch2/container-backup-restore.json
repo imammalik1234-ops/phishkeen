@@ -1,0 +1,23 @@
+{
+  "encrypted_backup": {
+    "objects": 7,
+    "encrypted_bytes": 202254,
+    "manifest_sha256": "52b7798e48125fcecdaa8d2ce608eaf56c660323de20cc6f6254cc75871c809a"
+  },
+  "restore": {
+    "objects_verified": 7,
+    "tombstones_applied": 0,
+    "activated": false,
+    "restored_volume": "pkapp-1533bb755001-restore-c3b98ff979c0",
+    "state_subdirectory": "state"
+  },
+  "database": {
+    "integrity": "ok",
+    "snapshots": 3,
+    "foreign_key_errors": 0
+  },
+  "previous_installation_preserved": true,
+  "credentials_in_backup": false,
+  "fixture_only": true,
+  "image": "sha256:1d39128ccfcc693dbc979107cd6e41141a6a536c7e3f83bb0f8c1506b1abbe17"
+}

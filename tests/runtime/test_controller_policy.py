@@ -1,7 +1,7 @@
 from pathlib import Path
 import unittest
 
-from phishkeen_contracts.validation import ContractError, identifier
+from phishkeen_contracts.validation import ContractError, identifier, validate
 from phishkeen_runtime.controller import Controller, Docker, Policy
 from phishkeen_runtime.controller_protocol import mac
 
@@ -51,3 +51,20 @@ class ControllerPolicyTests(unittest.TestCase):
         for image, volume in (("python:latest", self.policy.ipc_volume), (self.policy.image, "arbitrary")):
             with self.assertRaises(ContractError):
                 Policy(image, volume, self.policy.seccomp, self.policy.instance)
+
+    def test_generated_registration_names_and_generation_keys_are_fresh(self):
+        class Process:
+            def wait(self, timeout): return 0
+        class Engine:
+            def create(self, generation): return generation
+            def provision(self, container, provision): return Process()
+            def remove(self, container): pass
+        controller = Controller(self.policy, self.key, 1000, Engine())
+        seen = set()
+        for _ in range(16):
+            provision = controller.execute(self.request())
+            validate("Name", provision["key_id"])
+            self.assertEqual(len(bytes.fromhex(provision["key"])), 32)
+            self.assertNotIn(provision["worker_generation"], seen)
+            seen.add(provision["worker_generation"])
+            controller.stop()

@@ -62,6 +62,7 @@ class Manager:
         self.jobs = queue.Queue(maxsize=config.queue_size)
         self.slots, self.uploads = threading.BoundedSemaphore(2), threading.BoundedSemaphore(1)
         self.cancel_events, self.lock = {}, threading.RLock()
+        self.inflight = set()
         self.stopping = threading.Event()
         self.healthy = True
         path = Path(config.worker_socket)
@@ -141,6 +142,7 @@ class Manager:
             require(0 < expected <= POLICY.raw_input_bytes, "UPLOAD_TOO_LARGE" if expected > POLICY.raw_input_bytes else "UPLOAD_INCOMPLETE")
             with self.lock:
                 self.receiving = getattr(self, "receiving", set()) | {run_id}
+                self.inflight.add(run_id)
                 self.store.update(run_id, "input_started")
             event = self.event(run_id)
             stream = UploadStream(event, self.config.upload_idle_ms, self.config.upload_ms)
@@ -180,6 +182,7 @@ class Manager:
             if run_id is not None:
                 with self.lock:
                     self.receiving = getattr(self, "receiving", set()) - {run_id}
+                    if reserved: self.inflight.discard(run_id)
             if reserved: self.slots.release()
             self.uploads.release()
 
@@ -198,7 +201,7 @@ class Manager:
 
     def execute(self, admitted):
         run_id, inv_id = admitted.manifest["run_id"], admitted.manifest["investigation_id"]
-        provision, snapshot, removal = None, None, False
+        provision, snapshot, removal, session, analysis_limit = None, None, False, None, False
         try:
             run = self.store.run(run_id)
             if run["state"] == "cancelled": return
@@ -217,7 +220,9 @@ class Manager:
                 snapshot = session.run((raw[i:i+65536] for i in range(0, len(raw), 65536)), assigned=assigned,
                                        commit=lambda result,reason: self.commit(admitted, result, reason))
         except Exception:
-            self.store.diagnostic("WORKER_EXECUTION_FAILED")
+            analysis_limit = (session is not None and session.admission.analysis_deadline is not None
+                              and time.monotonic() >= session.admission.analysis_deadline)
+            self.store.diagnostic("WORKER_ANALYSIS_LIMIT" if analysis_limit else "WORKER_EXECUTION_FAILED")
         finally:
             if provision is not None:
                 try:
@@ -231,8 +236,8 @@ class Manager:
             if snapshot is None and run["state"] not in TERMINAL:
                 cancelled = self.event(run_id).is_set() and removal
                 if cancelled and run["state"] != "cancelling": self.store.update(run_id, "cancel_requested")
-                failure = _result(admitted, failure="PARSER_CANCELLED" if cancelled else "PARSER_FAILURE", policy=POLICY)
-                try: self.commit(admitted, failure, "cancelled" if cancelled else "failed")
+                failure = _result(admitted, failure="PARSER_CANCELLED" if cancelled else "PARSER_TIMEOUT" if analysis_limit else "PARSER_FAILURE", policy=POLICY)
+                try: self.commit(admitted, failure, "cancelled" if cancelled else "finished" if analysis_limit else "failed")
                 finally: failure.close()
             self.store.reconcile(startup=False)
 
@@ -254,6 +259,8 @@ class Manager:
                 self.healthy = False
                 self.store.diagnostic("ORCHESTRATOR_FAILED")
             finally:
-                with self.lock: self.cancel_events.pop(admitted.manifest["run_id"], None)
+                with self.lock:
+                    self.cancel_events.pop(admitted.manifest["run_id"], None)
+                    self.inflight.discard(admitted.manifest["run_id"])
                 self.slots.release()
                 self.jobs.task_done()

@@ -1,0 +1,71 @@
+{
+  "image": "sha256:6abd30246d814991f1ba06d747c2d7820e3cfcf6e304f63999e607a0873abe09",
+  "python_host": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "app_controls": {
+    "uid": 10001,
+    "network": {
+      "ipv4_tcp": 1,
+      "ipv4_udp": 1,
+      "ipv6_tcp": 1,
+      "ipv6_udp": 1
+    },
+    "unix_socket": true,
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "docker_socket_present": false,
+    "state_present": true,
+    "http_present": true,
+    "control_present": true,
+    "cgroups": {
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "pids.max": "32",
+      "cpu.max": "50000 100000",
+      "io.max": "unavailable"
+    },
+    "root_write": 30
+  },
+  "worker_controls": {
+    "uid": 10002,
+    "network": {
+      "ipv4_tcp": 1,
+      "ipv4_udp": 1,
+      "ipv6_tcp": 1,
+      "ipv6_udp": 1
+    },
+    "unix_socket": true,
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "docker_socket_present": false,
+    "state_present": false,
+    "http_present": false,
+    "control_present": false,
+    "cgroups": {
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "pids.max": "32",
+      "cpu.max": "50000 100000",
+      "io.max": "unavailable"
+    },
+    "root_write": 30
+  },
+  "loopback_publication": true,
+  "complete_workflow_seconds": 11.765,
+  "partial_workflow_seconds": 7.406,
+  "snapshot_sha256": "951068d9a5eae279e69f69dc050ebbc962045e10db893074c048d371a501805f",
+  "run_id": "run_cfdec99c-a195-448d-949f-35d84c2879be",
+  "investigation_id": "inv_8187cde5-038b-4854-be68-69b77765eb3f",
+  "save_receipt": {
+    "snapshot_id": "snap_dfd2e210-a233-4653-886c-cda1b3209a84",
+    "saved_at": "2026-12-14T13:48:47.257595Z",
+    "expires_at": "2027-01-13T13:48:47.257651Z"
+  },
+  "part_count": 4,
+  "worker_removed": true,
+  "temporary_input_removed": true,
+  "sqlite_integrity": "ok",
+  "email_content_inert": true,
+  "browser_automation": "separate pending qualification"
+}

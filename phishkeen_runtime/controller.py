@@ -115,9 +115,6 @@ class Controller:
         self.removed = set()
         self.lock = threading.RLock()
         self.shutdown = threading.Event()
-        # Only this installation's explicitly labelled disposable workers.
-        for container in docker.orphans():
-            docker.remove(container)
 
     def stop(self):
         with self.lock:
@@ -157,7 +154,7 @@ class Controller:
                 self.stop()
                 return {"removed": True}
             require(self.active is None and scope not in self.seen and len(self.seen) < 4096, "STATE_CONFLICT")
-            generation, lease, key_id, worker_key = identifier("generation"), identifier("lease"), secrets.token_hex(16), secrets.token_bytes(32)
+            generation, lease, key_id, worker_key = identifier("generation"), identifier("lease"), "key-" + secrets.token_hex(16), secrets.token_bytes(32)
             container = self.docker.create(generation)
             provision = {"application_epoch": scope[0], "investigation_id": scope[1], "run_id": scope[2],
                          "worker_generation": generation, "lease_id": lease, "image_digest": self.policy.image,
@@ -176,6 +173,9 @@ class Controller:
         path = Path(path)
         lockfd = os.open(str(path) + ".lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
         fcntl.flock(lockfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # Reconcile only after acquiring exclusive controller ownership.
+        for container in self.docker.orphans():
+            self.docker.remove(container)
         def watchdog():
             while not self.shutdown.wait(0.1):
                 with self.lock:
@@ -183,7 +183,6 @@ class Controller:
                         try: self.stop()
                         except Exception: self.shutdown.set()
         monitor = threading.Thread(target=watchdog, name="phishkeen-lifetime", daemon=False)
-        monitor.start()
         if path.exists() or path.is_symlink():
             require(stat.S_ISSOCK(path.lstat().st_mode) and path.lstat().st_uid == os.getuid(), "CONTROL_ENDPOINT")
             path.unlink()
@@ -194,6 +193,7 @@ class Controller:
             os.chmod(path, 0o666)
             listener.listen(4)
             listener.settimeout(0.2)
+            monitor.start()
             try:
                 while not self.shutdown.is_set():
                     with self.lock:

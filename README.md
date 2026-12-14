@@ -7,7 +7,8 @@ graph, report inspection coverage, and clean up temporary storage.
 
 Batch 2 now includes FastAPI handlers, local browser sessions, server-rendered
 views, SQLite persistence, encrypted backup/restore and authenticated Unix worker
-IPC. Container deployment and end-to-end qualification remain in progress.
+IPC. The rootless container workflow and native Windows Chrome upload-to-report
+workflow have been demonstrated. Recovery and fault qualification continue.
 Attachment-content inspection is not implemented. Inventory completion does not
 establish email safety or professional release readiness.
 
@@ -93,6 +94,19 @@ in [ADR-004](docs/architecture/decisions/ADR-004-contract-boundary.md) is implem
 Current integration boundaries are described in
 [application-runtime.md](docs/implementation/application-runtime.md), with storage
 and recovery semantics in [persistence.md](docs/implementation/persistence.md).
+
+For the qualified WSL/rootless development installation:
+
+```sh
+.venv/app/bin/python -B tools/phishkeen.py build
+.venv/app/bin/python -B tools/phishkeen.py start
+.venv/app/bin/python -B tools/phishkeen.py pair-code
+# Open http://127.0.0.1:18766/pair
+.venv/app/bin/python -B tools/phishkeen.py stop
+```
+
+[Operations](docs/implementation/operations.md) covers prerequisites, private
+pairing, retained state, backup/restore and separate container/browser checks.
 
 The owner authorizes reviewed, tested checkpoints and pushes on the development
 branch. Follow [AGENTS.md](AGENTS.md); inspect staged content with
