@@ -39,6 +39,9 @@ class InventoryParser:
         self.clock, self.cancelled = clock, cancelled
         self.deadline = clock() + policy.analysis_ms / 1000
         self.parts, self.limits, self.reasons = [], [], []
+        # Internal byte spans for the separately selected bounded analysis child.
+        # They never change the historical MIME descriptor wire format.
+        self.body_spans = {}
         self.metadata_used = 0
         self.unsupported = False
 
@@ -212,6 +215,7 @@ class InventoryParser:
             raise BudgetStop()
         key = part_id(path)
         headers, headers_complete, defects, metadata, body_start = self.headers(start, end, key)
+        self.body_spans[key] = (body_start, end, metadata)
         declared = {"content_type": None, "disposition": None, "transfer_encoding": None, "filename": None}
         content_type, boundary = default_type, None
         if metadata is not None:

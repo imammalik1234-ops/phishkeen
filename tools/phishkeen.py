@@ -104,7 +104,7 @@ def build():
         context=Path(directory)
         for name in ("Dockerfile",".dockerignore","requirements-app.lock"):
             shutil.copyfile(ROOT/name,context/name);(context/name).chmod(0o644)
-        for package in ("phishkeen_app","phishkeen_runtime","phishkeen_contracts","phishkeen_input","phishkeen_parser"):
+        for package in ("phishkeen_app","phishkeen_runtime","phishkeen_contracts","phishkeen_input","phishkeen_parser","phishkeen_analysis"):
             for source in (ROOT/package).rglob("*"):
                 if not source.is_file() or source.suffix not in {".py",".css",".js"}:continue
                 require(not source.is_symlink(),"BUILD_CONTEXT_SYMLINK")

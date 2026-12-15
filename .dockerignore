@@ -11,6 +11,8 @@
 !phishkeen_input/**
 !phishkeen_parser/
 !phishkeen_parser/**
+!phishkeen_analysis/
+!phishkeen_analysis/**
 !docs/
 !docs/contracts/
 !docs/contracts/v1/

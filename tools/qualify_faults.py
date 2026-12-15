@@ -45,7 +45,7 @@ class Driver:
         self.client.headers["X-CSRF-Token"]=self.client.get("/session").json()["csrf"]
 
     def create(self):
-        return api(self.client,"POST","/api/v1/investigations",{"schema_version":"1.0.0","input_kind":"eml","preserve_evidence":False,"profile_id":"static-mime-v1"})
+        return api(self.client,"POST","/api/v1/investigations",{"schema_version":"1.0.0","input_kind":"eml","preserve_evidence":False,"profile_id":"static-threat-v1"})
 
     def queue(self,inv):
         return api(self.client,"PUT","/api/v1/investigations/"+inv["id"]+"/input",FIXTURE,raw=True)

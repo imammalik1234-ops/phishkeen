@@ -28,7 +28,7 @@ if (upload) upload.addEventListener('submit', async event => {
   const button = upload.querySelector('button'); button.disabled = true;
   const progress = document.getElementById('upload-progress'); progress.hidden = false;
   try {
-    const inv = await api('/api/v1/investigations', 'POST', {schema_version: '1.0.0', input_kind: 'eml', preserve_evidence: document.getElementById('preserve').checked, profile_id: 'static-mime-v1'});
+    const inv = await api('/api/v1/investigations', 'POST', {schema_version: '1.0.0', input_kind: 'eml', preserve_evidence: document.getElementById('preserve').checked, profile_id: 'static-threat-v1'});
     say('Uploading original bytes…');
     const run = await api(`/api/v1/investigations/${inv.id}/input`, 'PUT', file, true);
     location.assign(`/runs/${run.id}`);

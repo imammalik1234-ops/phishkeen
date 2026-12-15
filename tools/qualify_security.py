@@ -91,7 +91,7 @@ def main():
     rejected['valid_workflow_after_rejection']=True
     settings=api(driver.client,'GET','/api/v1/settings')
     settings=api(driver.client,'PATCH','/api/v1/settings',{'schema_version':'1.0.0','expected_revision':settings['revision'],'preserved_evidence_retention_days':1})
-    preserved=api(driver.client,'POST','/api/v1/investigations',{'schema_version':'1.0.0','input_kind':'eml','preserve_evidence':True,'profile_id':'static-mime-v1'})
+    preserved=api(driver.client,'POST','/api/v1/investigations',{'schema_version':'1.0.0','input_kind':'eml','preserve_evidence':True,'profile_id':'static-threat-v1'})
     # Isolate policy changes from multipart transfer cost under the unchanged
     # analysis budget. The ordinary multipart workflow above is checked separately.
     api(driver.client,'PUT','/api/v1/investigations/'+preserved['id']+'/input',b'Subject: preservation policy fixture\r\n\r\nInert body.\r\n',raw=True)
@@ -101,11 +101,11 @@ def main():
     frozen=api(driver.client,'GET','/api/v1/runs/'+complete['id']+'/report')
     require(frozen['graph']['objects'][0]['retention']=='preserved_original','FROZEN_PRESERVATION_POLICY')
     rejected['frozen_preservation_policy']=True
-    again=api(driver.client,'POST','/api/v1/investigations/'+preserved['id']+'/reanalyze',{'schema_version':'1.0.0','profile_id':'static-mime-v1'})
+    again=api(driver.client,'POST','/api/v1/investigations/'+preserved['id']+'/reanalyze',{'schema_version':'1.0.0','profile_id':'static-threat-v1'})
     driver.wait(again['id'],{'completed'})
     require(api(driver.client,'GET','/api/v1/runs/'+complete['id']+'/report')['snapshot_sha256']==frozen['snapshot_sha256'],'REANALYSIS_MUTATED_SNAPSHOT')
     rejected['preserved_source_reanalysis']=True
-    denied=driver.client.post('/api/v1/investigations',json={'schema_version':'1.0.0','input_kind':'eml','preserve_evidence':True,'profile_id':'static-mime-v1'})
+    denied=driver.client.post('/api/v1/investigations',json={'schema_version':'1.0.0','input_kind':'eml','preserve_evidence':True,'profile_id':'static-threat-v1'})
     require(denied.status_code==409,'UNSET_NEW_PRESERVATION_ENABLED')
     rejected['unset_new_preservation_disabled']=True
     output={'image':value['image'],'scenarios':rejected,'all_passed':True,'valid_workflow_after_rejection':True,

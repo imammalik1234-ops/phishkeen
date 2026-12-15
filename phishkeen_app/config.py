@@ -8,8 +8,10 @@ import secrets
 from phishkeen_contracts.validation import digest, identifier, require, validate_manifest
 from phishkeen_parser.policy import ParserPolicy
 from phishkeen_parser.version import ANALYZER
+from phishkeen_analysis import ANALYZERS
+from phishkeen_analysis.qr import PIXELS
 
-PROFILE = "static-mime-v1"
+PROFILE = "static-threat-v1"
 POLICY = ParserPolicy(analysis_ms=15000)
 
 
@@ -44,17 +46,21 @@ class Config:
 
 
 def manifest(image):
-    value = {"schema_version": "1.0.0", "application_version": "0.2.0", "api_version": "1.0.0",
+    value = {"schema_version": "1.0.0", "application_version": "0.3.0", "api_version": "1.0.0",
              "worker_protocol_version": "1.0.0", "worker_image_digest": image,
-             "parser": dict(ANALYZER), "analyzers": [dict(ANALYZER)], "ruleset_version": "1.0.0",
-             "configuration_sha256": digest(POLICY.to_dict()), "profile_id": PROFILE, "profile_version": "1.0.0",
-             "mime_features": ["mixed", "alternative", "header_inventory", "embedded_message"], "image_codecs": [],
+             "parser": dict(ANALYZER), "analyzers": [dict(ANALYZER), *ANALYZERS.values()], "ruleset_version": "1.0.0",
+             "configuration_sha256": digest({"parser": POLICY.to_dict(), "static_version": "1.0.0",
+                 "body_bytes": 65536, "static_bytes": 196608, "static_nodes": 96, "findings": 64, "image_pixels": PIXELS}),
+             "profile_id": PROFILE, "profile_version": "1.0.0",
+             "mime_features": ["mixed", "alternative", "header_inventory", "embedded_message"], "image_codecs": ["png", "jpeg"],
              "qualified_profiles": [], "capabilities": [{"id": "mime_inventory", "operation": "inspect",
                  "status": "not_qualified", "reason": "release_qualification_pending", "analyzer": dict(ANALYZER),
-                 "qualification_id": None}],
+                 "qualification_id": None}] + [{"id": name + "_static", "operation": "inspect",
+                 "status": "not_qualified", "reason": "release_qualification_pending", "analyzer": analyzer,
+                 "qualification_id": None} for name, analyzer in ANALYZERS.items()],
              "resource_limits": {"raw_input_bytes": POLICY.raw_input_bytes, "derived_bytes": POLICY.retained_bytes,
-                 "object_count": POLICY.mime_parts + 1, "mime_depth": POLICY.mime_depth, "mime_parts": POLICY.mime_parts,
-                 "image_pixels": 1, "analysis_ms": POLICY.analysis_ms, "memory_bytes": 536870912,
+                 "object_count": min(256, POLICY.mime_parts + 97), "mime_depth": POLICY.mime_depth, "mime_parts": POLICY.mime_parts,
+                 "image_pixels": PIXELS, "analysis_ms": POLICY.analysis_ms, "memory_bytes": 536870912,
                  "pids": 32, "cpu_millicores": 500, "disk_io_throttling": "unavailable"}}
     validate_manifest(value)
     return value

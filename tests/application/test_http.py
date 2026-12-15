@@ -155,7 +155,7 @@ class HTTPTests(unittest.TestCase):
 
     def test_closed_create_contract_lifecycle_and_cancel(self):
         headers = self.pair()
-        request = {"schema_version": "1.0.0", "input_kind": "eml", "preserve_evidence": False, "profile_id": "static-mime-v1"}
+        request = {"schema_version": "1.0.0", "input_kind": "eml", "preserve_evidence": False, "profile_id": "static-threat-v1"}
         self.assertEqual(self.client.post("/api/v1/investigations", json=request, headers={"Origin": self.config.origin}).status_code, 403)
         bad = self.client.post("/api/v1/investigations", json=request | {"trust": "verified"}, headers=headers)
         self.assertEqual(bad.status_code, 400)
@@ -175,7 +175,7 @@ class HTTPTests(unittest.TestCase):
         headers = self.pair()
         patch = {"schema_version": "1.0.0", "expected_revision": 0, "default_preserve_evidence": True}
         self.assertEqual(self.client.patch("/api/v1/settings", json=patch, headers=headers).status_code, 400)
-        request = {"schema_version": "1.0.0", "input_kind": "eml", "preserve_evidence": False, "profile_id": "static-mime-v1"}
+        request = {"schema_version": "1.0.0", "input_kind": "eml", "preserve_evidence": False, "profile_id": "static-threat-v1"}
         created = self.client.post("/api/v1/investigations", json=request, headers=headers).json()["data"]
         url = "/api/v1/investigations/" + created["id"] + "/input"
         self.assertEqual(self.client.put(url, content=b"fixture", headers=headers | {"Content-Type": "text/plain"}).status_code, 415)

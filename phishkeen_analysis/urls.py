@@ -84,6 +84,9 @@ def extract(text, *, html=False, maximum=64):
         links, truncated = parser.links, parser.truncated
     seen = {value for value, _ in links}
     for match in URL.finditer(text):
+        if len(match.group()) >= 4096:
+            truncated = True
+            continue
         value = match.group().rstrip(".,;!?)")
         if value in seen:
             continue

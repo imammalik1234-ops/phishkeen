@@ -7,13 +7,16 @@ from phishkeen_contracts.validation import canonical, load_json, require, valida
 from phishkeen_parser.contracts import encode_bundle
 from phishkeen_parser.integration import _result, admit_result
 from phishkeen_parser.version import ANALYZER
+from phishkeen_analysis import ANALYZERS, admission_rules
+from phishkeen_analysis.transport import decode as decode_analysis, encode as encode_analysis
 from phishkeen_app.config import POLICY
 from .channel import Channel, Peer
 
 
 class Session:
     def __init__(self, sock, registration, manifest, admitted, lease, *, cancelled=lambda: False):
-        self.admission = Admission(registration, manifest, rules={}, expected_coverage={("input", ANALYZER["id"])})
+        self.admission = Admission(registration, manifest, rules=admission_rules(),
+            expected_coverage={("input", a["id"]) for a in [ANALYZER, *ANALYZERS.values()]})
         self.peer = Peer(Channel(sock), registration)
         self.admitted, self.lease, self.cancelled = admitted, lease, cancelled
         self.materials, self.begin = {}, {}
@@ -79,13 +82,14 @@ class Session:
         admission = self.admission
         if reason != "finished":
             return _result(self.admitted, failure="PARSER_CANCELLED" if reason == "cancelled" else "PARSER_FAILURE", policy=POLICY)
-        names = ["descriptor_" + str(i) for i in range(len(self.materials))]
-        require(set(names) == set(self.materials) == set(admission.offers), "DESCRIPTOR_ORDER")
+        names = ["descriptor_" + str(i) for i in range(sum(n.startswith("descriptor_") for n in self.materials))]
+        extras = ["analysis_" + str(i) for i in range(len(self.materials) - len(names))]
+        require(set(names + extras) == set(self.materials) == set(admission.offers), "DESCRIPTOR_ORDER")
         values = [load_json(self.materials[n], maximum=POLICY.retained_bytes) for n in names]
         require(all(canonical(v) == self.materials[n] for n,v in zip(names, values)), "DESCRIPTOR_CANONICAL")
         require(bool(values), "DESCRIPTOR_COUNT")
         result = admit_result(encode_bundle(values[0], values[1:]), self.admitted, POLICY)
-        require(len(admission.candidates) == len(names) + 1 and not admission.findings, "TERMINAL_COUNTS")
+        require(len(admission.candidates) == len(names + extras) + 1, "TERMINAL_COUNTS")
         replacements = {}
         for index, name in enumerate(names):
             obj, node = result.graph["objects"][index+1], result.graph["evidence"][index+1]
@@ -107,6 +111,47 @@ class Session:
         coverage = admission.coverage[("input", ANALYZER["id"])]
         expected = result.coverage[0]
         require(all(coverage[k] == expected[k] for k in ("analyzer", "outcome", "reason_code", "limits")), "DESCRIPTOR_COVERAGE")
+        import base64
+        claims = []
+        for name in extras:
+            claim = admission.candidates[name]["source_claim"]
+            require(len(claim["parent_candidates"]) == 1, "ANALYSIS_PARENT")
+            claims.append({"candidate_id": name, "parent_candidate": claim["parent_candidates"][0],
+                "representation": claim["representation"], "transformation": claim["transformation"],
+                "bytes_base64": base64.b64encode(self.materials[name]).decode("ascii")})
+        findings = [admission.findings["finding_" + str(i)]["source_claim"] for i in range(len(admission.findings))]
+        advanced_coverage = [admission.coverage[("input", a["id"])] for a in ANALYZERS.values()]
+        decode_analysis(encode_analysis({"analysis_version": "1.0.0", "message": values[0], "parts": values[1:],
+            "nodes": claims, "findings": findings, "coverage": advanced_coverage}), POLICY,
+            input_sha256=self.admitted.manifest["sha256"], input_bytes=self.admitted.manifest["byte_length"])
+        for name in extras:
+            admitted = admission.candidates[name]
+            claim = admitted["source_claim"]
+            obj = dict(admission.objects[claim["handle"]], schema_version="1.0.0",
+                investigation_id=result.graph["investigation_id"], run_id=result.graph["run_id"],
+                retention="temporary_result", storage_state="finalized_unreferenced")
+            raw = self.materials[name]
+            if obj["representation"] in {"decoded_text", "extracted_url", "normalized_domain"}:
+                obj["character_length"] = len(raw.decode("utf-8"))
+            parent = admission.candidates[claim["parent_candidates"][0]]["id"]
+            transform = claim["transformation"]
+            node = {"schema_version": "1.0.0", "id": admitted["id"], "investigation_id": result.graph["investigation_id"],
+                "run_id": result.graph["run_id"], "kind": obj["representation"], "representation": obj["representation"],
+                "object_id": obj["id"], "sha256": obj["sha256"], "trust": "analyzer_reported", "parent_ids": [parent],
+                "locator": transform["source_locator"], "analyzer": transform["analyzer"], "limitations": transform["limitations"]}
+            result.graph["objects"].append(obj)
+            result.graph["evidence"].append(node)
+            result.graph["edges"].append({"parent_id": parent, "child_id": node["id"], "transformation": transform, "child_sha256": obj["sha256"]})
+            result._descriptor_bytes[obj["id"]] = raw
+        scope = {"investigation_id": result.graph["investigation_id"], "run_id": result.graph["run_id"]}
+        for claim in findings:
+            result.findings.append({"schema_version": "1.0.0", "id": admission.findings[claim["candidate_id"]]["id"],
+                **scope, **{k: v for k, v in claim.items() if k not in {"candidate_id", "evidence_candidates"}},
+                "trust": "analyzer_reported", "evidence_ids": [admission.candidates[n]["id"] for n in claim["evidence_candidates"]]})
+        root = self.admitted.evidence["id"]
+        for coverage in advanced_coverage:
+            result.coverage_plan.append({"target_id": root, "analyzer": coverage["analyzer"]})
+            result.coverage.append({"target_id": root, **{k: v for k, v in coverage.items() if k != "target_candidate"}, "source": "analyzer_reported"})
         validate_graph(result.graph)
         return result
 

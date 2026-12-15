@@ -75,7 +75,7 @@ def api(client, method, path, body=None, *, raw=False):
 
 def run(client, raw):
     started = time.monotonic()
-    inv = api(client, "POST", "/api/v1/investigations", {"schema_version":"1.0.0", "input_kind":"eml", "preserve_evidence":False, "profile_id":"static-mime-v1"})
+    inv = api(client, "POST", "/api/v1/investigations", {"schema_version":"1.0.0", "input_kind":"eml", "preserve_evidence":False, "profile_id":"static-threat-v1"})
     queued = api(client, "PUT", "/api/v1/investigations/"+inv["id"]+"/input", raw, raw=True)
     deadline = time.monotonic() + 40
     while True:

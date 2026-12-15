@@ -39,3 +39,7 @@ by [Pillow](https://pillow.readthedocs.io/en/stable/reference/Image.html) and
 [ZXing-C++](https://github.com/zxing-cpp/zxing-cpp/blob/master/wrappers/python/README.md).
 Native image decoding must remain inside the disposable resource-limited child;
 package availability alone cannot qualify an image codec or QR coverage.
+
+Work was subsequently paused with an unfinished pipeline/IPC integration. See the
+[end-of-session handoff](../../BATCH3_SESSION_CHECKPOINT.md) for exact test results,
+the remaining runtime failure, UI gaps, shutdown state and resume instructions.

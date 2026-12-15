@@ -7,6 +7,7 @@ RUN python -m pip install --no-cache-dir --disable-pip-version-check -r requirem
 COPY phishkeen_contracts /app/phishkeen_contracts
 COPY phishkeen_input /app/phishkeen_input
 COPY phishkeen_parser /app/phishkeen_parser
+COPY phishkeen_analysis /app/phishkeen_analysis
 COPY phishkeen_app /app/phishkeen_app
 COPY phishkeen_runtime /app/phishkeen_runtime
 COPY docs/contracts/v1/*.json /app/docs/contracts/v1/

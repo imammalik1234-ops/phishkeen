@@ -21,6 +21,7 @@ class OfflineEvidence:
     parts: list
     _descriptor_bytes: dict = field(repr=False)
     closed: bool = False
+    findings: list = field(default_factory=list)
 
     def read_descriptor(self, object_id):
         if self.closed:

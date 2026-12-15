@@ -11,9 +11,9 @@ import time
 from phishkeen_contracts.ipc import Registration
 from phishkeen_contracts.validation import digest, identifier, load_json, require, validate
 from phishkeen_input import InputLimits, InputStore
-from phishkeen_parser.contracts import decode_bundle
+from phishkeen_analysis.transport import decode as decode_analysis
+from phishkeen_analysis.supervisor import run_analysis
 from phishkeen_parser.integration import LIMITATION
-from phishkeen_parser.supervisor import run_worker
 from phishkeen_parser.version import ANALYZER
 from phishkeen_app.config import POLICY
 from .channel import Channel, Peer
@@ -48,7 +48,7 @@ def analyze(raw, provision, cancelled):
     with InputStore(limits, parent="/tmp") as store:
         with store.receive(io.BytesIO(raw), investigation_id=provision["investigation_id"],
                            run_id=provision["run_id"], expected_bytes=len(raw)) as admitted:
-            return run_worker(admitted, POLICY, parent="/tmp", cancelled=cancelled.is_set)
+            return run_analysis(admitted, POLICY, parent="/tmp", cancelled=cancelled.is_set)
 
 
 def serve(sock, provision):
@@ -97,7 +97,8 @@ def serve(sock, provision):
                     exchange(peer, "heartbeat", {"elapsed_ms": int((time.monotonic() - analysis_started) * 1000)})
                     last_heartbeat = time.monotonic()
             output = future.result()
-        message, parts, materials = decode_bundle(output, POLICY, input_sha256=assignment["input_sha256"], input_bytes=len(raw))
+        message, parts, materials, nodes, findings, coverage = decode_analysis(output, POLICY,
+            input_sha256=assignment["input_sha256"], input_bytes=len(raw))
         parents = {}
         for index, (descriptor, material) in enumerate(zip([message, *parts], materials)):
             name = "descriptor_" + str(index)
@@ -125,10 +126,33 @@ def serve(sock, provision):
                 "transformation": {"name": transform, "version": "1.0.0", "analyzer": dict(ANALYZER),
                                    "source_locator": locator, "limitations": [LIMITATION]}}})
             counts["evidence_count"] += 1
+        for node, material in nodes:
+            name = node["candidate_id"]
+            exchange(peer, "object_offer", {"candidate_id": name, "byte_length": len(material),
+                "sha256": hashlib.sha256(material).hexdigest(), "representation": node["representation"]})
+            grant = expected(peer, "object_grant")["payload"]
+            require(grant["candidate_id"] == name, "STREAM_SCOPE")
+            binding = {"handle": grant["handle"], "stream_id": grant["stream_id"]}
+            begin = exchange(peer, "object_begin", binding)
+            for offset in range(0, len(material), 65536):
+                peer.send_binary(grant["stream_id"], offset, material[offset:offset+65536])
+                acknowledgements(peer, begin["message_id"], offset)
+            exchange(peer, "object_end", binding)
+            counts["object_count"] += 1
+            exchange(peer, "observation", {"kind": "evidence", "value": {"candidate_id": name,
+                "parent_candidates": [node["parent_candidate"]], "handle": grant["handle"],
+                "representation": node["representation"], "transformation": node["transformation"]}})
+            counts["evidence_count"] += 1
+        for finding in findings:
+            exchange(peer, "observation", {"kind": "finding", "value": finding})
+            counts["finding_count"] += 1
         exchange(peer, "observation", {"kind": "coverage", "value": {"target_candidate": "input", "analyzer": dict(ANALYZER),
             "outcome": message["outcome"], "reason_code": message["reasons"][0] if message["reasons"] else "inventory_completed",
             "limits": message["limits"], "diagnostic_id": None if message["outcome"] != "failed" else identifier("diagnostic")}})
         counts["coverage_count"] += 1
+        for item in coverage:
+            exchange(peer, "observation", {"kind": "coverage", "value": item})
+            counts["coverage_count"] += 1
     except Cancelled:
         cancelled.set()
         reason = "cancelled"
