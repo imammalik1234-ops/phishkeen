@@ -9,7 +9,7 @@ EXECUTABLE = {"exe", "scr", "com", "bat", "cmd", "ps1", "js", "vbs", "hta", "msi
 
 def inspect(raw, filename, declared):
     rules, gaps = [], []
-    name = (filename or "").lower()
+    name = (filename or "").rstrip(". ").lower()
     extension = name.rsplit(".", 1)[-1]
     actual = None
     if raw.startswith((b"MZ", b"\x7fELF", b"#!")) or extension in EXECUTABLE:

@@ -1,6 +1,7 @@
 """Escaped server-rendered product pages. Email HTML is always inert text."""
 import html
 import json
+import unicodedata
 
 from phishkeen_contracts.validation import ContractError, identifier, load_json, require, validate
 
@@ -9,13 +10,34 @@ def escape(value):
     return html.escape(str(value), quote=True)
 
 
+def evidence_preview(representation, raw):
+    """Never dispatch an image/HTML renderer based on untrusted representation."""
+    if representation in {"parsed_message", "mime_part"}:
+        value = load_json(raw, maximum=524288)
+        text = json.dumps(value, indent=2, ensure_ascii=True)
+        title = "Inert descriptor text"
+    elif representation in {"decoded_text", "extracted_url", "normalized_domain", "qr_payload"}:
+        try:
+            text = raw.decode("utf-8", "strict")
+        except UnicodeError:
+            return '<p class="notice">This representation is not valid UTF-8. Inspect its recorded byte identity.</p>'
+        # Expose display controls rather than letting them reorder evidence text.
+        text = ''.join(('\\u%04x' % ord(c)) if unicodedata.category(c) in {"Cc", "Cf"} and c not in '\n\t' else c for c in text)
+        title = "Inert evidence text"
+    else:
+        return '<p>Binary evidence retained: ' + str(len(raw)) + ' bytes. This view does not render or execute binary content; inspect the recorded SHA-256 and provenance above.</p>'
+    truncated = len(text) > 8192
+    return '<section class="card"><h2>' + title + '</h2><pre>' + escape(text[:8192]) + '</pre>' \
+        + ('<p>Preview limited to 8,192 characters. Stored evidence is unchanged.</p>' if truncated else '') + '</section>'
+
+
 def document(title, body, csrf=""):
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' \
         + '<meta name="csrf" content="' + escape(csrf) + '"><title>' + escape(title) + ' · PhishKeen</title>' \
         + '<link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js" defer></script></head><body>' \
         + '<header><a class="brand" href="/">PhishKeen</a><nav aria-label="Main"><a href="/new">New investigation</a><a href="/history">Saved reports</a><a href="/settings">Settings</a><a href="/diagnostics">Diagnostics</a></nav></header>' \
         + '<main><p class="eyebrow">LOCAL EMAIL INSPECTION · MIME INVENTORY</p><h1>' + escape(title) + '</h1>' \
-        + '<p class="notice">MIME inventory does not determine whether an email is safe. URLs, attachments, QR content and impersonation are not inspected.</p>' \
+        + '<p class="notice">Offline static inspection reports evidence and limitations. Absence of indicators does not establish safety. Review the selected scope and coverage in each report.</p>' \
         + '<p id="feedback" role="status" aria-live="polite"></p>' + body + '</main><footer>Private local workspace · No external enrichment · Development release</footer></body></html>'
 
 
@@ -77,14 +99,15 @@ class UI:
                 try:
                     obj = self.store.live_object(node["object_id"])
                     raw = self.store.read_object(obj)
-                    descriptor = load_json(raw, maximum=524288)
-                    body += '<section class="card"><h2>Inert descriptor text</h2><pre>' + escape(json.dumps(descriptor, indent=2, ensure_ascii=False)) + '</pre></section>'
+                    body += evidence_preview(node["representation"], raw)
                 except (ContractError, OSError):
                     body += '<p class="notice">Evidence bytes are unavailable under the current retention or integrity state. Historical snapshot metadata is preserved.</p>'
+            body += '<p><a href="/runs/' + escape(run_id) + '/report">Back to report</a></p>'
+            body += '<ul>' + ''.join('<li><a href="/runs/' + escape(run_id) + '/evidence/' + escape(parent) + '">Parent evidence: ' + escape(parent) + '</a></li>' for parent in node["parent_ids"]) + '</ul>'
             return document("Evidence inspection", body, csrf)
         require(len(fields) == 3 and fields[2] in {"report", "mime"}, "NOT_FOUND")
         assessment = report["assessment"]
-        body = '<section class="card"><p class="eyebrow">ASSESSMENT</p><h2>Concern: ' + escape(assessment["concern"]) + '</h2><p>' + escape(assessment["rationale"]) + '</p><p>Selected MIME inventory: ' + escape(assessment["completeness"]) + ' · Run: ' + escape(report["run_state"]) + '</p>'
+        body = '<section class="card"><p class="eyebrow">ASSESSMENT</p><h2>Concern: ' + escape(assessment["concern"]) + '</h2><p>' + escape(assessment["rationale"]) + '</p><p>Selected inspection coverage: ' + escape(assessment["completeness"]) + ' · Run: ' + escape(report["run_state"]) + '</p>'
         body += '<button data-action="save" data-run="' + escape(run_id) + '">Save report</button> <a class="button secondary" href="/runs/' + escape(run_id) + '/export">Export JSON snapshot</a> <button class="secondary" data-action="delete" data-investigation="' + escape(run["investigation_id"]) + '">Delete investigation</button></section>'
         original = report["graph"]["objects"][0]
         try:
@@ -93,7 +116,7 @@ class UI:
         except ContractError:
             availability = "Original source bytes are unavailable. Temporary source is removed after the report commits."
         body += '<section class="card"><h2>Observed input identity</h2><p>SHA-256 is byte identity, not sender authenticity.</p><p>' + availability + '</p><p>Input bytes: ' + str(original["byte_length"]) + '</p><p class="mono">SHA-256: ' + escape(original["sha256"]) + '</p><details><summary>Historical object metadata at snapshot creation</summary><pre>' + escape(json.dumps(original, indent=2)) + '</pre></details></section>'
-        body += '<section class="card"><h2>Findings</h2>' + (''.join('<article><h3>' + escape(f["statement"]) + '</h3><p>' + escape(f["explanation"]) + '</p><p>' + escape(' '.join(f["limitations"])) + '</p></article>' for f in report["findings"]) or '<p>No structural findings were produced. Safety remains undetermined.</p>') + '</section>'
+        body += '<section class="card"><h2>Findings</h2>' + (''.join('<article><h3>' + escape(f["statement"]) + '</h3><p>Rule: <code>' + escape(f["rule_id"]) + '</code> · Concern: ' + escape(f["concern"]) + '</p><p>' + escape(f["explanation"]) + '</p><p>' + escape(' '.join(f["limitations"])) + '</p><ul>' + ''.join('<li><a href="/runs/' + escape(run_id) + '/evidence/' + escape(evidence) + '">Inspect supporting evidence: ' + escape(evidence) + '</a></li>' for evidence in f["evidence_ids"]) + '</ul></article>' for f in report["findings"]) or '<p>No rule findings were produced within the selected scope. This does not establish safety.</p>') + '</section>'
         body += '<section class="card"><h2>Coverage and limitations</h2><pre>' + escape(json.dumps(report["coverage"], indent=2)) + '</pre><ul>' + ''.join('<li>' + escape(x) + '</li>' for x in assessment["uncertainties"]) + '</ul></section>'
         body += '<section class="card"><h2>MIME structure and evidence</h2><p>Parsed structure remains analyzer-reported. Indentation follows validated parent relationships.</p><ul class="evidence">'
         depths = {}

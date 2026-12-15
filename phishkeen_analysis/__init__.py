@@ -11,7 +11,7 @@ RULES = {
     "url.idn": ("url", "informational", "The URL contains an internationalized domain name."),
     "url.cleartext": ("url", "low", "The URL uses unencrypted HTTP."),
     "url.display_mismatch": ("url", "elevated", "The visible link URL and target have different hosts."),
-    "url.active_scheme": ("url", "elevated", "An HTML link or form uses an active or embedded-data scheme."),
+    "url.active_scheme": ("url", "elevated", "A link, form or QR payload uses an active or embedded-data scheme."),
     "identity.reply_domain": ("identity", "informational", "The From and Reply-To addresses use different domains."),
     "identity.display_address": ("identity", "elevated", "An address in the sender display name differs from the mailbox address."),
     "identity.bidi": ("identity", "low", "A sender field contains bidirectional display controls."),

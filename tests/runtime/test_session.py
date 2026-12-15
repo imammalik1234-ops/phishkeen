@@ -10,7 +10,7 @@ from phishkeen_app.config import POLICY, manifest, utc
 from phishkeen_app.reports import build
 from phishkeen_app.storage import Store
 from phishkeen_contracts.ipc import Registration
-from phishkeen_contracts.validation import identifier
+from phishkeen_contracts.validation import identifier, validate_graph
 from phishkeen_input import InputLimits, InputStore
 from phishkeen_runtime.session import Session
 from phishkeen_runtime.worker import serve
@@ -18,8 +18,11 @@ from phishkeen_runtime.worker import serve
 
 class SessionTests(unittest.TestCase):
     def test_real_socket_worker_parser_and_durable_snapshot(self):
-        for raw, outcome in ((b"Subject: inert fixture\r\n\r\nhello", "completed"),
-                             (b"Content-Type: multipart/mixed; boundary=missing\r\n\r\nhello", "partial")):
+        cases = ((b"From: Alice <alice@example.test>\r\nSubject: inert fixture\r\n\r\nhello", "completed", None),
+                 (b"Subject: inert fixture\r\n\r\nhello", "partial", "sender_header_missing_or_ambiguous"),
+                 (b"From: alice@example.test\r\nContent-Type: multipart/mixed; boundary=missing\r\n\r\nhello", "partial", "mime_inventory_incomplete"),
+                 (b'From: alice@example.test\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<a href="http://evil.example/">https://bank.example/</a>', "completed", None))
+        for raw, outcome, gap in cases:
             with self.subTest(outcome=outcome), tempfile.TemporaryDirectory(prefix="pk-ipc-test-", dir="/tmp") as directory:
                 store = Store(Path(directory) / "state")
                 epoch, generation, lease = identifier("epoch"), identifier("generation"), identifier("lease")
@@ -52,7 +55,22 @@ class SessionTests(unittest.TestCase):
                                 report = session.run([raw], assigned=assigned, commit=commit)
                                 worker.result(timeout=10)
                             self.assertEqual(report["run_state"], outcome)
-                            self.assertEqual(report["assessment"]["concern"], "undetermined")
+                            self.assertEqual(len(report["coverage_plan"]), 5)
+                            self.assertEqual(len(report["coverage"]), 5)
+                            self.assertEqual({c["analyzer"]["id"] for c in report["coverage"]}, {a["id"] for a in frozen["analyzers"]})
+                            self.assertTrue(all(c["target_id"] == admitted.evidence["id"] for c in report["coverage"]))
+                            if gap:
+                                self.assertIn(gap, {c["reason_code"] for c in report["coverage"]})
+                            else:
+                                self.assertTrue(all(c["outcome"] == "completed" for c in report["coverage"]))
+                            if b"evil.example" in raw:
+                                self.assertIn("url.display_mismatch", {f["rule_id"] for f in report["findings"]})
+                                self.assertEqual(report["assessment"]["concern"], "elevated")
+                            elif gap:
+                                self.assertEqual(report["assessment"]["concern"], "undetermined")
+                            else:
+                                self.assertEqual(report["assessment"]["concern"], "none_detected")
+                            validate_graph(report["graph"], actual_objects={o["id"]: store.read_object(o) for o in report["graph"]["objects"]})
                             self.assertEqual(store.report(inv["current_run_id"]), report)
                             self.assertEqual(session.admission.phase, "closed")
                             store.reconcile(startup=False)

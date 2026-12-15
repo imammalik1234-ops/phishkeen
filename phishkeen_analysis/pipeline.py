@@ -74,8 +74,10 @@ class Pipeline:
             self.seen_findings.add(key)
             self.findings.append(finding(rule, evidence) | {"candidate_id": "finding_" + str(len(self.findings))})
 
-    def urls(self, text, parent, *, html=False):
+    def urls(self, text, parent, *, html=False, qr=False):
         links, truncated = extract(text, html=html, maximum=32)
+        if qr and text.lower().startswith(("javascript:", "data:", "vbscript:")):
+            links = [[text, ""]]
         self.gap("url", "url_count_limit" if truncated else None)
         for target, display in links:
             self.parser.checkpoint()
@@ -85,9 +87,9 @@ class Pipeline:
                 self.gap("url", "url_invalid_or_unsupported")
                 continue
             node = self.node(target.encode("utf-8"), "extracted_url", parent, "extract_url", "url")
+            self.findings_for(rules, node)
             if host:
                 self.node(host.encode("ascii"), "normalized_domain", node, "normalize_domain", "url")
-            self.findings_for(rules, node)
 
     def run(self):
         message, parts = self.parser.parse()
@@ -155,7 +157,7 @@ class Pipeline:
                                 self.gap("url", "qr_text_encoding_unsupported")
                                 continue
                             qr = self.node(payload, "qr_payload", raster_node, "decode_qr", "qr")
-                            self.urls(text, qr)
+                            self.urls(text, qr, qr=True)
                 elif content_type.startswith("image/"):
                     self.gap("qr", "image_codec_unsupported")
                 elif not attachment:

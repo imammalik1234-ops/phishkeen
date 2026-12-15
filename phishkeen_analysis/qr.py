@@ -26,7 +26,7 @@ def decode(raw):
                 symbols = zxingcpp.read_barcodes(gray, formats=zxingcpp.BarcodeFormat.QRCode,
                     try_rotate=True, try_invert=True)
                 payloads = [bytes(symbol.bytes) for symbol in symbols[:SYMBOLS] if symbol.valid]
-                gap = "qr_symbol_limit" if len(symbols) >= SYMBOLS else None
+                gap = "qr_symbol_limit" if len(symbols) > SYMBOLS else None
                 if any(len(payload) > 4096 for payload in payloads):
                     gap = "qr_payload_limit"
                 return raster, [p for p in payloads if len(p) <= 4096], gap
