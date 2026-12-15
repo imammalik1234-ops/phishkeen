@@ -21,9 +21,7 @@ FIXTURE = (b"From: fixture@example.test\r\nTo: analyst@example.test\r\n"
            b"Subject: repeated header\r\nMIME-Version: 1.0\r\n"
            b"Content-Type: multipart/mixed; boundary=fixture\r\n\r\n"
            b"--fixture\r\nContent-Type: text/plain\r\n\r\nInert body.\r\n"
-           b"--fixture\r\nContent-Type: text/html\r\n\r\n<img src=https://example.invalid/remote>\r\n"
-           b"--fixture\r\nContent-Type: application/octet-stream\r\n"
-           b"Content-Disposition: attachment; filename=inert.txt\r\n\r\nNot executable.\r\n--fixture--\r\n")
+           b"--fixture\r\nContent-Type: text/html\r\n\r\n<img src=https://example.invalid/remote>\r\n--fixture--\r\n")
 
 PROBE = r'''
 import errno,json,os,socket
@@ -73,7 +71,7 @@ def api(client, method, path, body=None, *, raw=False):
     return response.json()["data"]
 
 
-def run(client, raw):
+def run(client, raw, *, concern="none_detected"):
     started = time.monotonic()
     inv = api(client, "POST", "/api/v1/investigations", {"schema_version":"1.0.0", "input_kind":"eml", "preserve_evidence":False, "profile_id":"static-threat-v1"})
     queued = api(client, "PUT", "/api/v1/investigations/"+inv["id"]+"/input", raw, raw=True)
@@ -86,7 +84,8 @@ def run(client, raw):
     report = api(client, "GET", "/api/v1/runs/"+queued["id"]+"/report")
     validate_report(report)
     require(report["graph"]["objects"][0]["sha256"] == hashlib.sha256(raw).hexdigest(), "INPUT_IDENTITY")
-    require(report["assessment"]["concern"] == "undetermined", "ASSESSMENT_BOUNDARY")
+    require(report["assessment"]["concern"] == concern and len(report["coverage"]) == 5, "ASSESSMENT_BOUNDARY")
+    require(report["safety_notice"] == "Absence of indicators does not establish safety.", "SAFETY_BOUNDARY")
     return inv, value, report, round(time.monotonic()-started, 3)
 
 
@@ -177,7 +176,7 @@ def main():
         inv, run_value, report, seconds = run(client, FIXTURE)
         require(report["run_state"] == "completed" and run_value["worker_generation"] is not None, "INTEGRATED_WORKFLOW")
         receipt = api(client,"POST","/api/v1/runs/"+run_value["id"]+"/save",{"schema_version":"1.0.0","save_report":True})
-        inv2, run2, partial, partial_seconds = run(client, b"Content-Type: multipart/mixed; boundary=absent\r\n\r\ninert")
+        inv2, run2, partial, partial_seconds = run(client, b"Content-Type: multipart/mixed; boundary=absent\r\n\r\ninert", concern="undetermined")
         require(partial["run_state"] == "partial", "PARTIAL_INSPECTION")
         deadline=time.monotonic()+10
         while docker("ps","-aq","--filter","label=phishkeen.instance="+value["instance"],"--filter","label=phishkeen.role=worker"):

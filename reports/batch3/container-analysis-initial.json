@@ -1,0 +1,614 @@
+{
+  "all_passed": true,
+  "fixture_only": true,
+  "image": "sha256:b3bb171570e901c3a8714c261a41194b0c9b767c17fdc92e5084ab6d33d5fc75",
+  "cases": [
+    {
+      "fixture": "benign",
+      "run_id": "run_c4afce19-e621-4eef-917f-4cb5e7e5f63b",
+      "snapshot_sha256": "b4f461c923245b07a1c8b123eec1cb2a73a185a5e6aa8259d8bd80934eb0c284",
+      "input_sha256": "ff63367b3354bad75864a0662f12742fcba429add8bb59a2697fd9696bb277c0",
+      "state": "completed",
+      "concern": "none_detected",
+      "rules": [],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6a6fcb11-654b-4f74-9707-87d65f794a2e"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6a6fcb11-654b-4f74-9707-87d65f794a2e"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6a6fcb11-654b-4f74-9707-87d65f794a2e"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6a6fcb11-654b-4f74-9707-87d65f794a2e"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6a6fcb11-654b-4f74-9707-87d65f794a2e"
+        }
+      ],
+      "seconds": 12.046,
+      "evidence_views": true
+    },
+    {
+      "fixture": "suspicious",
+      "run_id": "run_c307992d-8f85-4b44-8d9f-69f859df22c8",
+      "snapshot_sha256": "b0ac89f1319294551a2726c452cdce38f3301242b1c4dda52e735cc277c7ab58",
+      "input_sha256": "e451a73365b5085438816c0a982c8bf0fa33c0fff84b2b167117b439a2485dd5",
+      "state": "completed",
+      "concern": "elevated",
+      "rules": [
+        "identity.display_address",
+        "identity.reply_domain",
+        "url.display_mismatch"
+      ],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_33771e47-4cb3-44ec-9f9f-75e695d41992"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_33771e47-4cb3-44ec-9f9f-75e695d41992"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_33771e47-4cb3-44ec-9f9f-75e695d41992"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_33771e47-4cb3-44ec-9f9f-75e695d41992"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_33771e47-4cb3-44ec-9f9f-75e695d41992"
+        }
+      ],
+      "seconds": 20.279,
+      "evidence_views": true
+    },
+    {
+      "fixture": "qr",
+      "run_id": "run_69e38e99-698d-49a2-bfa9-4b71b9df23ae",
+      "snapshot_sha256": "3f39cd746b209d03c38d00e66a8b3df73af6311494ef7cd55c8d757709c9c228",
+      "input_sha256": "a046ac4886b03d0c5453999fc5249b575a4b944a76a21a752ec01ae11cbb3db4",
+      "state": "completed",
+      "concern": "elevated",
+      "rules": [
+        "url.ip_literal",
+        "url.userinfo"
+      ],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_04a2ab45-d347-481e-bd22-536359ca8fb6"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_04a2ab45-d347-481e-bd22-536359ca8fb6"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_04a2ab45-d347-481e-bd22-536359ca8fb6"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_04a2ab45-d347-481e-bd22-536359ca8fb6"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_04a2ab45-d347-481e-bd22-536359ca8fb6"
+        }
+      ],
+      "seconds": 17.276,
+      "evidence_views": true
+    },
+    {
+      "fixture": "executable",
+      "run_id": "run_9c4d524f-ce0e-4305-9d6d-e84c092ffcbe",
+      "snapshot_sha256": "603528c0b5c95979afe270462fffc43e82bab3137bfa89c3f7b8932233173a07",
+      "input_sha256": "25552f3985a51fdda3e6c4626c9cce6275ef952446cd3b826c429a879e0b4bc8",
+      "state": "partial",
+      "concern": "elevated",
+      "rules": [
+        "attachment.double_extension",
+        "attachment.executable"
+      ],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_0937f843-2e83-46fe-af70-00eebe98615a"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_0937f843-2e83-46fe-af70-00eebe98615a"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_0937f843-2e83-46fe-af70-00eebe98615a"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "attachment_format_not_inspected",
+          "source": "analyzer_reported",
+          "target_id": "ev_0937f843-2e83-46fe-af70-00eebe98615a"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_0937f843-2e83-46fe-af70-00eebe98615a"
+        }
+      ],
+      "seconds": 15.223,
+      "evidence_views": true
+    },
+    {
+      "fixture": "archive",
+      "run_id": "run_2a499d2c-f2b5-403d-8ef6-7ec186c3cbeb",
+      "snapshot_sha256": "b51951e4cb746ef3997c8f6921eafb41016f7a354199955392e35ac63f9354ea",
+      "input_sha256": "c3fcd10860530bc085263484e668cfc3cbdc624128ea227257fdb1bff5cf6a0c",
+      "state": "partial",
+      "concern": "elevated",
+      "rules": [
+        "attachment.archive_expansion",
+        "attachment.archive_path",
+        "attachment.macro"
+      ],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_b15fd122-8e51-4b3d-98f4-903a8f114387"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_b15fd122-8e51-4b3d-98f4-903a8f114387"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_b15fd122-8e51-4b3d-98f4-903a8f114387"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "archive_member_contents_not_inspected",
+          "source": "analyzer_reported",
+          "target_id": "ev_b15fd122-8e51-4b3d-98f4-903a8f114387"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_b15fd122-8e51-4b3d-98f4-903a8f114387"
+        }
+      ],
+      "seconds": 19.002,
+      "evidence_views": true
+    },
+    {
+      "fixture": "body_limit",
+      "run_id": "run_32201ba5-9982-40f0-8c03-734b3fc28758",
+      "snapshot_sha256": "64235b06acc63b88a5e88880647eeb72e6900a495d638bb448ef6576277ea6dd",
+      "input_sha256": "b5bf3f2fa7675c9f38cf01284f35ed6fcd8a342661989b9164f8f8724642d112",
+      "state": "partial",
+      "concern": "undetermined",
+      "rules": [],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_fc16fb52-bfb0-4479-b7a2-9bb364f60bd4"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "encoded_part_limit",
+          "source": "analyzer_reported",
+          "target_id": "ev_fc16fb52-bfb0-4479-b7a2-9bb364f60bd4"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_fc16fb52-bfb0-4479-b7a2-9bb364f60bd4"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "encoded_part_limit",
+          "source": "analyzer_reported",
+          "target_id": "ev_fc16fb52-bfb0-4479-b7a2-9bb364f60bd4"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "encoded_part_limit",
+          "source": "analyzer_reported",
+          "target_id": "ev_fc16fb52-bfb0-4479-b7a2-9bb364f60bd4"
+        }
+      ],
+      "seconds": 11.428,
+      "evidence_views": true
+    },
+    {
+      "fixture": "malformed_transfer",
+      "run_id": "run_04a6f1ce-299a-4412-a1a4-e9908941e85f",
+      "snapshot_sha256": "afa14f0a784edc72caabcc897a1f643bc445510c085edc291a19af1f8a825220",
+      "input_sha256": "75fce1ba8688fb1815c067f9e570323830c2d2ed9fa0a648652742ef4760e4eb",
+      "state": "partial",
+      "concern": "undetermined",
+      "rules": [],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_acd7d229-000a-4795-93c2-6b902fca28da"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "transfer_decode_failed",
+          "source": "analyzer_reported",
+          "target_id": "ev_acd7d229-000a-4795-93c2-6b902fca28da"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_acd7d229-000a-4795-93c2-6b902fca28da"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "transfer_decode_failed",
+          "source": "analyzer_reported",
+          "target_id": "ev_acd7d229-000a-4795-93c2-6b902fca28da"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "transfer_decode_failed",
+          "source": "analyzer_reported",
+          "target_id": "ev_acd7d229-000a-4795-93c2-6b902fca28da"
+        }
+      ],
+      "seconds": 12.265,
+      "evidence_views": true
+    },
+    {
+      "fixture": "invalid_image",
+      "run_id": "run_2b092526-9f07-4978-99ec-5651e015f2bc",
+      "snapshot_sha256": "1774e530fc22126250b9aa9a3d17da4bc94ec2431fbb1e567ca90d7ea56092a7",
+      "input_sha256": "732eb49d997d11b6b07f72c51f1c7e224a7892afba99a1daf1c364a336a175df",
+      "state": "partial",
+      "concern": "undetermined",
+      "rules": [],
+      "coverage": [
+        {
+          "analyzer": {
+            "id": "phishkeen.mime_inventory",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "inventory_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6feaf90b-f2e0-4555-b431-a81bc37e2ad3"
+        },
+        {
+          "analyzer": {
+            "id": "static_url",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6feaf90b-f2e0-4555-b431-a81bc37e2ad3"
+        },
+        {
+          "analyzer": {
+            "id": "static_identity",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6feaf90b-f2e0-4555-b431-a81bc37e2ad3"
+        },
+        {
+          "analyzer": {
+            "id": "static_attachment",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "completed",
+          "reason_code": "static_inspection_completed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6feaf90b-f2e0-4555-b431-a81bc37e2ad3"
+        },
+        {
+          "analyzer": {
+            "id": "static_qr",
+            "version": "1.0.0"
+          },
+          "diagnostic_id": null,
+          "limits": [],
+          "outcome": "partial",
+          "reason_code": "image_decode_failed",
+          "source": "analyzer_reported",
+          "target_id": "ev_6feaf90b-f2e0-4555-b431-a81bc37e2ad3"
+        }
+      ],
+      "seconds": 10.439,
+      "evidence_views": true
+    }
+  ],
+  "repeated_dispatch_seconds": [
+    14.863,
+    13.168,
+    14.297
+  ],
+  "median_seconds": 14.297,
+  "maximum_seconds": 14.863,
+  "worker_removed": true,
+  "limits_unchanged": true
+}

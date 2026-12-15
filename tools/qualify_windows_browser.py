@@ -53,7 +53,7 @@ def main():
         seconds=round(time.monotonic()-started,3)
         run_id=page.url.split("/")[-2]
         report=context.request.get(ORIGIN+"/api/v1/runs/"+run_id+"/report").json()["data"]
-        if report["run_state"]!="completed" or report["assessment"]["concern"]!="undetermined":raise RuntimeError("BROWSER_REPORT_OUTCOME")
+        if report["run_state"]!="completed" or report["assessment"]["concern"]!="none_detected":raise RuntimeError("BROWSER_REPORT_OUTCOME")
         if report["graph"]["objects"][0]["sha256"]!=hashlib.sha256(RAW).hexdigest():raise RuntimeError("BROWSER_INPUT_IDENTITY")
         page.get_by_role("button",name="Save report",exact=True).click()
         page.locator("#feedback").filter(has_text="Saved until").wait_for(timeout=10000)
@@ -64,7 +64,7 @@ def main():
         page.locator("nav").get_by_role("link",name="Saved reports").click()
         if report["investigation_id"] not in page.locator("main").text_content():raise RuntimeError("BROWSER_HISTORY")
         output={"platform":"Windows","browser":"Chrome "+browser.version,"pairing":True,"upload_to_report":True,
-                "saved_history":True,"selected_inventory":"completed","concern":"undetermined","input_sha256":hashlib.sha256(RAW).hexdigest(),
+                "saved_history":True,"selected_inventory":"completed","concern":report["assessment"]["concern"],"input_sha256":hashlib.sha256(RAW).hexdigest(),
                 "run_id":run_id,"snapshot_sha256":report["snapshot_sha256"],"image":value["image"],"seconds":seconds,
                 "active_email_blocked":True,"external_page_requests":len(external),"saved_report_after_restart":args.previous_report is not None}
         browser.close()

@@ -110,6 +110,46 @@ class PipelineTests(unittest.TestCase):
                     output = run_analysis(admitted, self.policy, parent=directory)
                     self.assertTrue(decode(output, self.policy, input_sha256=hashlib.sha256(raw).hexdigest(), input_bytes=len(raw))[4])
 
+    def test_actual_limited_child_decodes_native_qr(self):
+        raw = b"From: fixture@example.test\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\r\n" + base64.b64encode(qr_image(b"http://127.0.0.1/"))
+        with tempfile.TemporaryDirectory(dir="/tmp") as directory:
+            limits = InputLimits(self.policy.raw_input_bytes, 65536, 1000, 120000, 1, self.policy.raw_input_bytes)
+            with InputStore(limits, parent=directory) as store:
+                with store.receive(io.BytesIO(raw), investigation_id=identifier("investigation"), run_id=identifier("run")) as admitted:
+                    result = decode(run_analysis(admitted, self.policy, parent=directory), self.policy,
+                        input_sha256=hashlib.sha256(raw).hexdigest(), input_bytes=len(raw))
+                    self.assertIn("qr_payload", {node["representation"] for node, _ in result[3]})
+                    self.assertIn("url.ip_literal", {f["rule_id"] for f in result[4]})
+
+    def test_active_qr_scheme_is_an_indicator_not_executed(self):
+        raw = b"From: fixture@example.test\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\r\n" + base64.b64encode(qr_image(b"javascript:alert(1)"))
+        *_, findings, coverage = self.admitted(raw)
+        self.assertIn("url.active_scheme", {f["rule_id"] for f in findings})
+
+    def test_non_utf8_qr_payload_produces_explicit_gap(self):
+        raw = b"From: fixture@example.test\r\nContent-Type: image/png\r\nContent-Transfer-Encoding: base64\r\n\r\n" + base64.b64encode(qr_image(b"\xff\xfe"))
+        *_, coverage = self.admitted(raw)
+        self.assertIn("qr_text_encoding_unsupported", {c["reason_code"] for c in coverage})
+
+    def test_animated_png_is_not_silently_inspected_as_one_frame(self):
+        stream = io.BytesIO()
+        Image.new("RGB", (16, 16), "white").save(stream, format="PNG", save_all=True,
+            append_images=[Image.new("RGB", (16, 16), "black")], duration=100, loop=0)
+        self.assertEqual(decode_qr(stream.getvalue())[2], "animated_image_unsupported")
+
+    def test_cumulative_object_budget_preserves_valid_partial_bundle(self):
+        raw = (b"From: fixture@example.test\r\nContent-Type: multipart/mixed; boundary=x\r\n\r\n"
+               + b"--x\r\nContent-Type: text/plain\r\n\r\nhello\r\n" * 60 + b"--x--\r\n")
+        *_, nodes, findings, coverage = self.admitted(raw)
+        self.assertLessEqual(len(nodes), 96)
+        self.assertIn("static_output_limit", {c["reason_code"] for c in coverage})
+
+    def test_oversized_url_is_not_truncated_into_a_valid_url(self):
+        raw = b"From: fixture@example.test\r\n\r\nhttps://example.test/" + b"x" * 5000
+        *_, nodes, findings, coverage = self.admitted(raw)
+        self.assertNotIn("extracted_url", {node["representation"] for node, _ in nodes})
+        self.assertIn("url_count_limit", {c["reason_code"] for c in coverage})
+
 
 if __name__ == "__main__":
     unittest.main()

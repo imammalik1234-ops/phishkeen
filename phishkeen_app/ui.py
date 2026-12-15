@@ -36,7 +36,7 @@ def document(title, body, csrf=""):
         + '<meta name="csrf" content="' + escape(csrf) + '"><title>' + escape(title) + ' · PhishKeen</title>' \
         + '<link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js" defer></script></head><body>' \
         + '<header><a class="brand" href="/">PhishKeen</a><nav aria-label="Main"><a href="/new">New investigation</a><a href="/history">Saved reports</a><a href="/settings">Settings</a><a href="/diagnostics">Diagnostics</a></nav></header>' \
-        + '<main><p class="eyebrow">LOCAL EMAIL INSPECTION · MIME INVENTORY</p><h1>' + escape(title) + '</h1>' \
+        + '<main><p class="eyebrow">LOCAL EMAIL INSPECTION · OFFLINE STATIC ANALYSIS</p><h1>' + escape(title) + '</h1>' \
         + '<p class="notice">Offline static inspection reports evidence and limitations. Absence of indicators does not establish safety. Review the selected scope and coverage in each report.</p>' \
         + '<p id="feedback" role="status" aria-live="polite"></p>' + body + '</main><footer>Private local workspace · No external enrichment · Development release</footer></body></html>'
 

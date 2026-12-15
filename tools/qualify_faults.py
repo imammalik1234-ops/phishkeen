@@ -134,7 +134,7 @@ def main():
     deadline=time.monotonic()+5
     while True:
         stopped=docker("exec",driver.worker(running),"python","-B","-c",
-            "import os,signal; found=False\nfor name in os.listdir('/proc'):\n if name.isdecimal():\n  try: command=open('/proc/'+name+'/cmdline','rb').read().split(bytes([0]))\n  except OSError: continue\n  if b'phishkeen_parser.worker' in command:\n   os.kill(int(name),signal.SIGSTOP);found=True\nprint(found)")
+            "import os,signal; found=False\nfor name in os.listdir('/proc'):\n if name.isdecimal():\n  try: command=open('/proc/'+name+'/cmdline','rb').read().split(bytes([0]))\n  except OSError: continue\n  if b'phishkeen_analysis.worker' in command:\n   os.kill(int(name),signal.SIGSTOP);found=True\nprint(found)")
         if stopped=="True":break
         require(time.monotonic()<deadline,"PARSER_CHILD_NOT_FOUND");time.sleep(0.05)
     limited=driver.wait(running["id"],{"partial"},seconds=45)

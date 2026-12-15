@@ -94,7 +94,7 @@ def main():
     preserved=api(driver.client,'POST','/api/v1/investigations',{'schema_version':'1.0.0','input_kind':'eml','preserve_evidence':True,'profile_id':'static-threat-v1'})
     # Isolate policy changes from multipart transfer cost under the unchanged
     # analysis budget. The ordinary multipart workflow above is checked separately.
-    api(driver.client,'PUT','/api/v1/investigations/'+preserved['id']+'/input',b'Subject: preservation policy fixture\r\n\r\nInert body.\r\n',raw=True)
+    api(driver.client,'PUT','/api/v1/investigations/'+preserved['id']+'/input',b'From: fixture@example.test\r\nSubject: preservation policy fixture\r\n\r\nInert body.\r\n',raw=True)
     require(api(driver.client,'GET','/api/v1/runs/'+preserved['current_run_id'])['state'] not in {'completed','partial','failed'},'POLICY_CHANGE_TOO_LATE')
     api(driver.client,'PATCH','/api/v1/settings',{'schema_version':'1.0.0','expected_revision':settings['revision'],'preserved_evidence_retention_days':None})
     complete=driver.wait(preserved['current_run_id'],{'completed'})

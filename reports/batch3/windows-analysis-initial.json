@@ -1,0 +1,64 @@
+{
+  "all_passed": true,
+  "fixture_only": true,
+  "image": "sha256:b3bb171570e901c3a8714c261a41194b0c9b767c17fdc92e5084ab6d33d5fc75",
+  "browser": "Chrome 158.0.8127.109",
+  "headed": true,
+  "sandbox_enabled": true,
+  "cases": [
+    {
+      "fixture": "benign",
+      "run_id": "run_b9dcd200-df30-41a0-acae-11f38a3b6f66",
+      "snapshot_sha256": "8b31733f11e01798709ef0a5d891fe1c5929397d051e88d9e93af6236b9b082b",
+      "concern": "none_detected",
+      "state": "completed",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 13.96,
+      "screenshot_local": ".runtime/batch3-benign.png"
+    },
+    {
+      "fixture": "suspicious",
+      "run_id": "run_5b9d3bcd-39d4-41ac-a96c-00af7db5b7f1",
+      "snapshot_sha256": "3dcab99a7c160ab0b9218d23183178a86e462b47843b7ab6351c1efb1c9d3d76",
+      "concern": "elevated",
+      "state": "completed",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 18.362,
+      "screenshot_local": ".runtime/batch3-suspicious.png"
+    },
+    {
+      "fixture": "qr",
+      "run_id": "run_9d1f9d65-005c-4971-b485-ead7c9b81554",
+      "snapshot_sha256": "5fb566bc7ad6a902a777d2008e00a22a86cb530685aa1f151b9f9848f93555b0",
+      "concern": "elevated",
+      "state": "completed",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 15.885,
+      "screenshot_local": ".runtime/batch3-qr.png"
+    },
+    {
+      "fixture": "executable",
+      "run_id": "run_20ffcd77-5d62-47f9-be0d-4626a1c2a62d",
+      "snapshot_sha256": "ea299d5875bc8f666ded80ebea68d1bc2054dc368327da8617666ea9dcafacf2",
+      "concern": "elevated",
+      "state": "partial",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 15.203,
+      "screenshot_local": ".runtime/batch3-executable.png"
+    }
+  ],
+  "external_page_requests": 0,
+  "historical_snapshot_unchanged": true
+}

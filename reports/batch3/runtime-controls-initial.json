@@ -1,0 +1,72 @@
+{
+  "image": "sha256:b3bb171570e901c3a8714c261a41194b0c9b767c17fdc92e5084ab6d33d5fc75",
+  "python_host": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "app_controls": {
+    "uid": 10001,
+    "network": {
+      "ipv4_tcp": 1,
+      "ipv4_udp": 1,
+      "ipv6_tcp": 1,
+      "ipv6_udp": 1
+    },
+    "unix_socket": true,
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "docker_socket_present": false,
+    "state_present": true,
+    "http_present": true,
+    "control_present": true,
+    "cgroups": {
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "pids.max": "32",
+      "cpu.max": "50000 100000",
+      "io.max": "unavailable"
+    },
+    "root_write": 30
+  },
+  "worker_controls": {
+    "uid": 10002,
+    "network": {
+      "ipv4_tcp": 1,
+      "ipv4_udp": 1,
+      "ipv6_tcp": 1,
+      "ipv6_udp": 1
+    },
+    "unix_socket": true,
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "docker_socket_present": false,
+    "state_present": false,
+    "http_present": false,
+    "control_present": false,
+    "cgroups": {
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "pids.max": "32",
+      "cpu.max": "50000 100000",
+      "io.max": "unavailable"
+    },
+    "root_write": 30
+  },
+  "loopback_publication": true,
+  "complete_workflow_seconds": 21.225,
+  "partial_workflow_seconds": 11.802,
+  "snapshot_sha256": "41fde7bad2d625032dd2beeae469193b8cb2d089b408b901beff95d49a029e82",
+  "run_id": "run_ed966de1-e86c-4d8d-8fc2-3341265d231d",
+  "investigation_id": "inv_4277f35a-a949-4af0-99f9-354cb3b10dc1",
+  "save_receipt": {
+    "snapshot_id": "snap_56ef0ab2-8e91-49f0-9459-dc692fdaa6a1",
+    "saved_at": "2026-12-15T20:11:18.563089Z",
+    "expires_at": "2027-01-14T20:11:18.563158Z"
+  },
+  "part_count": 9,
+  "worker_removed": true,
+  "temporary_input_removed": true,
+  "sqlite_integrity": "ok",
+  "email_content_inert": true,
+  "browser_automation": null,
+  "saved_report_after_restart": true
+}

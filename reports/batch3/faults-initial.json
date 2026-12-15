@@ -1,0 +1,19 @@
+{
+  "image": "sha256:b3bb171570e901c3a8714c261a41194b0c9b767c17fdc92e5084ab6d33d5fc75",
+  "scenarios": {
+    "bounded_concurrency": true,
+    "cancel_queued": true,
+    "cancel_analysis": true,
+    "cancel_upload": true,
+    "incomplete_http_rejected": true,
+    "worker_crash_interrupted": true,
+    "absolute_analysis_deadline": true,
+    "application_sigkill_recovery": true,
+    "controller_restart_orphan_cleanup": true,
+    "old_session_invalidated": true,
+    "saved_snapshot_survives_faults": true
+  },
+  "all_passed": true,
+  "fixture_only": true,
+  "note": "Real containers/processes/HTTP; no mocked isolation evidence."
+}

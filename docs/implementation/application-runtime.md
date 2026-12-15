@@ -1,8 +1,10 @@
-# Batch 2 application and worker integration
+# Application and worker integration
 
 The local implementation has component, container, native Windows Chrome and
 fault/recovery evidence. The [implementation report](../../BATCH2_IMPLEMENTATION_REPORT.md)
-records each tested image and remaining release gates. Component tests alone do
+records historical Batch 2 evidence. The [Batch 3 report](../../BATCH3_IMPLEMENTATION_REPORT.md)
+and [static-analysis specification](static-analysis.md) describe the current
+engine profile and image-specific qualification. Component tests alone do
 not establish container isolation, browser qualification or release readiness.
 
 The FastAPI factory is `phishkeen_app.application.create_app`. HTTP handlers,
@@ -64,9 +66,13 @@ The ingress rejects chunked transfer and ambiguous framing. The application
 counts actual bytes independently, feeds the existing InputStore through a
 bounded two-chunk queue, detects EOF/disconnect/timeout/cancellation and finalizes
 source bytes before queued state. The current profile is 4 MiB, 128 MIME parts,
-depth 12, 512 KiB retained descriptors and a 15-second analysis/transfer budget.
+depth 12, 512 KiB retained derived bytes and a 15-second analysis/transfer budget.
 Concurrency is one active worker and one queued/admitting run, with one upload.
-Inventories and reports never assign a numeric risk or establish email safety.
+Reports link known static rules to materialized scoped evidence and individual
+inspection coverage. They never assign a numeric risk or establish email safety.
+The current `static-threat-v1` profile replaces `static-mime-v1` for new runs.
+Old snapshots retain their original manifests, assessments and bytes; reanalysis
+creates a new run under the current profile rather than rewriting history.
 
 The v1 contract permits null job identifiers only for challenge, hello, register
 and ready. Accordingly the handshake is challenge → hello → register → ready →
@@ -94,5 +100,6 @@ restart reconciles only this installation's explicitly labelled worker container
 Component tests exercise the actual Unix socket framing, authenticated complete
 worker/parser/object/SQLite workflow and application HTTP/browser guards. Docker
 runtime qualification, integrated ingress workflow and automated browser tests
-are recorded separately under `reports/batch2/`. Separate-device LAN validation
-and manual browser qualification remain release gates.
+are recorded separately under `reports/batch2/` and `reports/batch3/`.
+Batch 2 manual pairing acceptance is complete. Batch 3 manual acceptance and the
+remaining [release gates](release-qualification.md) are tracked separately.

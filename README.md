@@ -1,15 +1,15 @@
 # PhishKeen
 
-PhishKeen is an offline email-inspection project. The current implementation can
-admit a bounded binary email, run a guarded MIME inventory in a disposable Linux
-process, validate versioned descriptor bytes, build an application-owned evidence
-graph, report inspection coverage, and clean up temporary storage.
+PhishKeen inspects bounded email files offline in disposable Linux workers. It
+connects MIME structure, decoded text, URL/domain observations, PNG/JPEG QR
+payloads, sender-field consistency and selected attachment indicators to an
+application-owned evidence graph and qualitative report. Uploaded content is
+never executed, rendered as email HTML or followed to an external URL.
 
 Batch 2 now includes FastAPI handlers, local browser sessions, server-rendered
 views, SQLite persistence, encrypted backup/restore and authenticated Unix worker
 IPC. The rootless container workflow and native Windows Chrome upload-to-report
-workflow have been demonstrated. Eleven actual fault/recovery scenarios and
-277 component regression tests pass. The current
+workflow have been demonstrated. The current
 [pairing lifecycle remediation](reports/batch2/pairing-lifecycle-remediation.md)
 replaces stale startup-file credentials with live, on-demand issuance and renewal.
 It includes native Windows Chrome acceptance on the existing installation. See the
@@ -17,8 +17,11 @@ It includes native Windows Chrome acceptance on the existing installation. See t
 remaining qualification results and release gates.
 The owner has functionally accepted Batch 2. Outstanding professional-release
 requirements carry forward in the [release qualification ledger](docs/implementation/release-qualification.md).
-Attachment-content inspection is not implemented. Inventory completion does not
-establish email safety or professional release readiness.
+Batch 3 adds the [offline static engines and evidence views](docs/implementation/static-analysis.md).
+The [Batch 3 report](BATCH3_IMPLEMENTATION_REPORT.md) records image-specific
+qualification and remaining work. ZIP member contents, PDF semantics and unknown
+formats remain uninspected. No finding count becomes a risk score; absence of
+indicators does not establish safety or professional release readiness.
 
 ## Development setup
 
@@ -61,6 +64,7 @@ coverage, evidence counts, reference revocation, and scratch cleanup.
 |---|---|
 | `phishkeen_input/` | Byte admission, hashing, private temporary storage, cancellable Unix-socket reads |
 | `phishkeen_parser/` | Versioned descriptors, guarded parser, finite subprocess supervisor, offline evidence adapter |
+| `phishkeen_analysis/` | Bounded offline URL, identity, attachment and QR engines, fixed child entry point and closed output admission |
 | `phishkeen_contracts/` | Existing API/IPC v1.0.0 validation and reference state models |
 | `phishkeen_app/` | Guarded FastAPI application, bounded orchestration, immutable reports, SQLite/object storage and browser views |
 | `phishkeen_runtime/` | Host lifecycle controller, authenticated worker IPC, disposable worker and fixed ingress |
