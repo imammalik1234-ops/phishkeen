@@ -1,8 +1,9 @@
 # Batch 3 implementation and qualification
 
-Status: verification in progress, 16 December 2026 (Asia/Singapore). The owner
-accepted Batch 2 functionally. Batch 4 is not started. This report will be closed
-against the final tested checkpoint; pending checks are not recorded as passes.
+Status: implementation and automated development qualification complete,
+16 December 2026 (Asia/Singapore); **owner's Batch 3 manual acceptance pending**.
+The owner accepted Batch 2 functionally. Batch 4 is not started. This is not a
+professional-release qualification or detection-accuracy claim.
 
 ## Resumed work
 
@@ -23,6 +24,14 @@ passed [307 regression tests](reports/batch3/integration-regression.json), the
 staged audit and both Python versions in
 [CI run 49634521375](https://github.com/imammalik1234-ops/phishkeen/actions/runs/49634521375).
 Its push and remote SHA were verified.
+
+Checkpoint `5e787b8b565ff1d11aad766a0a3212e24d826acb`,
+`test(analysis): qualify engines in containers and native Chrome`, preserves the
+313-test aggregate and the container/browser/security/fault evidence below. Its
+push and remote SHA matched; both Python versions passed
+[CI run 49637370091](https://github.com/imammalik1234-ops/phishkeen/actions/runs/49637370091).
+The subsequent closing checkpoint adds reliability/deployment evidence and manual
+acceptance instructions without changing the qualified image's application code.
 
 ## Implemented behavior
 
@@ -57,7 +66,7 @@ It runs on the existing installation and state volume. The accepted Batch 2 imag
 is retained. No Docker API was exposed inside any container; architecture and
 existing security boundaries remain unchanged.
 
-## Qualification evidence so far
+## Qualification evidence
 
 | Record | Observed result |
 |---|---|
@@ -67,17 +76,71 @@ existing security boundaries remain unchanged.
 | [Controller and preservation security](reports/batch3/security-initial.json) | Eight checks passed: invalid key, replay, arbitrary image field, unregistered worker, subsequent valid workflow, frozen preservation, preserved-source reanalysis and disabled unset preservation |
 | [Crash and deadline faults](reports/batch3/faults-initial.json) | Eleven real container/process/HTTP scenarios passed, including cancellation, worker SIGKILL, analysis deadline, application SIGKILL recovery, orphan reconciliation, old-session rejection and saved-snapshot preservation |
 | [Qualification regression](reports/batch3/qualification-regression.json) | All 313 tests passed; zero syntax errors and dependency-lock mismatches |
+| [Final regression](reports/batch3/final-regression.json) | All 313 tests passed on the closing sources, including the reliability/demo helpers; zero syntax errors and dependency-lock mismatches |
+| [Restart/reanalysis and size limits](reports/batch3/reliability-initial.json) | Three actual restart/reanalysis cycles passed; original immutable snapshot and byte identity preserved; exact 4 MiB input returned explicit partial coverage; oversize headers rejected with 413 before body; workers removed and original settings restored |
+| [Deployed source/dependencies](reports/batch3/deployment-verified.json) | All 52 deployed source files and locked dependencies match; both containers run the expected image, logs disabled, app UID 10001, state mode 0700, operator socket 0600, obsolete code file absent, SQLite integrity OK and zero foreign-key errors |
 
 The eight analysis-case end-to-end times were 10.439–20.279 seconds. Three fresh
 benign dispatches took 14.863, 13.168 and 14.297 seconds. These include admission,
 provisioning and polling and are distinct from the fixed 15-second analysis
 budget. They are observations on this host, not throughput, percentiles or a
-performance guarantee. Repeated restart/reanalysis and maximum-input checks are
-the next qualification step at this report revision.
+performance guarantee. Three cycles including app stop/start, session renewal and
+preserved-source reanalysis took 29.827, 30.370 and 29.354 seconds. None failed.
+This small development sample does not establish behavior under arbitrary host
+contention or a release latency/throughput service-level objective.
 
 The expanded component suite includes actual limited-child QR decoding,
 non-UTF-8 QR payloads, animated PNG rejection, cumulative object limits and
 oversized URL refusal. All 313 aggregate tests passed on these sources.
+
+## Manual acceptance
+
+The qualified image runs on the existing installation at
+`http://127.0.0.1:18766/pair`. Restarting preserves state and requires a new browser
+session. Open or reload that page, then run in PowerShell:
+
+```powershell
+wsl.exe -d Ubuntu --cd /mnt/c/Users/imamm/Documents/GitHub/PhishKeen -- .venv/app/bin/python -B tools/phishkeen.py pair-code
+```
+
+Paste only the returned code and select Connect browser. The code is issued at
+retrieval, is one-use and expires after ten minutes. Never paste it into Git,
+reports or logs. If the page or code expired, reload and retrieve another code.
+
+These saved synthetic examples are available after login:
+
+| Example | Expected result | Saved report |
+|---|---|---|
+| Benign meeting notes | Completed selected scope, `none_detected`; explicitly no safety claim | [Open benign report](http://127.0.0.1:18766/runs/run_b9dcd200-df30-41a0-acae-11f38a3b6f66/report) |
+| Deceptive visible link and sender display address | `elevated`, with exact rules and supporting-evidence links | [Open suspicious report](http://127.0.0.1:18766/runs/run_5b9d3bcd-39d4-41ac-a96c-00af7db5b7f1/report) |
+| Rotated PNG QR containing a userinfo/IP URL | `elevated`; trace URL → QR payload → raster → decoded bytes | [Open QR report](http://127.0.0.1:18766/runs/run_9d1f9d65-005c-4971-b485-ead7c9b81554/report) |
+
+To submit them yourself through New investigation, select files from
+`C:\Users\imamm\Documents\GitHub\PhishKeen\.runtime\demo-inputs`:
+`benign.eml`, `suspicious.eml`, `qr.eml`. They are harmless generated fixtures,
+remain ignored by Git and contain no private research emails. Regenerate with
+`.venv/app/bin/python -B tools/create_demo_inputs.py` in WSL; existing different
+files are never overwritten. Check evidence links, inert previews, explicit
+coverage and limitations, save/history and the expected qualitative concerns.
+
+Native Chrome screenshots were inspected and remain local under
+`.runtime/batch3-{benign,suspicious,qr,executable}.png`. Screenshots contain synthetic
+analysis results, not pairing credentials. They are not committed.
+
+## Final state and changes
+
+The documented runtime failure is resolved. No aggregate, container, controller,
+browser or fault check listed above remains failed on the qualified image.
+Historical failed evidence from the unfinished checkpoint is preserved. No schema
+migration, original snapshot rewrite, model loading, URL visitation, external
+enrichment or security-boundary relaxation was introduced.
+
+The source changes are concentrated in `phishkeen_analysis/`, worker/session
+admission, report construction and inert UI previews; build allowlists and exact
+dependencies include the new package. Tests cover actual Unix transport/SQLite,
+limited native QR decoding and adversarial inputs. Qualification helpers under
+`tools/qualify_*.py` and redacted evidence under `reports/batch3/` identify each
+tested image. The final checkpoint and CI state are reported with the commit SHA.
 
 ## Outstanding release gates
 

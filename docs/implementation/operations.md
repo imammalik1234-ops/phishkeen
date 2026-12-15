@@ -29,6 +29,38 @@ at startup or read from a file. Restart invalidates issued codes and browser
 sessions; run pair-code afterward. The operator command does not open a GUI
 or publish to an external service.
 
+The current profile is `static-threat-v1`; old MIME-only snapshots retain their
+original manifests and assessments. The [Batch 3 report](../../BATCH3_IMPLEMENTATION_REPORT.md)
+links saved synthetic examples and records the actual qualified image. Manual
+test inputs live only in ignored `.runtime/demo-inputs/`. Generate them in WSL
+with `.venv/app/bin/python -B tools/create_demo_inputs.py`, then upload the benign,
+suspicious-link and QR files through New investigation. Neither `none_detected`
+nor completed coverage establishes that an email is safe.
+
+Batch 3 qualification commands (use fresh report names; existing evidence is not
+overwritten):
+
+```sh
+.venv/app/bin/python -B tools/qualify_analysis.py --report reports/batch3/my-analysis.json
+.venv/app/bin/python -B tools/qualify_runtime.py --report reports/batch3/my-controls.json
+.venv/app/bin/python -B tools/qualify_security.py --report reports/batch3/my-security.json
+.venv/app/bin/python -B tools/qualify_faults.py --report reports/batch3/my-faults.json
+.venv/app/bin/python -B tools/qualify_reliability.py --report reports/batch3/my-reliability.json
+```
+
+Fault/reliability runs intentionally restart the local application and terminate
+owned synthetic worker processes. Keep unrelated investigations idle first.
+From PowerShell, native headed Chrome qualification is:
+
+```powershell
+.venv/windows-browser/Scripts/python.exe -B tools/qualify_analysis_windows.py --report reports/batch3/my-native-analysis.json
+```
+
+All fixture generation is local. Decoder packages are used inside the limited
+analysis child for real investigations. Credentials are captured only in memory
+by qualification drivers; no HAR, browser storage, token trace or email dataset
+is exported into reports.
+
 Build always uses the pinned base digest and fully pinned application lock.
 `.dockerignore` is an allowlist: source, local assets and contract JSON only.
 The resulting immutable image ID is frozen into each run and controller policy.

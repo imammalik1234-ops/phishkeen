@@ -13,15 +13,15 @@ unless a changed component or a discovered regression requires it.
 | Gate | Status entering Batch 3 | Required evidence before closure |
 |---|---|---|
 | Local Windows Chrome pairing/dashboard | Functionally accepted by owner | Closed for Batch 2; targeted regression when authentication changes |
-| Advanced offline threat analysis | Open | Implement URL, QR, impersonation and attachment inspection with provenance, bounded processing, honest coverage and synthetic adversarial regression |
+| Advanced offline threat analysis | Implemented and development-tested; owner Batch 3 acceptance pending | [Batch 3 evidence](../../BATCH3_IMPLEMENTATION_REPORT.md) covers actual worker/browser integration; production effectiveness remains a separate gate |
 | Detection effectiveness | Open | Licensed, privacy-reviewed benign/phishing/uncertain data, independent source/time-separated evaluation and explicit release acceptance criteria; no accuracy or ML claim from synthetic fixtures |
-| Repeated runtime readiness/reanalysis | Open | Repeated successful provisioning and reanalysis on the release image, classified failures, latency distribution and host-contention observations under fixed limits |
-| Bounded worst cases | Open | Maximum-size inputs, expansion/depth/object/pixel/time/memory exhaustion, cancellation and cleanup; retain truthful partial results rather than raising limits to pass |
+| Repeated runtime readiness/reanalysis | Development cycles passed; release performance open | Three fresh workers plus three restart/reanalysis cycles passed on the recorded image; larger latency distribution, service-level targets and host contention remain unqualified |
+| Bounded worst cases | Development limits passed; full release pressure profiling open | Exact 4 MiB input, early oversize rejection, transfer/pixel/animation/object limits, cancellation and deadlines passed; broader memory/CPU/storage pressure profiles remain required |
 | Separate-device network refusal | Open | Actual connection attempts from a different device; loopback configuration alone is insufficient |
 | Physical power-loss/storage durability | Open | Supported-platform power-loss qualification; SIGKILL evidence is insufficient |
 | Restore activation and upgrade/rollback | Open | Activate and verify a restored installation without overwriting the original; supported upgrade/rollback drill and recovery instructions |
 | Independent security/supply chain | Open | Adversarial review, dependency/base-image vulnerability review, reproducible artifact provenance and vulnerability-response process |
-| UI/accessibility/browser support | Open | Keyboard, screen-reader, responsive visual checks and declared browser/platform support; Chrome acceptance does not qualify Edge/Firefox |
+| UI/accessibility/browser support | Chrome workflow/375px checks passed; full release gate open | Keyboard/screen-reader qualification and declared browser/platform support remain; Chrome automation does not qualify Edge/Firefox or constitute owner Batch 3 acceptance |
 | Release operations | Open | Capacity limits, installer/operator support, artifact signing and documented supported deployment |
 | Disk-I/O throttling | Unavailable | Do not advertise enforcement; reassess supported platform before changing this status |
 

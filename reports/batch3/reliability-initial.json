@@ -1,0 +1,33 @@
+{
+  "all_passed": true,
+  "fixture_only": true,
+  "image": "sha256:b3bb171570e901c3a8714c261a41194b0c9b767c17fdc92e5084ab6d33d5fc75",
+  "checks": {
+    "restart_reanalysis_cycles": [
+      {
+        "cycle": 1,
+        "run_id": "run_f7e467cf-598f-4103-ba5b-e43f4ca1f51f",
+        "snapshot_sha256": "c70ba29a6a9cb8aadb4effc89a193b92f3134dca1bca0f7bc67aae05757991f9",
+        "seconds": 29.827
+      },
+      {
+        "cycle": 2,
+        "run_id": "run_7eb942e8-8e4e-4e1c-aaf0-b93e658e35be",
+        "snapshot_sha256": "19663d2952fc4aea5c2fe57a25051ee06ab2bdcf8feb1e7999124a650d30cd22",
+        "seconds": 30.37
+      },
+      {
+        "cycle": 3,
+        "run_id": "run_b15d8c3a-565c-46d2-b39e-91dd2175d6f0",
+        "snapshot_sha256": "f7c7cfeebea65f87839be1ecbbf5cfbcd17b8dea8bea035d8c24fb0fd5bb4071",
+        "seconds": 29.354
+      }
+    ],
+    "maximum_input_truthful_partial": true,
+    "oversized_headers_rejected_before_body": true,
+    "worker_removed": true
+  },
+  "limits_unchanged": true,
+  "original_settings_restored": true,
+  "physical_power_loss_tested": false
+}
