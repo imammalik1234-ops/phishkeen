@@ -9,9 +9,10 @@ Batch 2 now includes FastAPI handlers, local browser sessions, server-rendered
 views, SQLite persistence, encrypted backup/restore and authenticated Unix worker
 IPC. The rootless container workflow and native Windows Chrome upload-to-report
 workflow have been demonstrated. Eleven actual fault/recovery scenarios and
-258 component regression tests pass. The
-[manual pairing defect correction](reports/batch2/pairing-defect.md) includes
-headed native Windows Chrome pairing and dashboard evidence across restarts. See the
+277 component regression tests pass. The current
+[pairing lifecycle remediation](reports/batch2/pairing-lifecycle-remediation.md)
+replaces stale startup-file credentials with live, on-demand issuance and renewal.
+It includes native Windows Chrome acceptance on the existing installation. See the
 [Batch 2 implementation report](BATCH2_IMPLEMENTATION_REPORT.md) for evidence,
 remaining qualification results and release gates.
 Attachment-content inspection is not implemented. Inventory completion does not

@@ -11,7 +11,7 @@ import subprocess
 import time
 
 import httpx
-from phishkeen import LOCAL, ROOT, SECCOMP, docker, inspect, record, start, start_controller, stop
+from phishkeen import LOCAL, ROOT, SECCOMP, docker, get_pairing_code, inspect, record, start, start_controller, stop
 from phishkeen_contracts.validation import identifier, require
 from phishkeen_runtime.controller import Docker, Policy
 from qualify_runtime import FIXTURE, ORIGIN, api
@@ -37,7 +37,7 @@ class Driver:
 
     def pair(self):
         self.value=record()
-        code=docker("exec",self.value["application"],"cat","/state/pairing.code")
+        code=get_pairing_code()["code"]
         page=self.client.get("/pair")
         token=re.search(r'<meta name="csrf" content="([^"]+)"',page.text)[1]
         response=self.client.post("/pair",json={"code":code,"csrf":token})

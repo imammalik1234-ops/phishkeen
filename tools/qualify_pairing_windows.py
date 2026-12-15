@@ -37,7 +37,7 @@ def wsl(*args):
 
 
 def pairing_code():
-    value = wsl("docker", "--context", "rootless", "exec", installation()["application"], "cat", "/state/pairing.code").decode().strip()
+    value = wsl(".venv/app/bin/python", "-B", "tools/phishkeen.py", "pair-code").decode().strip()
     require(bool(value), "PAIRING_CODE_UNAVAILABLE")
     return value
 

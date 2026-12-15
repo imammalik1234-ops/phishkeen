@@ -1,0 +1,18 @@
+{
+  "existing_installation": "1533bb755001",
+  "image": "sha256:43b69aeec48ede3b4ea9502b361d00b4ae5c59b44cede6086740dc345fabf53f",
+  "browser": "Chrome 158.0.8127.109",
+  "headed": true,
+  "application_restarted": false,
+  "repeated_cli_returned_same_expired_code": true,
+  "browser_result": {
+    "status": 401,
+    "error": "UNAUTHORIZED",
+    "diagnostic_id": "diag_eba1f15d-8bc1-41bf-811c-24ab25739cd5",
+    "origin_matches": true,
+    "fetch_site": "same-origin",
+    "bootstrap_cookie_sent": true,
+    "csrf_header_matches_body": true
+  },
+  "credentials_recorded": false
+}

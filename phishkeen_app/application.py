@@ -10,7 +10,8 @@ from starlette.responses import HTMLResponse, JSONResponse, RedirectResponse, Re
 from phishkeen_contracts.validation import ContractError, ROUTES, canonical, public_error, require, validate
 from phishkeen_input import InputRejected
 from .api import API, json_body
-from .security import SecurityMiddleware, Sessions
+from .security import PAIRING_MESSAGES, SecurityMiddleware, Sessions
+from .operator import Operator
 from .service import Manager
 from .storage import Store
 from .ui import UI, document
@@ -25,14 +26,19 @@ def create_app(config):
         store.close()
         raise
     api, ui = API(manager, sessions), UI(manager)
+    operator = Operator(config.state / "pairing.sock", sessions, manager.epoch, config.image)
 
     @asynccontextmanager
     async def lifespan(app):
         try:
             manager.start()
+            await operator.start()
             yield
         finally:
-            try: manager.close()
+            try:
+                try:
+                    if hasattr(operator,"server"): await operator.close()
+                finally: manager.close()
             finally: store.close()
 
     app = FastAPI(title="PhishKeen", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
@@ -48,7 +54,9 @@ def create_app(config):
         if code == "INTERNAL_ERROR":
             envelope["error"]["diagnostic_id"] = store.diagnostic(code)
         elif request.url.path == "/pair":
-            envelope["error"]["diagnostic_id"] = sessions.pairing_diagnostic(code, "FORM", store.diagnostic)
+            reason = getattr(exception,"reason",None)
+            envelope["error"]["diagnostic_id"] = sessions.pairing_diagnostic(code, "FORM", store.diagnostic, reason)
+            if reason: envelope["error"]["message"] = PAIRING_MESSAGES[reason]
         return JSONResponse(envelope, status_code=ROUTES["error_status"][code])
 
     for exception in (ContractError, InputRejected, HTTPException, Exception):
@@ -64,8 +72,13 @@ def create_app(config):
 
     @app.get("/pair")
     async def pair_page(request: Request):
+        try:
+            sessions.session(request.state.cookies.get("pk_session"))
+            return RedirectResponse("/", status_code=303)
+        except ContractError:
+            pass
         cookie, token = sessions.bootstrap(request.state.cookies.get("pk_bootstrap"))
-        body = '<section class="card"><h2>Connect this browser</h2><p>Get the one-time pairing code with the local PhishKeen pair-code command. The code expires after ten minutes.</p><form id="pair-form"><label>Pairing code<input name="code" type="password" autocomplete="off" required></label><button type="submit">Connect browser</button></form></section>'
+        body = '<section class="card"><h2>Connect this browser</h2><p>In a WSL terminal in the project folder, run:</p><pre>.venv/app/bin/python -B tools/phishkeen.py pair-code</pre><p>Paste only the code from the latest output. The command obtains a current one-use code when you need it; no application restart is required. Codes expire ten minutes after issuance.</p><p>If this page has been open for five minutes, or PhishKeen restarted, <a href="/pair">reload the pairing page</a> before entering a code.</p><form id="pair-form"><label>Pairing code<input name="code" type="password" autocomplete="off" required></label><button type="submit">Connect browser</button></form></section>'
         response = HTMLResponse(document("Connect browser", body, token))
         response.set_cookie("pk_bootstrap", cookie, httponly=True, samesite="strict", secure=False, max_age=300, path="/")
         return response

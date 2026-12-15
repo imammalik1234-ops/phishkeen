@@ -23,9 +23,10 @@ against privileged local interception. Non-loopback/remote deployment would need
 a separately reviewed HTTPS, authentication and cookie configuration.
 
 Sessions and CSRF authority are process-local and expire after eight hours or
-one hour idle. Restart invalidates them and rotates the application epoch and
-pairing code. Pairing requires a pre-session browser nonce and token, the code,
-same Origin and local Host. Codes expire after ten minutes, are one-time and
+one hour idle. Restart invalidates them, all bootstrap nonces and any issued code,
+and rotates the application epoch. Startup does not pre-issue a code.
+Pairing requires a pre-session browser nonce and token, the code,
+same Origin and local Host. Codes expire ten minutes after issuance, are one-time and
 are never returned through HTTP or logs. Get a code only through the explicitly
 invoked local operator command. Browser views escape email observations and
 load only local assets under a restrictive CSP; email HTML is never activated.
@@ -37,7 +38,26 @@ deadline. Unknown, expired, consumed and pre-restart nonces remain invalid, and
 the form token must still match the supplied cookie. Pairing error IDs now resolve
 to durable `PAIR_FORM_*` or `PAIR_GUARD_*` diagnostic categories without storing
 request values; repeated denials share a category record for at most one minute
-to bound unauthenticated writes. Earlier error IDs were generated without records.
+to bound unauthenticated writes. Categories distinguish expired, consumed, absent
+and mismatched codes, bootstrap/token failures, throttling and session capacity.
+Browser messages explain recovery. An already connected browser opening `/pair`
+returns to its dashboard. Earlier generic categories cannot reconstruct the
+precise cause of historical requests.
+
+The operator CLI asks the live authority over `/state/pairing.sock`, an app-UID
+Unix socket with mode 0600 inside the existing mode-0700 state directory. Ingress
+and workers cannot access that volume; there is no HTTP code-issuance endpoint.
+The server checks peer UID, exact operation/version, frame sizes, deadlines and
+bounded concurrency. Only `code` and credential-free `status` operations exist.
+The host CLI invokes a finite app-UID helper through its existing Docker access;
+containers still receive no Docker API. It verifies image/process continuity,
+response shape, authority epoch and remaining lifetime before printing a code.
+
+Explicit retrieval issues a code if none is active, it expired, it was consumed,
+or less than two minutes remain. Otherwise it reuses the current code without
+extending expiry. Issuance does not reset attempt throttling or revoke authenticated
+sessions. Failed authority requests never fall back to a file. No new pairing
+credential is persisted; startup removes the obsolete `pairing.code` snapshot.
 
 Uploads require Content-Length, application/octet-stream and identity encoding.
 The ingress rejects chunked transfer and ambiguous framing. The application

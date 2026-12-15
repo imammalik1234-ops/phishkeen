@@ -20,8 +20,13 @@ docker --context rootless pull python@sha256:f0fa218d5b06f9b9235024fa061cde2cb14
 Open `http://127.0.0.1:18766/pair` and enter the one-time code. The pair-code
 command is an explicitly invoked local operator action that prints a credential
 to the operator's terminal. Never copy its output into reports, logs or Git.
-Codes expire after ten minutes and are consumed once. Restart generates a new
-code and invalidates browser sessions. The operator command does not open a GUI
+Codes expire ten minutes after issuance and are consumed once. The command asks
+the running application for a valid code; expired/consumed codes are automatically
+replaced without restarting. Repeated calls reuse the same code while at least
+two minutes remain, and renew it closer to expiry. Copy only the code from the
+latest output; expiry information is printed separately. No code is pre-issued
+at startup or read from a file. Restart invalidates issued codes and browser
+sessions; run pair-code afterward. The operator command does not open a GUI
 or publish to an external service.
 
 Build always uses the pinned base digest and fully pinned application lock.
@@ -76,7 +81,7 @@ Choose a fresh report path; historical evidence is never overwritten.
 ```
 
 For actual Chromium browser qualification, install the separate browser lock and
-browser binaries, stop/start to obtain an unused pairing code, then run:
+browser binaries, then run (the driver requests a live code):
 
 ```sh
 .venv/app/bin/python -m pip install -r requirements-browser.lock
@@ -101,10 +106,10 @@ development installation, with no unrelated work active:
 .venv/app/bin/python -B tools/qualify_security.py --restart --report reports/batch2/my-security-checks.json
 ```
 
-Both commands restart the installation and consume the fresh pairing code.
+Both commands restart the installation and request live pairing codes as needed.
 Report files are created exclusively; choose a new name for every run. Stop/start
-after qualification to obtain an unused operator pairing code. Tests never print
-that code. Keep the 15-second analysis budget unchanged while measuring timing;
+is not needed just to obtain a new code after qualification: run pair-code again.
+Tests never print that code. Keep the 15-second analysis budget unchanged while measuring timing;
 host contention can cause a truthful partial result even for a small message.
 
 The native Windows Chrome driver uses the installed browser and an isolated
@@ -129,10 +134,25 @@ sessions fail after restart. Keep unrelated investigations idle before running:
 
 Only redacted request checks are recorded. Screenshots stay in ignored `.runtime/`;
 the driver never writes browser storage, HAR, credential values or token traces.
-It consumes the test code. Stop/start afterward for manual acceptance and obtain
-the fresh code privately with `tools/phishkeen.py pair-code`. A code copied before
+It consumes the test code. Obtain another code privately with
+`tools/phishkeen.py pair-code`; no restart is required. A code copied before
 restart is invalid. Pairing forms expire after five minutes; reload an old form
 after expiry or restart before entering a fresh code.
+
+The complete lifecycle acceptance also waits through the real ten-minute expiry,
+demonstrates renewal through the same CLI used by the owner, checks multiple
+browser sessions/restarts, and verifies unchanged investigation tables on the
+existing installation. Allow approximately eleven minutes:
+
+```powershell
+.venv/windows-browser/Scripts/python.exe -B tools/qualify_pairing_lifecycle_windows.py --report reports/batch2/my-lifecycle-checks.json
+```
+
+An expired or already-used code needs another pair-code call. A stale pairing page
+needs reload. After five rejected attempts within a minute, wait one minute before
+retrieving/retrying; retrieval deliberately does not bypass that limit. A CLI
+authority-unavailable/restarted error returns no code: confirm the installation
+is built/running, then rerun the command. Use the exact address `127.0.0.1:18766`.
 
 Stop the installation before offline backup or restore. Supply an absolute path
 in a private Linux directory; the passphrase is read from the terminal and never

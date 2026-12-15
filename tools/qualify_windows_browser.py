@@ -26,7 +26,7 @@ def main():
     args=parser.parse_args()
     if args.report.exists():raise RuntimeError("REPORT_EXISTS")
     value=json.loads((ROOT/".runtime/installation.json").read_text())
-    process=subprocess.run(["wsl.exe","-d","Ubuntu","--","docker","--context","rootless","exec",value["application"],"cat","/state/pairing.code"],capture_output=True,timeout=30)
+    process=subprocess.run(["wsl.exe","-d","Ubuntu","--cd","/mnt/c/Users/imamm/Documents/GitHub/PhishKeen","--",".venv/app/bin/python","-B","tools/phishkeen.py","pair-code"],capture_output=True,timeout=30)
     if process.returncode:raise RuntimeError("PAIRING_CODE_UNAVAILABLE")
     code=process.stdout.decode().strip()
     external=[]

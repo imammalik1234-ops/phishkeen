@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 import httpx
 from phishkeen_contracts.validation import identifier, require, validate_report
 from phishkeen_runtime.controller import Docker, Policy
-from phishkeen import docker, inspect, record
+from phishkeen import docker, get_pairing_code, inspect, record
 
 ORIGIN = "http://127.0.0.1:18766"
 FIXTURE = (b"From: fixture@example.test\r\nTo: analyst@example.test\r\n"
@@ -159,7 +159,7 @@ def main():
             waiting.stdin.close()
             waiting.wait(timeout=10)
     app_controls = probe(value["application"])
-    code = docker("exec", value["application"], "cat", "/state/pairing.code")
+    code = get_pairing_code()["code"]
     with httpx.Client(base_url=ORIGIN, trust_env=False, timeout=60) as client:
         browser_result = None
         if args.browser:browser_result=browser_workflow(client,code)

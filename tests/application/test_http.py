@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 import tempfile
+import time
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +22,7 @@ class HTTPTests(unittest.TestCase):
             worker_socket=str(root / "worker.sock"), control_socket=str(root / "controller.sock"), control_key=key)
         self.app = create_app(self.config)
         self.client = self.enterContext(TestClient(self.app, base_url=self.config.origin))
+        self.app.state.sessions.issue_code()
 
     def pair(self):
         response = self.client.get("/pair")
@@ -113,9 +115,43 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(repeated.json()["error"]["diagnostic_id"], diagnostic)
         guard = self.client.post("/pair", json={}, headers={"Origin": "https://example.invalid"})
         rows = dict(self.app.state.manager.store.db.execute("SELECT id,code FROM diagnostics"))
-        self.assertEqual(rows[diagnostic], "PAIR_FORM_CSRF_FAILED")
-        self.assertEqual(rows[guard.json()["error"]["diagnostic_id"]], "PAIR_GUARD_CSRF_FAILED")
+        self.assertEqual(rows[diagnostic], "PAIR_FORM_TOKEN_MISMATCH")
+        self.assertEqual(rows[guard.json()["error"]["diagnostic_id"]], "PAIR_GUARD_BROWSER_ORIGIN")
         self.assertEqual(len(rows), 2)
+
+    def test_expired_code_reports_exact_reason_and_operator_recovers_without_restart(self):
+        from phishkeen_app.operator import request
+        page=self.client.get("/pair")
+        token=re.search(r'<meta name="csrf" content="([^"]+)"',page.text)[1]
+        code=self.app.state.sessions.code
+        self.app.state.sessions.code_deadline=time.monotonic()-1
+        denied=self.client.post("/pair",json={"code":code,"csrf":token},headers={"Origin":self.config.origin})
+        self.assertEqual(denied.status_code,401)
+        self.assertIn("expired",denied.json()["error"]["message"])
+        self.assertIn("pair-code",denied.json()["error"]["message"])
+        diagnostic=denied.json()["error"]["diagnostic_id"]
+        row=self.app.state.manager.store.db.execute("SELECT code FROM diagnostics WHERE id=?",(diagnostic,)).fetchone()
+        self.assertEqual(row[0],"PAIR_FORM_CODE_EXPIRED")
+        fresh=request(self.config.state/"pairing.sock","code")["data"]["code"]
+        self.assertTrue(fresh!=code)
+        self.assertEqual(self.client.post("/pair",json={"code":fresh,"csrf":token},headers={"Origin":self.config.origin}).status_code,200)
+
+    def test_already_connected_browser_pair_page_returns_dashboard(self):
+        self.pair()
+        response=self.client.get("/pair",follow_redirects=False)
+        self.assertEqual(response.status_code,303)
+        self.assertEqual(response.headers["location"],"/")
+        self.assertIn("Investigations",self.client.get("/pair").text)
+
+    def test_unissued_code_has_operator_instructions_and_no_bearer_endpoint(self):
+        self.app.state.sessions.code=None
+        self.app.state.sessions.code_state="unissued"
+        page=self.client.get("/pair")
+        token=re.search(r'<meta name="csrf" content="([^"]+)"',page.text)[1]
+        response=self.client.post("/pair",json={"code":"wrong","csrf":token},headers={"Origin":self.config.origin})
+        self.assertEqual(response.status_code,401)
+        self.assertIn("pair-code",response.json()["error"]["message"])
+        self.assertEqual(self.client.get("/state/pairing.sock").status_code,401)
 
     def test_closed_create_contract_lifecycle_and_cancel(self):
         headers = self.pair()

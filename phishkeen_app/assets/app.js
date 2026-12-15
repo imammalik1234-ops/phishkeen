@@ -8,14 +8,17 @@ async function api(path, method = 'GET', body, raw = false) {
   if (body !== undefined) headers['Content-Type'] = raw ? 'application/octet-stream' : 'application/json';
   const response = await fetch(path, {method, headers, credentials: 'same-origin', body: body === undefined ? undefined : raw ? body : JSON.stringify(body)});
   const value = await response.json();
-  if (!response.ok) throw new Error(`${value.error.code} · Diagnostic ${value.error.diagnostic_id}`);
+  if (!response.ok) throw new Error(`${value.error.message} · Diagnostic ${value.error.diagnostic_id}`);
   return value.data ?? value;
 }
 const pairing = document.getElementById('pair-form');
 if (pairing) pairing.addEventListener('submit', async event => {
   event.preventDefault();
+  const button = pairing.querySelector('button');
+  if (button.disabled) return;
+  button.disabled = true;
   try { await api('/pair', 'POST', {code: pairing.elements.code.value, csrf}); location.assign('/'); }
-  catch (error) { say(error.message); }
+  catch (error) { say(error.message); button.disabled = false; }
 });
 const upload = document.getElementById('upload-form');
 if (upload) upload.addEventListener('submit', async event => {

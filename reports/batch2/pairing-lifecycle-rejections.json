@@ -1,0 +1,33 @@
+{
+  "image": "sha256:bc5d61a347c0c424ddaed248523f307e296f1a92ed242194c198a96e2e8f5153",
+  "original_diagnostic_preserved": true,
+  "new_browser_rejection_reasons_verified_after_restart": true,
+  "records": [
+    {
+      "id": "diag_02e9fd7a-e6d9-41d4-99d9-51bdb9b8bc1c",
+      "code": "PAIR_FORM_BOOTSTRAP_UNKNOWN",
+      "created_at": "2026-12-15T00:35:02.378754Z"
+    },
+    {
+      "id": "diag_0643a80b-9ea2-4266-ac93-cde30e32212c",
+      "code": "PAIR_FORM_UNAUTHORIZED",
+      "created_at": "2026-12-15T00:10:36.981941Z"
+    },
+    {
+      "id": "diag_1a37cf85-6e36-4dfc-b728-deea3387f5b0",
+      "code": "PAIR_FORM_CODE_MISMATCH",
+      "created_at": "2026-12-15T00:35:02.603854Z"
+    },
+    {
+      "id": "diag_5fafb75a-196a-4264-b9df-b8c004666a78",
+      "code": "PAIR_FORM_CODE_EXPIRED",
+      "created_at": "2026-12-15T00:34:13.742593Z"
+    },
+    {
+      "id": "diag_824b9b98-338c-4e24-a18e-c8fe751ddc36",
+      "code": "PAIR_FORM_CODE_CONSUMED",
+      "created_at": "2026-12-15T00:34:26.028974Z"
+    }
+  ],
+  "credentials_recorded": false
+}

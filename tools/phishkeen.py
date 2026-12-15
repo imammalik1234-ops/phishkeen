@@ -6,6 +6,7 @@ import http.client
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import signal
@@ -18,12 +19,52 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from phishkeen_contracts.validation import canonical, require
+from phishkeen_contracts.validation import canonical, require, validate
 
 LOCAL = ROOT / ".runtime"
 RECORD = LOCAL / "installation.json"
 SECCOMP = ROOT / "poc/day1-architecture-validation/seccomp/no-ip.json"
 BASE = "python@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3"
+
+
+class PairingCommandError(Exception):
+    pass
+
+
+def get_pairing_code():
+    """Ask the running authority; never read a credential snapshot from disk."""
+    value = record()
+    before = inspect(value["application"])
+    if (not before["State"]["Running"] or before["Image"] != value["image"]
+            or not (LOCAL/"image.id").exists() or (LOCAL/"image.id").read_text().strip() != value["image"]):
+        raise PairingCommandError("The verified application is not running. Start or restart PhishKeen, then run pair-code again.")
+    started = time.monotonic()
+    try:
+        reply = json.loads(docker("exec", value["application"], "python", "-B", "-m", "phishkeen_app.operator", "code", timeout=15))
+    except Exception:
+        raise PairingCommandError("The live pairing authority is unavailable. Build and restart PhishKeen, then run pair-code again; no code was returned.") from None
+    after = inspect(value["application"])
+    if (record()["application"] != value["application"] or not after["State"]["Running"]
+            or before["State"]["Pid"] != after["State"]["Pid"]
+            or before["State"]["StartedAt"] != after["State"]["StartedAt"]):
+        raise PairingCommandError("PhishKeen restarted while obtaining the code. Run pair-code again.")
+    require(type(reply) is dict and type(reply.get("ok")) is bool and type(reply.get("version")) is int and reply["version"] == 1, "PAIRING_OPERATOR_REPLY")
+    if not reply["ok"]:
+        messages = {"RATE_LIMITED":"Too many pairing attempts. Wait one minute, then run pair-code again.",
+                    "SESSION_CAPACITY":"Too many browsers are connected. Sign out of an existing browser or restart PhishKeen before requesting a new code."}
+        raise PairingCommandError(messages.get(reply.get("reason"), "The live pairing authority refused the request; no code was returned."))
+    require(set(reply) == {"version","ok","epoch","image","data"} and reply["image"] == after["Image"], "PAIRING_OPERATOR_REPLY")
+    validate("EpochId", reply["epoch"])
+    data = reply["data"]
+    require(type(data) is dict and set(data) == {"code","expires_in_seconds","issued","expires_at"}, "PAIRING_OPERATOR_REPLY")
+    require(isinstance(data["code"],str) and re.fullmatch(r"[A-Za-z0-9_-]{32}",data["code"])
+            and type(data["expires_in_seconds"]) is int and 1 <= data["expires_in_seconds"] <= 600
+            and type(data["issued"]) is bool, "PAIRING_OPERATOR_REPLY")
+    validate("Timestamp", data["expires_at"])
+    remaining = data["expires_in_seconds"] - (time.monotonic() - started)
+    if remaining < 30:
+        raise PairingCommandError("The code is too close to expiration to display reliably. Run pair-code again.")
+    return data | {"expires_in_seconds":int(remaining)}
 
 
 def docker(*args, data=None, timeout=60):
@@ -268,9 +309,11 @@ def main():
         password=getpass.getpass("Backup passphrase (at least 12 characters): ").encode()
         result=maintenance(record(),args.command,args.archive,password)
     else:
-        value = record()
-        # Explicit operator-only terminal operation; never call this from reports or automated tests.
-        print(docker("exec", value["application"], "cat", "/state/pairing.code"))
+        data = get_pairing_code()
+        # Only this explicit operator action prints a credential. Automated
+        # qualification captures stdout in memory and never records it.
+        print("Current one-use code; expires at " + data["expires_at"] + " (about " + str(data["expires_in_seconds"]) + " seconds). Paste only the code into http://127.0.0.1:18766/pair. Pre-restart codes are invalid.", file=sys.stderr)
+        print(data["code"])
         return
     print(json.dumps(result, indent=2))
 
@@ -281,5 +324,6 @@ if __name__ == "__main__":
         code = getattr(error, "code", "OPERATION_FAILED")
         if isinstance(error, OSError): code = "OPERATION_OSERROR_" + str(error.errno)
         if type(error) is RuntimeError and str(error).startswith("DOCKER_OPERATION_FAILED:"): code = str(error)
+        if isinstance(error,PairingCommandError): code = str(error)
         print(code, file=sys.stderr)
         raise SystemExit(1) from None
