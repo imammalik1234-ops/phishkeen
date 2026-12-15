@@ -15,6 +15,8 @@ replaces stale startup-file credentials with live, on-demand issuance and renewa
 It includes native Windows Chrome acceptance on the existing installation. See the
 [Batch 2 implementation report](BATCH2_IMPLEMENTATION_REPORT.md) for evidence,
 remaining qualification results and release gates.
+The owner has functionally accepted Batch 2. Outstanding professional-release
+requirements carry forward in the [release qualification ledger](docs/implementation/release-qualification.md).
 Attachment-content inspection is not implemented. Inventory completion does not
 establish email safety or professional release readiness.
 

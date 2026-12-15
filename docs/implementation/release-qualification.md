@@ -1,0 +1,37 @@
+# Release qualification ledger
+
+The owner accepted Batch 2 at the functional level on 15 December 2026, after
+checkpoint `3eb7018515d6969433317ad2cd00c8964556c11d`. Pairing and dashboard manual
+acceptance are complete. This acceptance permits Batch 3 implementation; it does
+not qualify a professional release or erase historical failed checks.
+
+The [Batch 2 report](../../BATCH2_IMPLEMENTATION_REPORT.md) and
+[pairing lifecycle evidence](../../reports/batch2/pairing-lifecycle-remediation.md)
+remain the historical authorities. Do not repeat completed Batch 2 acceptance
+unless a changed component or a discovered regression requires it.
+
+| Gate | Status entering Batch 3 | Required evidence before closure |
+|---|---|---|
+| Local Windows Chrome pairing/dashboard | Functionally accepted by owner | Closed for Batch 2; targeted regression when authentication changes |
+| Advanced offline threat analysis | Open | Implement URL, QR, impersonation and attachment inspection with provenance, bounded processing, honest coverage and synthetic adversarial regression |
+| Detection effectiveness | Open | Licensed, privacy-reviewed benign/phishing/uncertain data, independent source/time-separated evaluation and explicit release acceptance criteria; no accuracy or ML claim from synthetic fixtures |
+| Repeated runtime readiness/reanalysis | Open | Repeated successful provisioning and reanalysis on the release image, classified failures, latency distribution and host-contention observations under fixed limits |
+| Bounded worst cases | Open | Maximum-size inputs, expansion/depth/object/pixel/time/memory exhaustion, cancellation and cleanup; retain truthful partial results rather than raising limits to pass |
+| Separate-device network refusal | Open | Actual connection attempts from a different device; loopback configuration alone is insufficient |
+| Physical power-loss/storage durability | Open | Supported-platform power-loss qualification; SIGKILL evidence is insufficient |
+| Restore activation and upgrade/rollback | Open | Activate and verify a restored installation without overwriting the original; supported upgrade/rollback drill and recovery instructions |
+| Independent security/supply chain | Open | Adversarial review, dependency/base-image vulnerability review, reproducible artifact provenance and vulnerability-response process |
+| UI/accessibility/browser support | Open | Keyboard, screen-reader, responsive visual checks and declared browser/platform support; Chrome acceptance does not qualify Edge/Firefox |
+| Release operations | Open | Capacity limits, installer/operator support, artifact signing and documented supported deployment |
+| Disk-I/O throttling | Unavailable | Do not advertise enforcement; reassess supported platform before changing this status |
+
+Batch 3 retains the three-container topology plus trusted host controller. No
+container receives Docker API access. Analysis remains offline: no URL fetching,
+DNS/reputation queries, attachment execution or email HTML rendering. Findings
+remain evidence-backed observations, not proof of intent, sender authenticity,
+compromise or safety. No numeric risk/confidence score is authorized.
+
+Preserve investigation data, immutable old snapshots, datasets and historical
+verification evidence. Checkpoint coherent milestones with relevant passing tests,
+explicit staging, staged-content audit, conventional messages, normal pushes and
+matching remote SHAs. Do not merge into main.

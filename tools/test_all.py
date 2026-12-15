@@ -25,7 +25,7 @@ def main():
                           for path in base.rglob("test_*.py") if "__pycache__" not in path.parts})
     environment = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE="1")
     sources = set(ROOT.glob("*.py"))
-    for name in ("phishkeen_contracts", "phishkeen_input", "phishkeen_parser", "phishkeen_app", "phishkeen_runtime", "scripts", "tools", "tests", "poc"):
+    for name in ("phishkeen_contracts", "phishkeen_input", "phishkeen_parser", "phishkeen_analysis", "phishkeen_app", "phishkeen_runtime", "scripts", "tools", "tests", "poc"):
         sources.update(path for path in (ROOT / name).rglob("*.py") if "__pycache__" not in path.parts)
     static_errors = []
     for source in sorted(sources):
