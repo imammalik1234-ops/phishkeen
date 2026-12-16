@@ -1,0 +1,17 @@
+{
+  "all_passed": false,
+  "stage": "shell and navigation",
+  "error_type": "TimeoutError",
+  "checks": [
+    "KEYBOARD_SKIP_LINK",
+    "SKIP_FOCUSES_MAIN",
+    "PAIRING_ACTIONABLE_ERROR",
+    "FRESH_SESSION_DASHBOARD",
+    "NAVIGATION_CURRENT_PAGE",
+    "SIDEBAR_COLLAPSES"
+  ],
+  "screenshots_local": [
+    ".runtime/batch4-pair-desktop.png",
+    ".runtime/batch4-overview-desktop.png"
+  ]
+}

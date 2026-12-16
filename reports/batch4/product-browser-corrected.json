@@ -1,0 +1,29 @@
+{
+  "all_passed": false,
+  "stage": "report, history and export",
+  "error_type": "TimeoutError",
+  "checks": [
+    "KEYBOARD_SKIP_LINK",
+    "SKIP_FOCUSES_MAIN",
+    "PAIRING_ACTIONABLE_ERROR",
+    "FRESH_SESSION_DASHBOARD",
+    "NAVIGATION_CURRENT_PAGE",
+    "SIDEBAR_COLLAPSES",
+    "NAV_NEW_INVESTIGATION",
+    "NAV_SAVED_REPORTS",
+    "NAV_SETTINGS",
+    "NAV_DIAGNOSTICS",
+    "ANALYZERS_VISIBLE",
+    "FILE_TYPE_ERROR",
+    "WORKSPACE_FINDINGS_METADATA",
+    "EXPORT_EXACT_IMMUTABLE_SNAPSHOT",
+    "SAVE_REPORT",
+    "HISTORY_SEARCH"
+  ],
+  "screenshots_local": [
+    ".runtime/batch4-pair-desktop.png",
+    ".runtime/batch4-overview-desktop.png",
+    ".runtime/batch4-new-desktop.png",
+    ".runtime/batch4-report-desktop.png"
+  ]
+}

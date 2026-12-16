@@ -12,6 +12,23 @@ from phishkeen_contracts.validation import ContractError
 
 
 class HTTPTests(unittest.TestCase):
+    def test_product_pages_navigation_errors_assets_and_empty_filters(self):
+        self.pair()
+        for path, text in [('/', 'No investigations yet'), ('/new', 'Choose what stays'), ('/history', 'No investigations yet'), ('/settings', 'Disconnect this browser'), ('/diagnostics', 'Analyzer availability')]:
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 200, path)
+            self.assertIn(text, response.text)
+            self.assertIn('Skip to content', response.text)
+            self.assertIn('aria-label="Main"', response.text)
+        response = self.client.get('/missing-view', headers={'Accept': 'text/html'})
+        self.assertEqual(response.status_code, 404)
+        self.assertIn('This view is unavailable', response.text)
+        self.assertIn("frame-ancestors 'none'", response.headers['content-security-policy'])
+        asset = self.client.get('/assets/mark.svg')
+        self.assertEqual(asset.status_code, 200)
+        self.assertIn('image/svg+xml', asset.headers['content-type'])
+        self.assertEqual(self.client.get('/assets/unapproved.svg').status_code, 404)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="pk-http-", dir="/tmp")
         self.addCleanup(self.temp.cleanup)

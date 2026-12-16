@@ -10,10 +10,15 @@ The [Batch 2 report](../../BATCH2_IMPLEMENTATION_REPORT.md) and
 remain the historical authorities. Do not repeat completed Batch 2 acceptance
 unless a changed component or a discovered regression requires it.
 
+On 17 December 2026 the owner authorized Batch 4 and accepted Batch 3 for
+progression. This supersedes the earlier hold on starting Batch 4. Outstanding
+manual acceptance and professional release requirements below remain open unless
+supported by new evidence. Batch 5 remains unauthorized.
+
 | Gate | Status entering Batch 3 | Required evidence before closure |
 |---|---|---|
 | Local Windows Chrome pairing/dashboard | Functionally accepted by owner | Closed for Batch 2; targeted regression when authentication changes |
-| Advanced offline threat analysis | Implemented and development-tested; owner Batch 3 acceptance pending | [Batch 3 evidence](../../BATCH3_IMPLEMENTATION_REPORT.md) covers actual worker/browser integration; production effectiveness remains a separate gate |
+| Advanced offline threat analysis | Implemented and development-tested; Batch 3 accepted for progression to Batch 4 | [Batch 3 evidence](../../BATCH3_IMPLEMENTATION_REPORT.md) covers actual worker/browser integration; outstanding manual/release qualification and production effectiveness remain separate gates |
 | Detection effectiveness | Open | Licensed, privacy-reviewed benign/phishing/uncertain data, independent source/time-separated evaluation and explicit release acceptance criteria; no accuracy or ML claim from synthetic fixtures |
 | Repeated runtime readiness/reanalysis | Development cycles passed; release performance open | Three fresh workers plus three restart/reanalysis cycles passed on the recorded image; larger latency distribution, service-level targets and host contention remain unqualified |
 | Bounded worst cases | Development limits passed; full release pressure profiling open | Exact 4 MiB input, early oversize rejection, transfer/pixel/animation/object limits, cancellation and deadlines passed; broader memory/CPU/storage pressure profiles remain required |

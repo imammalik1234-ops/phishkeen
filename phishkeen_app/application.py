@@ -57,6 +57,12 @@ def create_app(config):
             reason = getattr(exception,"reason",None)
             envelope["error"]["diagnostic_id"] = sessions.pairing_diagnostic(code, "FORM", store.diagnostic, reason)
             if reason: envelope["error"]["message"] = PAIRING_MESSAGES[reason]
+        if request.method == 'GET' and 'text/html' in request.headers.get('accept', '') and not request.url.path.startswith('/api/') and request.url.path not in {'/pair', '/health'}:
+            # Use only the closed public error vocabulary; never echo a URL or
+            # exception detail that may contain evidence or credentials.
+            from .ui import escape
+            body = '<section class="card"><h2>This view is unavailable</h2><p>' + escape(envelope['error']['message']) + '</p><p>Return to Overview to find retained investigations. If the application restarted, reconnect this browser.</p><p class="mono">Diagnostic ' + escape(envelope['error']['diagnostic_id']) + '</p><a class="button" href="/">Return to Overview</a> <a href="/pair">Reconnect browser</a></section>'
+            return HTMLResponse(document('Unable to open view', body, getattr(request.state, 'session', {}).get('csrf', '')), status_code=ROUTES['error_status'][code])
         return JSONResponse(envelope, status_code=ROUTES["error_status"][code])
 
     for exception in (ContractError, InputRejected, HTTPException, Exception):
@@ -79,7 +85,7 @@ def create_app(config):
             pass
         cookie, token = sessions.bootstrap(request.state.cookies.get("pk_bootstrap"))
         body = '<section class="card"><h2>Connect this browser</h2><p>In a WSL terminal in the project folder, run:</p><pre>.venv/app/bin/python -B tools/phishkeen.py pair-code</pre><p>Paste only the code from the latest output. The command obtains a current one-use code when you need it; no application restart is required. Codes expire ten minutes after issuance.</p><p>If this page has been open for five minutes, or PhishKeen restarted, <a href="/pair">reload the pairing page</a> before entering a code.</p><form id="pair-form"><label>Pairing code<input name="code" type="password" autocomplete="off" required></label><button type="submit">Connect browser</button></form></section>'
-        response = HTMLResponse(document("Connect browser", body, token))
+        response = HTMLResponse(document("Connect browser", body, token, pairing=True))
         response.set_cookie("pk_bootstrap", cookie, httponly=True, samesite="strict", secure=False, max_age=300, path="/")
         return response
 
@@ -106,9 +112,9 @@ def create_app(config):
 
     @app.get("/assets/{name}")
     async def asset(name: str):
-        require(name in {"app.js", "app.css"}, "NOT_FOUND")
+        require(name in {"app.js", "app.css", "mark.svg"}, "NOT_FOUND")
         return Response((Path(__file__).parent / "assets" / name).read_bytes(),
-                        media_type="text/javascript" if name.endswith(".js") else "text/css")
+                        media_type={"app.js": "text/javascript", "app.css": "text/css", "mark.svg": "image/svg+xml"}[name])
 
     @app.api_route("/api/v1/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
     async def api_route(request: Request):
