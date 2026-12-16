@@ -3,7 +3,7 @@ import html
 import json
 import unicodedata
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
 from urllib.parse import urlencode
 
 from phishkeen_contracts.validation import ContractError, identifier, load_json, require, validate
@@ -49,7 +49,7 @@ def human(value):
 
 def timestamp(value):
     try:
-        dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        dt = datetime.fromisoformat(value.replace('Z', '+00:00')).astimezone(timezone.utc)
         return '<time datetime="' + escape(value) + '">' + escape(dt.strftime('%d %b %Y · %H:%M UTC')) + '</time>'
     except (ValueError, AttributeError):
         return escape(value or 'Not recorded')
@@ -107,7 +107,7 @@ def listings(store, *, saved_only=False, query=None, recent=False):
     controls = ''
     if not recent:
         controls = '<form class="filters" method="get"><label>Search IDs<input type="search" name="q" value="' + escape(search) + '" placeholder="Investigation or run ID"></label>'
-        for name, label, values in [('concern', 'Concern', ['high','elevated','low','none_detected','undetermined']), ('state', 'Lifecycle', ['completed','partial','failed','cancelled','interrupted','queued','analyzing'])]:
+        for name, label, values in [('concern', 'Concern', ['high','elevated','low','none_detected','undetermined']), ('state', 'Lifecycle', ['completed','partial','failed','cancelled','interrupted','awaiting_input','receiving','queued','running','finalizing','cancelling'])]:
             controls += '<label>' + label + '<select name="' + name + '"><option value="">All</option>' + ''.join('<option value="' + v + '"' + (' selected' if query.get(name) == v else '') + '>' + human(v) + '</option>' for v in values) + '</select></label>'
         controls += '<label>Order<select name="sort"><option value="newest">Newest first</option><option value="oldest"' + (' selected' if oldest else '') + '>Oldest first</option></select></label><button class="secondary">Apply filters</button><a href="' + ('/history' if saved_only else '/?view=all') + '">Clear</a></form>'
     rows = []
@@ -165,7 +165,10 @@ class UI:
                     body += '<p><a href="/runs/' + escape(run_id) + '/evidence/' + escape(node['id']) + '">Inspect ' + escape(human(node['representation'])) + ' evidence</a></p>'
                     try:
                         raw = self.store.read_object(self.store.live_object(node['object_id']))
-                        body += '<pre>' + escape(raw[:2048].decode('utf-8', 'replace')) + '</pre>'
+                        text = raw.decode('utf-8', 'strict')
+                        body += '<pre>' + escape(text[:2048]) + '</pre>'
+                        if len(text) > 2048: body += '<p>Summary limited to 2,048 characters. Inspect evidence for its full recorded identity and bounded preview.</p>'
+                    except UnicodeError: body += '<p>This representation is not valid UTF-8. Inspect the evidence byte identity.</p>'
                     except (ContractError, OSError): body += '<p>Bytes unavailable under current retention or integrity state.</p>'
                 if len(observed) > 16: body += '<p>Showing the first 16 representations. Explore the complete evidence list below.</p>'
                 body += '</details>'
@@ -265,10 +268,10 @@ class UI:
         if inv['preserve_evidence'] and availability.startswith('Original source is'):
             availability += ' Reanalysis creates a new run and preserves this snapshot.'
             body += '<button class="secondary" data-action="reanalyze" data-investigation="' + escape(inv['id']) + '">Reanalyze preserved source</button>'
-        body += '<section class="card"><h2>Observed input identity</h2><p>SHA-256 is byte identity, not sender authenticity.</p><p>' + availability + '</p><p>Input bytes: ' + str(original["byte_length"]) + '</p><p class="mono">SHA-256: ' + escape(original["sha256"]) + '</p><details><summary>Historical object metadata at snapshot creation</summary><pre>' + escape(json.dumps(original, indent=2)) + '</pre></details></section>'
+        identity = '<section class="card"><h2>Observed input identity</h2><p>SHA-256 is byte identity, not sender authenticity.</p><p>' + availability + '</p><p>Input bytes: ' + str(original["byte_length"]) + '</p><p class="mono">SHA-256: ' + escape(original["sha256"]) + '</p><details><summary>Historical object metadata at snapshot creation</summary><pre>' + escape(json.dumps(original, indent=2)) + '</pre></details></section>'
         priority = {'high':0,'elevated':1,'low':2,'informational':3}
         body += '<section class="card" id="findings"><p class="eyebrow">PRIORITIZED OBSERVATIONS</p><h2>Findings</h2>' + (''.join('<article class="finding" id="finding-' + escape(f['id']) + '">' + badge(f['concern']) + '<h3>' + escape(f["statement"]) + '</h3><p>' + escape(f["explanation"]) + '</p><p class="muted">' + escape(' '.join(f["limitations"])) + '</p><details><summary>Rule and analyzer provenance</summary><p><code>' + escape(f['rule_id']) + '</code> · ' + escape(f['analyzer']['id']) + ' · ' + escape(f['analyzer']['version']) + '</p></details><ul class="evidence-links">' + ''.join('<li><a href="/runs/' + escape(run_id) + '/evidence/' + escape(evidence) + '">Inspect supporting evidence: ' + escape(evidence) + '</a></li>' for evidence in f["evidence_ids"]) + '</ul></article>' for f in sorted(report["findings"], key=lambda f: priority.get(f['concern'],4))) or '<p>No rule findings were produced within the selected scope. This does not establish safety.</p>') + '</section>'
-        body += self.metadata(report, run_id)
+        body += self.metadata(report, run_id) + identity
         body += '<section class="card" id="coverage"><p class="eyebrow">BOUNDARIES OF THIS ASSESSMENT</p><h2>Coverage and limitations</h2><div class="table-wrap"><table><thead><tr><th>Analyzer</th><th>Outcome</th><th>Reason</th><th>Target evidence</th></tr></thead><tbody>' + ''.join('<tr><td>' + escape(c['analyzer']['id']) + '</td><td>' + badge(c['outcome']) + '</td><td>' + escape(human(c['reason_code'])) + '</td><td><a href="/runs/' + escape(run_id) + '/evidence/' + escape(c['target_id']) + '">' + escape(c['target_id']) + '</a></td></tr>' for c in report['coverage']) + '</tbody></table></div><details><summary>Full coverage records and enforced limits</summary><pre>' + escape(json.dumps(report["coverage"], indent=2)) + '</pre></details><h3>Uncertainty</h3><ul>' + ''.join('<li>' + escape(x) + '</li>' for x in assessment["uncertainties"]) + '</ul><h3>Recommended next steps</h3><ol><li>Inspect each concern-bearing finding and its cited evidence.</li><li>Verify unexpected requests with the sender through a separately trusted channel.</li><li>Review incomplete inspection areas before deciding how to handle the message. Do not open suspicious destinations or execute attachments.</li></ol></section>'
         body += '<section class="card" id="evidence"><h2>MIME structure and evidence</h2><p>Parsed structure remains analyzer-reported. Indentation follows validated parent relationships. All representations remain inert.</p><ul class="evidence">'
         depths = {}

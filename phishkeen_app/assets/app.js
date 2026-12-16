@@ -51,6 +51,11 @@ function confirmation(title, message, label) {
     let accepted = false;
     cancel.addEventListener('click', () => dialog.close());
     accept.addEventListener('click', () => { accepted = true; dialog.close(); });
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      if (event.shiftKey && document.activeElement === cancel) { event.preventDefault(); accept.focus(); }
+      else if (!event.shiftKey && document.activeElement === accept) { event.preventDefault(); cancel.focus(); }
+    });
     dialog.setAttribute('aria-labelledby', heading.id); dialog.append(heading, text, cancel, accept);
     dialog.addEventListener('close', () => { dialog.remove(); previous.focus(); resolve(accepted); }, {once: true});
     document.body.append(dialog); dialog.showModal(); cancel.focus();
@@ -97,7 +102,12 @@ for (const button of document.querySelectorAll('[data-action]')) button.addEvent
     if (action === 'logout') { await api('/logout', 'POST', {}); location.assign('/pair'); }
     if (action === 'reanalyze') { const run = await api(`/api/v1/investigations/${button.dataset.investigation}/reanalyze`, 'POST', {schema_version: '1.0.0', profile_id: 'static-threat-v1'}); location.assign(`/runs/${run.id}`); }
     if (action === 'cancel') { await api(`/api/v1/runs/${button.dataset.run}/cancel`, 'POST', {}); say('Cancellation requested. Waiting for cleanup.'); }
-    if (action === 'save') { const receipt = await api(`/api/v1/runs/${button.dataset.run}/save`, 'POST', {schema_version: '1.0.0', save_report: true}); say(`Saved until ${receipt.expires_at}`); }
+    if (action === 'save') {
+      const receipt = await api(`/api/v1/runs/${button.dataset.run}/save`, 'POST', {schema_version: '1.0.0', save_report: true});
+      say(`Saved until ${receipt.expires_at}`);
+      const retention = document.querySelector('.retention');
+      if (retention) retention.textContent = `Saved report · Investigation expires ${new Date(receipt.expires_at).toLocaleString(undefined, {timeZone: 'UTC'})} UTC. Saving a report does not preserve source bytes.`;
+    }
     if (action === 'delete') {
       // Keep the trigger focusable while the modal restores keyboard focus.
       button.disabled = false;

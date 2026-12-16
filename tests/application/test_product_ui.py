@@ -2,15 +2,30 @@
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock
-from phishkeen_app.ui import document, listings, UI
+from phishkeen_app.ui import document, listings, UI, escape, timestamp
 
 
 class ProductUITests(unittest.TestCase):
+    def test_visible_controls_and_timestamp_timezone_are_unambiguous(self):
+        self.assertEqual(escape('trusted\u202etxt'), 'trusted\\u202etxt')
+        self.assertIn('01 Jan 2026 · 00:00 UTC', timestamp('2026-01-01T08:00:00+08:00'))
+
     def test_pairing_has_separate_shell_without_authenticated_navigation(self):
         page = document('Connect browser', '<form></form>', 'nonce', pairing=True)
         self.assertNotIn('aria-label="Main"', page)
         self.assertIn('SECURE CONNECTION', page)
         self.assertIn('name="csrf" content="nonce"', page)
+
+    def test_signal_summary_does_not_silently_replace_invalid_text(self):
+        store = Mock()
+        store.read_object.return_value = b'\xffhttps://example.invalid'
+        ui = UI(SimpleNamespace(store=store))
+        ui.descriptors = Mock(return_value=[])
+        report = {'findings': [], 'coverage': [], 'graph': {'evidence': [{'representation': 'extracted_url', 'object_id': 'object', 'id': 'evidence'}]}}
+        page = ui.metadata(report, 'run')
+        self.assertIn('not valid UTF-8', page)
+        self.assertNotIn('\ufffd', page)
+        self.assertNotIn('href="https:', page)
 
     def test_metadata_is_inert_and_does_not_claim_sender_authentication(self):
         ui = UI(SimpleNamespace(store=Mock()))

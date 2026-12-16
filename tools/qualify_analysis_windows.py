@@ -19,7 +19,9 @@ def main():
     global STAGE, REPORT
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--screenshot-prefix", default="batch3", help="Local screenshot namespace; use a new prefix to preserve prior captures")
     args = parser.parse_args()
+    require(re.fullmatch(r"[a-z0-9-]{1,64}", args.screenshot_prefix), "SCREENSHOT_PREFIX_INVALID")
     require(not args.report.exists(), "REPORT_EXISTS")
     REPORT = args.report
     fixture_program = "import sys,json,base64; sys.path.insert(0,'tools'); from analysis_fixtures import cases; print(json.dumps({k:{'raw':base64.b64encode(v[0]).decode(),'state':v[1],'concern':v[2]} for k,v in cases().items()}))"
@@ -74,7 +76,7 @@ def main():
             page.goto(ORIGIN + "/runs/" + run_id + "/report")
             page.get_by_role("button", name="Save report", exact=True).click()
             page.locator("#feedback").filter(has_text="Saved until").wait_for(timeout=10000)
-            screenshot = ".runtime/batch3-" + name + ".png"
+            screenshot = ".runtime/" + args.screenshot_prefix + "-" + name + ".png"
             page.screenshot(path=str(ROOT / screenshot), full_page=True)
             page.set_viewport_size({"width": 375, "height": 900})
             require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "MOBILE_DOCUMENT_OVERFLOW")
