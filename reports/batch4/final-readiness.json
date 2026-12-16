@@ -1,0 +1,13 @@
+{
+  "all_passed": true,
+  "running": true,
+  "health": "ready",
+  "image": "sha256:b98ccfef03dc9e7a4605b1689c9da07fa574b06b05486e0f84c00cc50811837f",
+  "pairing_state": "unissued",
+  "rate_limited": false,
+  "orphan_workers": 0,
+  "pre_batch3_backup_preserved": true,
+  "saved_examples_and_historical_snapshots_unchanged": true,
+  "snapshots_verified": 9,
+  "temporary_available": 0
+}

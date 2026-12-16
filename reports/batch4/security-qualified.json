@@ -1,0 +1,19 @@
+{
+  "image": "sha256:b98ccfef03dc9e7a4605b1689c9da07fa574b06b05486e0f84c00cc50811837f",
+  "scenarios": {
+    "invalid_key_denied": true,
+    "replayed_nonce_denied": true,
+    "arbitrary_image_field_denied": true,
+    "unregistered_worker_rejected": true,
+    "valid_workflow_after_rejection": true,
+    "frozen_preservation_policy": true,
+    "preserved_source_reanalysis": true,
+    "unset_new_preservation_disabled": true
+  },
+  "all_passed": true,
+  "valid_workflow_after_rejection": true,
+  "valid_workflow_seconds": 14.361,
+  "run_id": "run_68bc428f-de6b-4c71-89ca-f94280a5bd95",
+  "snapshot_sha256": "3579f19a7e4c0655a2f39e93835e6d7316ec859abeeab3d30daed6f14a82ac4e",
+  "fixture_only": true
+}

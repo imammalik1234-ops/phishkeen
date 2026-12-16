@@ -1,0 +1,64 @@
+{
+  "all_passed": true,
+  "fixture_only": true,
+  "image": "sha256:b98ccfef03dc9e7a4605b1689c9da07fa574b06b05486e0f84c00cc50811837f",
+  "browser": "Chrome 158.0.8127.109",
+  "headed": true,
+  "sandbox_enabled": true,
+  "cases": [
+    {
+      "fixture": "benign",
+      "run_id": "run_d387b46a-fe2d-4419-9c8c-2a60fb4db0f7",
+      "snapshot_sha256": "8784301d9e77e14894b3a612100b8e283c8300a1775bde4acc63284166cafb43",
+      "concern": "none_detected",
+      "state": "completed",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 12.27,
+      "screenshot_local": ".runtime/batch4-review-analysis-benign.png"
+    },
+    {
+      "fixture": "suspicious",
+      "run_id": "run_83ba9592-8e4d-42b1-8c27-dac04d709c56",
+      "snapshot_sha256": "ecc62c4ff940ef8b69c8adc3a760ae2b40b696fa55a13543e3e05e3fb7dd3d9b",
+      "concern": "elevated",
+      "state": "completed",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 14.009,
+      "screenshot_local": ".runtime/batch4-review-analysis-suspicious.png"
+    },
+    {
+      "fixture": "qr",
+      "run_id": "run_dbb7ee7e-7d14-47bb-9947-bdf3006daf68",
+      "snapshot_sha256": "a59ba7b8e9a302874099b84616c5e3055ca6a432458927c954d00d7c6361ba8e",
+      "concern": "elevated",
+      "state": "completed",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 12.134,
+      "screenshot_local": ".runtime/batch4-review-analysis-qr.png"
+    },
+    {
+      "fixture": "executable",
+      "run_id": "run_bcc1c397-789a-4cf6-b036-bbeac5f5bf64",
+      "snapshot_sha256": "20aa47ca30d09f66b92b7f483899bf414eec72a1d1d934d7fc5ab34f9e5fd43a",
+      "concern": "elevated",
+      "state": "partial",
+      "finding_evidence_links": true,
+      "inert_previews": true,
+      "saved": true,
+      "mobile_no_overflow": true,
+      "seconds": 12.367,
+      "screenshot_local": ".runtime/batch4-review-analysis-executable.png"
+    }
+  ],
+  "external_page_requests": 0,
+  "historical_snapshot_unchanged": true
+}

@@ -26,7 +26,7 @@ supported by new evidence. Batch 5 remains unauthorized.
 | Physical power-loss/storage durability | Open | Supported-platform power-loss qualification; SIGKILL evidence is insufficient |
 | Restore activation and upgrade/rollback | Open | Activate and verify a restored installation without overwriting the original; supported upgrade/rollback drill and recovery instructions |
 | Independent security/supply chain | Open | Adversarial review, dependency/base-image vulnerability review, reproducible artifact provenance and vulnerability-response process |
-| UI/accessibility/browser support | Chrome workflow/375px checks passed; full release gate open | Keyboard/screen-reader qualification and declared browser/platform support remain; Chrome automation does not qualify Edge/Firefox or constitute owner Batch 3 acceptance |
+| UI/accessibility/browser support | Batch 4 Chrome product/keyboard/375px/820px checks and sampled contrast passed; owner review and full release gate open | [Batch 4 evidence](../../BATCH4_IMPLEMENTATION_REPORT.md) records 45 native product checks and analysis workflows; independent screen-reader review, full state/contrast/zoom coverage and declared browser/platform support remain; Chrome automation does not qualify Edge/Firefox or certify WCAG compliance |
 | Release operations | Open | Capacity limits, installer/operator support, artifact signing and documented supported deployment |
 | Disk-I/O throttling | Unavailable | Do not advertise enforcement; reassess supported platform before changing this status |
 

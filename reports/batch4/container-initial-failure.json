@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "code": "DURABLE_CLEANUP",
+  "image": "sha256:b98ccfef03dc9e7a4605b1689c9da07fa574b06b05486e0f84c00cc50811837f",
+  "source": "tools/qualify_runtime.py",
+  "note": "Investigating actual temporary-object catalog; no data deleted."
+}

@@ -33,6 +33,28 @@ report identifies the accepted result for each qualification category.
   Chrome allowed focus to leave the native dialog while cycling past the last
   action. An explicit Tab/Shift+Tab wrap corrects this; the same assertions are
   rerun in the subsequent product qualification report.
+- `product-browser-focus-corrected.json`: all 45 product checks passed, including
+  explicit Tab/Shift+Tab containment; zero external requests/JavaScript errors.
+- `focus-correction-regression.json`: 319 regression tests passed.
+- `security-qualified.json`: eight actual private-controller/worker/preservation
+  scenarios passed on the final image; original settings restoration is recorded
+  separately in `security-retention-restored.json`.
+- `container-initial-failure.json`: preserved cleanup-ordering failure. Two
+  unchanged attempts hit the same check. Read-only follow-up showed zero temporary
+  objects and no active runs. Source tracing established worker removal precedes
+  fallback report commit and reconciliation. The qualifier now additionally waits
+  up to ten seconds for post-commit cleanup; the existing exact-zero and integrity
+  assertions remain. Three new regression tests reject persistent residue and
+  database corruption and verify transient residue must actually reach zero.
+- `container-qualified.json`: effective controls and complete/partial workflows
+  passed. The initial temporary-object count of one converged to zero in 1.841
+  seconds, under the ten-second bound; SQLite integrity remained valid.
+- `acceptance-regression.json`: 322 tests passed, including all three added
+  cleanup-qualification boundary tests; no syntax or lock mismatches.
+- `analysis-browser-review.json`: all four native analysis cases passed on the
+  keyboard-corrected review image, using fresh screenshot names.
+- `final-readiness.json`: final restart health, unissued pairing state, no orphan
+  workers, nine validated saved/historical snapshots and retained backup volume.
 
 Final product, aggregate and security/runtime reports are identified in
 `BATCH4_IMPLEMENTATION_REPORT.md` at the repository root. Earlier passing results

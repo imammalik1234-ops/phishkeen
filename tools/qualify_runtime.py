@@ -125,6 +125,26 @@ def browser_workflow(client, code):
         return result
 
 
+def settled_cleanup(application, *, timeout=10, clock=time.monotonic, pause=time.sleep):
+    """Worker removal precedes fallback report commit/reconcile; await both barriers.
+
+    The expected count is still exactly zero. Residue or failed database integrity
+    never becomes a pass; the convergence deadline is independently bounded.
+    """
+    start, probes, initial = clock(), 0, None
+    while True:
+        metadata = json.loads(docker("exec", application, "python", "-B", "-c",
+            "import json,sqlite3; c=sqlite3.connect('file:/state/phishkeen.sqlite3?mode=ro',uri=True); print(json.dumps({'temporary_available':c.execute(\"SELECT count(*) FROM objects WHERE state='available' AND json_extract(manifest,'$.retention') IN ('temporary_input','temporary_result')\").fetchone()[0],'integrity':c.execute('PRAGMA integrity_check').fetchone()[0]}))"))
+        probes += 1
+        if initial is None: initial = metadata['temporary_available']
+        elapsed = clock() - start
+        require(metadata['integrity'] == 'ok' and elapsed <= timeout, 'DURABLE_CLEANUP')
+        if metadata['temporary_available'] == 0:
+            return metadata, {'first_probe_temporary_available': initial, 'probes': probes,
+                              'settled_seconds': round(elapsed, 3), 'deadline_seconds': timeout}
+        pause(0.1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, required=True)
@@ -182,8 +202,7 @@ def main():
         while docker("ps","-aq","--filter","label=phishkeen.instance="+value["instance"],"--filter","label=phishkeen.role=worker"):
             require(time.monotonic()<deadline,"WORKER_CLEANUP");time.sleep(0.1)
         # Read only counts/integrity metadata, never retained content or credentials.
-        metadata = json.loads(docker("exec",value["application"],"python","-B","-c",
-            "import json,sqlite3; c=sqlite3.connect('/state/phishkeen.sqlite3'); print(json.dumps({'temporary_available':c.execute(\"SELECT count(*) FROM objects WHERE state='available' AND json_extract(manifest,'$.retention') IN ('temporary_input','temporary_result')\").fetchone()[0],'integrity':c.execute('PRAGMA integrity_check').fetchone()[0]}))"))
+        metadata, cleanup = settled_cleanup(value['application'])
         require(metadata["temporary_available"] == 0 and metadata["integrity"] == "ok", "DURABLE_CLEANUP")
         evidence = next(e for e in report["graph"]["evidence"] if e["representation"] == "mime_part")
         page = client.get("/runs/"+run_value["id"]+"/evidence/"+evidence["id"])
@@ -193,7 +212,7 @@ def main():
             "snapshot_sha256":report["snapshot_sha256"],"run_id":run_value["id"],"investigation_id":inv["id"],
             "save_receipt":receipt,"part_count":len(report["graph"]["evidence"])-2,"worker_removed":True,"temporary_input_removed":True,
             "sqlite_integrity":metadata["integrity"],"email_content_inert":True,"browser_automation":browser_result,
-            "saved_report_after_restart":args.previous_report is not None}
+            "saved_report_after_restart":args.previous_report is not None,"cleanup_convergence":cleanup}
     args.report.parent.mkdir(parents=True,exist_ok=True)
     with args.report.open("x") as stream:json.dump(output,stream,indent=2);stream.write("\n")
     print(json.dumps({"passed":True,"complete_seconds":seconds,"partial_seconds":partial_seconds,"report":str(args.report)},indent=2))

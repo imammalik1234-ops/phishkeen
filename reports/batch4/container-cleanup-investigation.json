@@ -1,0 +1,10 @@
+{
+  "unchanged_attempts_failed": 2,
+  "read_only_followup": {
+    "temporary_available": 0,
+    "active_runs": 0
+  },
+  "root_cause": "Worker removal precedes fallback report commit and reconciliation; the immediate probe races post-commit cleanup.",
+  "failure_record": "container-initial-failure.json",
+  "expectation": "Exactly zero temporary objects and SQLite integrity ok within ten seconds; persistent residue still fails."
+}

@@ -1,6 +1,7 @@
 # Batch 4 — Professional product design and analyst experience
 
-17 December 2026. Implementation is complete; final qualification is in progress.
+17 December 2026. Implementation and bounded development qualification are complete;
+the application is ready for owner review.
 Batch 3 was accepted for progression. Batch 4 owner review is still required.
 Batch 5 has not started.
 
@@ -38,8 +39,19 @@ could leave the page. Failed verification reports are preserved.
 
 ## Verification
 
-Final result selection will be recorded after container/security qualification.
-Current complete regression: 319 tests passed, no syntax or dependency-lock errors.
+Qualified image:
+`sha256:b98ccfef03dc9e7a4605b1689c9da07fa574b06b05486e0f84c00cc50811837f`.
+
+| Evidence | Result |
+|---|---|
+| [Complete regression](reports/batch4/acceptance-regression.json) | 322 tests passed; no syntax or dependency-lock errors |
+| [Native product acceptance](reports/batch4/product-browser-focus-corrected.json) | All 45 checks passed; 14 desktop/mobile/tablet captures; zero external requests or JavaScript errors |
+| [Native analysis acceptance](reports/batch4/analysis-browser-review.json) | Benign, suspicious, QR and executable cases passed on the review image; unchanged historical snapshot, inert evidence and 375px layouts |
+| [Effective container controls](reports/batch4/container-qualified.json) | App/worker no-IP sockets, read-only roots, zero capabilities, seccomp, no new privileges, cgroups, mount isolation, loopback ingress, complete/partial workflows, SQLite integrity and zero temporary objects |
+| [Security scenarios](reports/batch4/security-qualified.json) | Eight controller/worker/preservation scenarios passed; [original settings restored](reports/batch4/security-retention-restored.json) |
+| [Deployment identity](reports/batch4/deployment-focus-corrected.json) | 60 running files and exact dependencies matched; state 0700, operator socket 0600, logs disabled, SQLite/FK integrity passed |
+| [Final readiness](reports/batch4/final-readiness.json) | Fresh running application, unissued pairing credential, no orphan workers, nine saved/historical snapshots unchanged, prior backup volume preserved |
+
 Native headed Windows Chrome uses its sandbox against the existing installation,
 not a disposable replacement installation. Synthetic fixtures exercise benign,
 suspicious, QR and executable attachment reports; expected concern and completeness
@@ -52,6 +64,17 @@ mobile pages, 820px tablet upload, reduced motion, preserved-source reanalysis,
 deletion cancellation/confirmation and actual cancellation. Browser request and
 JavaScript error counters must remain zero. Credentials and form traces are never
 written to reports.
+
+The container qualifier exposed a synchronization defect: worker removal can precede
+fallback report commit and reconciliation. Two unchanged attempts hit the immediate
+cleanup probe; subsequent read-only inspection showed zero residue. The qualifier
+now awaits post-commit cleanup with a ten-second deadline. Its existing exact-zero
+and SQLite-integrity assertions remain unchanged. The actual run observed one
+temporary object initially, then zero after 1.841 seconds. Three regression tests
+verify transient objects must reach zero, persistent objects fail and corrupt
+databases fail. See the [preserved failure](reports/batch4/container-initial-failure.json)
+and [ordering investigation](reports/batch4/container-cleanup-investigation.json).
+Backend cleanup behavior and security boundaries were not changed.
 
 ## Security and data preservation
 
@@ -101,6 +124,15 @@ after issuance. Reload `/pair` if the page is older than five minutes or the
 application restarted. Repeated CLI retrieval obtains a usable current code;
 application restart is not required. Never paste credentials into an issue/report.
 
+Saved synthetic examples from the final-image Chrome run:
+
+| Example | Concern / completeness outcome | Saved report |
+|---|---|---|
+| benign | `none_detected` / `completed` | [Open investigation](http://127.0.0.1:18766/runs/run_d387b46a-fe2d-4419-9c8c-2a60fb4db0f7/report) |
+| suspicious | `elevated` / `completed` | [Open investigation](http://127.0.0.1:18766/runs/run_83ba9592-8e4d-42b1-8c27-dac04d709c56/report) |
+| qr | `elevated` / `completed` | [Open investigation](http://127.0.0.1:18766/runs/run_dbb7ee7e-7d14-47bb-9947-bdf3006daf68/report) |
+| executable | `elevated` / `partial` | [Open investigation](http://127.0.0.1:18766/runs/run_bcc1c397-789a-4cf6-b036-bbeac5f5bf64/report) |
+
 The harmless local inputs `.runtime/demo-inputs/{benign,suspicious,qr}.eml` are
 available for manual upload. `none_detected` means no concern-bearing rule matched
 within completed selected inspections; it does not establish safety. The workspace
@@ -139,5 +171,10 @@ open in the ledger. Disk I/O throttling remains unavailable.
   `feat(ui): establish analyst workspace and evidence design system`.
   317 regression tests passed, staged audit clean, normal push and remote SHA
   verified. [Remote CI passed](https://github.com/imammalik1234-ops/phishkeen/actions/runs/49845248488).
-- Subsequent tested product qualification and final review checkpoints are recorded
-  in Git history and the completion report. No history rewrite or force push.
+- `a5ff64dc46138fabc35d02dcc75039218eb04ae9` —
+  `fix(ui): qualify analyst workflows and keyboard focus reliability`.
+  319 regression tests and 45 native Chrome product checks passed; staged audit
+  clean, normal push and remote SHA verified.
+  [Remote CI passed](https://github.com/imammalik1234-ops/phishkeen/actions/runs/49848770557).
+- The final evidence/documentation checkpoint is identifiable from Git history and
+  the completion response. No history rewrite or force push.
