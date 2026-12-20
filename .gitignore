@@ -59,6 +59,15 @@ __pycache__/
 /docs/contracts/v1/results/
 /docs/implementation/offline-parser.md
 /docs/implementation/product-design.md
+/poc/day1-architecture-validation/results/
+/poc/day1-architecture-validation/DAY1_ARCHITECTURE_VALIDATION_REPORT.md
+/poc/day1-architecture-validation/prepare.py
+/poc/day1-architecture-validation/write_report.py
+/poc/day1-architecture-validation/run.py
+/poc/day1-architecture-validation/Dockerfile
+/poc/day1-architecture-validation/.dockerignore
+/poc/day1-architecture-validation/compose.yaml
+/poc/day1-architecture-validation/compose.internal.yaml
 
 # Retained legacy prototype uses local datasets and untracked model artifacts;
 # the supported application is packaged from the phishkeen_* modules.
