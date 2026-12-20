@@ -12,6 +12,17 @@ from phishkeen_contracts.validation import ContractError
 
 
 class HTTPTests(unittest.TestCase):
+    def test_consumer_examples_and_guidance_do_not_create_real_investigations(self):
+        self.pair()
+        before = self.app.state.manager.store.history()
+        for path, content in [('/url','NOT A DETECTION SERVICE'),('/examples','FIXED SYNTHETIC'),('/examples/account-pressure','SYNTHETIC DEMONSTRATION'),('/learn','Verify through another channel')]:
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 200, path)
+            self.assertIn(content, response.text)
+            self.assertIn("connect-src 'self'", response.headers['content-security-policy'])
+        self.assertEqual(self.app.state.manager.store.history(), before)
+        self.assertEqual(self.client.get('/examples/unregistered-example').status_code,404)
+
     def test_product_pages_navigation_errors_assets_and_empty_filters(self):
         self.pair()
         for path, text in [('/', 'No investigations yet'), ('/new', 'Choose what stays'), ('/history', 'No investigations yet'), ('/settings', 'Disconnect this browser'), ('/diagnostics', 'Analyzer availability')]:

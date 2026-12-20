@@ -112,9 +112,9 @@ def create_app(config):
 
     @app.get("/assets/{name}")
     async def asset(name: str):
-        require(name in {"app.js", "app.css", "mark.svg"}, "NOT_FOUND")
+        require(name in {"app.js", "app.css", "mark.svg", "experience.js", "experience.css"}, "NOT_FOUND")
         return Response((Path(__file__).parent / "assets" / name).read_bytes(),
-                        media_type={"app.js": "text/javascript", "app.css": "text/css", "mark.svg": "image/svg+xml"}[name])
+                        media_type="image/svg+xml" if name == 'mark.svg' else "text/javascript" if name.endswith('.js') else "text/css")
 
     @app.api_route("/api/v1/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
     async def api_route(request: Request):

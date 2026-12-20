@@ -40,7 +40,7 @@ def icon(name):
              "new": '<path d="M12 5v14M5 12h14"/>', "history": '<path d="M3 12a9 9 0 1 0 3-7M3 3v6h6M12 7v5l3 2"/>',
              "settings": '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>',
              "diagnostics": '<path d="M2 12h5l3-8 4 16 3-8h5"/>', "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>'}
-    return '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' + paths[name] + '</svg>'
+    return '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">' + paths.get(name, paths['overview']) + '</svg>'
 
 
 def human(value):
@@ -60,20 +60,20 @@ def badge(value):
     return '<span class="badge ' + kind + '">' + escape(human(value)) + '</span>'
 
 
-def document(title, body, csrf="", *, active="", pairing=False):
+def document(title, body, csrf="", *, active="", pairing=False, heading=None):
     nav = ''.join('<a href="' + href + '" aria-label="' + label + '"' + (' aria-current="page"' if active == key else '') + '>' + icon(key)
                   + '<span>' + label + '</span></a>' for key, href, label in [('overview', '/', 'Overview'), ('new', '/new', 'New investigation'),
-                  ('history', '/history', 'Saved reports'), ('settings', '/settings', 'Settings'), ('diagnostics', '/diagnostics', 'Diagnostics')])
-    brand = '<a class="brand" href="' + ('/pair' if pairing else '/') + '"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>PhishKeen<small>EMAIL INVESTIGATIONS</small></span></a>'
+                  ('history', '/history', 'Saved reports'), ('url', '/url', 'URL workspace'), ('examples', '/examples', 'Examples'), ('learn', '/learn', 'Field guide'), ('settings', '/settings', 'Settings'), ('diagnostics', '/diagnostics', 'Diagnostics')])
+    brand = '<a class="brand" href="' + ('/pair' if pairing else '/') + '"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>PhishKeen<small>CLARITY BEFORE YOU CLICK</small></span></a>'
     shell = ('<aside class="pair-brand">' + brand + '<p class="pair-statement">A clearer view.<br>A more considered response.</p><p>Inspect email evidence locally.<br>Keep uncertainty in view.</p><span class="offline-label">OFFLINE BY DESIGN</span></aside>' if pairing else
              '<aside id="sidebar" class="sidebar">' + brand + '<p class="nav-label">WORKSPACE</p><nav aria-label="Main">' + nav + '</nav><div class="sidebar-bottom"><span class="offline-label">LOCAL WORKSPACE</span><p>No external enrichment</p><button class="nav-toggle secondary" aria-controls="sidebar" aria-expanded="true">' + icon('menu') + '<span>Collapse sidebar</span></button></div></aside>')
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' \
         + '<meta name="csrf" content="' + escape(csrf) + '"><title>' + escape(title) + ' · PhishKeen</title><link rel="icon" type="image/svg+xml" href="/assets/mark.svg">' \
-        + '<link rel="stylesheet" href="/assets/app.css"><script src="/assets/app.js" defer></script></head><body' + (' class="pairing"' if pairing else '') + '>' \
+        + '<link rel="stylesheet" href="/assets/app.css"><link rel="stylesheet" href="/assets/experience.css"><script src="/assets/app.js" defer></script><script src="/assets/experience.js" defer></script></head><body' + (' class="pairing"' if pairing else '') + '>' \
         + '<a class="skip-link" href="#main">Skip to content</a>' + shell + '<div class="workspace"><header class="topbar">' \
         + ('' if pairing else '<button class="nav-toggle secondary mobile-menu" aria-controls="sidebar" aria-expanded="false">' + icon('menu') + '<span>Menu</span></button>') \
         + '<span>Workspace <span aria-hidden="true">/</span> ' + escape(title) + '</span><span class="local-status">Local · Private</span></header>' \
-        + '<main id="main" tabindex="-1"><div class="page-heading"><div><p class="eyebrow">' + ('SECURE CONNECTION' if pairing else 'PHISHKEEN / ANALYST WORKSPACE') + '</p><h1>' + escape(title) + '</h1></div>' \
+        + '<main id="main" tabindex="-1"><div class="page-heading"><div><p class="eyebrow">' + ('SECURE CONNECTION' if pairing else 'YOUR LOCAL EMAIL FIELD GUIDE') + '</p><h1>' + escape(heading or title) + '</h1></div>' \
         + ('' if pairing or active == 'new' else '<a class="button" href="/new">' + icon('new') + 'New investigation</a>') + '</div>' \
         + '<p id="feedback" role="status" aria-live="polite" tabindex="-1"></p>' + body \
         + '<p class="safety-note">Offline static inspection reports evidence and limitations. Absence of indicators does not establish safety. Review the selected scope and coverage in each report.</p></main>' \
@@ -185,7 +185,22 @@ class UI:
 
     def render(self, request, path):
         csrf = request.state.session["csrf"]
+        from . import experience
         if path == "/":
+            body = experience.landing() + '<section class="recent-work"><div class="section-heading"><h2>Investigations</h2><a href="/history">Saved reports →</a></div>' + listings(self.store, query=request.query_params, recent=not bool(request.query_params)) + '</section><p><a href="/activity">View investigation activity</a></p>'
+            return document('Overview', body, csrf, active='overview', heading='A clearer head. A better next step.')
+        if path == '/url':
+            return document('URL workspace', experience.url_workspace(), csrf, active='url', heading='Before you follow that link.')
+        if path == '/examples':
+            body = '<p class="lead">Learn the shape of a suspicious request, without using your own data.</p><p class="demo-label">FIXED SYNTHETIC EXAMPLES · NEVER A RESULT FOR YOUR CONTENT</p>' + experience.example_cards()
+            return document('Examples', body, csrf, active='examples', heading='Small examples. Useful instincts.')
+        if path.startswith('/examples/'):
+            case = next((c for c in experience.EXAMPLES if path == '/examples/' + c.slug), None)
+            require(case is not None, 'NOT_FOUND')
+            return document(case.title, experience.demo_report(case), csrf, active='examples')
+        if path == '/learn':
+            return document('Field guide', experience.learn(), csrf, active='learn', heading='Build a habit of looking closer.')
+        if path == "/activity":
             rows = investigation_rows(self.store)
             states, concerns = Counter(r['status'] for r in rows), Counter(r['concern'] for r in rows)
             active = sum(n for state, n in states.items() if state not in {'completed','partial','failed','cancelled','interrupted'})
@@ -198,14 +213,7 @@ class UI:
             return document('Overview', body, csrf, active='overview')
         if path == "/history": return document("Saved reports", '<p class="lead">Return to saved evidence and immutable report snapshots.</p><section class="card">' + listings(self.store, saved_only=True, query=request.query_params) + '</section>', csrf, active='history')
         if path == "/new":
-            settings = self.store.settings()
-            enabled = settings["preserved_evidence_retention_days"] is not None
-            checkbox = (' checked' if settings["default_preserve_evidence"] else '') + ('' if enabled else ' disabled')
-            return document("New email investigation", '<p class="lead">Inspect a local email without opening its links or executing its content.</p><div class="investigation-grid"><section class="card"><form id="upload-form"><p class="eyebrow">01 / SELECT SOURCE</p><h2>Bring the original email</h2><div id="drop-zone" class="drop-zone"><span class="file-symbol" aria-hidden="true">↓</span><label>Email file (.eml)<input id="email-file" name="email" type="file" accept=".eml,message/rfc822" required aria-describedby="file-help file-selection"></label><p id="file-help">Choose a file or drop it here · One .eml · Maximum 4 MiB</p><p id="file-selection" role="status">No file selected</p></div>'
-                + '<p class="eyebrow">02 / SOURCE POLICY</p><h2>Choose what stays</h2><p>Original bytes are hashed. Temporary source is removed after report commit. Saving a report does not preserve its original email.</p>'
-                + '<label class="check"><input id="preserve" type="checkbox"' + checkbox + '>Preserve source and derived evidence under the configured policy</label>'
-                + '<p>' + ('Preservation duration: ' + escape(settings["preserved_evidence_retention_days"]) + ' days.' if enabled else 'Preservation is disabled until a duration is configured in Settings.')
-                + '</p><button type="submit">Start investigation</button></form><progress id="upload-progress" aria-label="Uploading email" hidden></progress></section><aside class="card"><p class="eyebrow">WHAT TO EXPECT</p><h2>Evidence, with context</h2><ol class="steps"><li><strong>Verify input</strong><p>Record byte identity and parse bounded MIME structure.</p></li><li><strong>Inspect signals</strong><p>Inspect declared text, sender headers, selected attachment bytes and PNG/JPEG QR images.</p></li><li><strong>Review assessment</strong><p>Concern and completeness are reported separately, with evidence links and limitations.</p></li></ol><p>No URL visits, remote resources, attachment execution or sender-authentication verification.</p></aside></div>', csrf, active='new')
+            return document("New email investigation", experience.email_form(self.store.settings()), csrf, active='new', heading='Let’s look at the original.')
         if path == "/settings":
             value = self.store.settings()
             body = '<section class="card"><form id="settings-form" data-revision="' + str(value["revision"]) + '"><label>Saved report retention (days)<input name="saved" type="number" min="1" max="3650" value="' + str(value["saved_report_retention_days"]) + '" required></label>'
