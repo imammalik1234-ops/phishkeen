@@ -19,6 +19,10 @@ from phishkeen_runtime.worker import serve
 class SessionTests(unittest.TestCase):
     def test_real_socket_worker_parser_and_durable_snapshot(self):
         cases = ((b"From: Alice <alice@example.test>\r\nSubject: inert fixture\r\n\r\nhello", "completed", None),
+                 (b'From: "ceo@trusted.example" <sender@other.example>\r\nReply-To: reply@third.example\r\n'
+                  b'Subject: Synthetic deceptive link\r\nContent-Type: text/html; charset=utf-8\r\n\r\n'
+                  b'<script>window.__pk_xss=1</script><a href="https://bank.example.attacker.test/login">https://bank.example/</a>'
+                  b'<img src="https://remote.invalid/pixel">', "completed", None),
                  (b"Subject: inert fixture\r\n\r\nhello", "partial", "sender_header_missing_or_ambiguous"),
                  (b"From: alice@example.test\r\nContent-Type: multipart/mixed; boundary=missing\r\n\r\nhello", "partial", "mime_inventory_incomplete"),
                  (b'From: alice@example.test\r\nContent-Type: text/html; charset=utf-8\r\n\r\n<a href="http://evil.example/">https://bank.example/</a>', "completed", None))
@@ -50,7 +54,9 @@ class SessionTests(unittest.TestCase):
                                 for key, value in result._descriptor_bytes.items():
                                     store.put(key, [value])
                                 return store.commit_report(inv["current_run_id"], report)
-                            with ThreadPoolExecutor(max_workers=1) as pool:
+                            # Close the peer before joining on an assertion/IPC
+                            # failure, so a blocked worker cannot hang the suite.
+                            with ThreadPoolExecutor(max_workers=1) as pool, right:
                                 worker = pool.submit(serve, right, provision)
                                 report = session.run([raw], assigned=assigned, commit=commit)
                                 worker.result(timeout=10)
@@ -63,9 +69,12 @@ class SessionTests(unittest.TestCase):
                                 self.assertIn(gap, {c["reason_code"] for c in report["coverage"]})
                             else:
                                 self.assertTrue(all(c["outcome"] == "completed" for c in report["coverage"]))
-                            if b"evil.example" in raw:
+                            if b"evil.example" in raw or b"bank.example.attacker.test" in raw:
                                 self.assertIn("url.display_mismatch", {f["rule_id"] for f in report["findings"]})
                                 self.assertEqual(report["assessment"]["concern"], "elevated")
+                                if b"bank.example.attacker.test" in raw:
+                                    self.assertTrue({'identity.display_address', 'identity.reply_domain'}
+                                                    <= {f['rule_id'] for f in report['findings']})
                             elif gap:
                                 self.assertEqual(report["assessment"]["concern"], "undetermined")
                             else:

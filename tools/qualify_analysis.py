@@ -1,6 +1,7 @@
 """Actual-container static-engine, evidence, persistence and repeat-run qualification."""
 import argparse
 import hashlib
+from http.client import HTTPConnection
 import json
 from pathlib import Path
 import statistics
@@ -10,7 +11,7 @@ from analysis_fixtures import cases
 from phishkeen import docker, record
 from phishkeen_contracts.validation import require, validate_report
 from qualify_faults import Driver
-from qualify_runtime import api
+from qualify_runtime import api, ORIGIN
 
 REPORT = None
 ROWS = []
@@ -53,22 +54,50 @@ def main():
                "seconds": round(time.monotonic() - started, 3), "evidence_views": True}
         rows.append(row)
         print("Verified: " + name + " (" + str(row["seconds"]) + " seconds)", flush=True)
-    # Ordinary startup/dispatch is repeated on fresh disposable workers.
-    samples = []
-    raw = cases()["benign"][0]
+    # Repeat the previously intermittent fixture on fresh disposable workers.
+    samples, response_samples = [], []
+    raw = cases()["suspicious"][0]
     for _ in range(3):
         started = time.monotonic()
         inv = driver.create()
         queued = api(driver.client, "PUT", "/api/v1/investigations/" + inv["id"] + "/input", raw, raw=True)
-        driver.wait(queued["id"], {"completed"})
+        deadline = time.monotonic() + 45
+        while True:
+            probe_started = time.monotonic()
+            response = driver.client.get('/session')
+            response_samples.append(time.monotonic() - probe_started)
+            require(response.status_code == 200, 'RESPONSIVE_AUTHENTICATED_SESSION')
+            current = api(driver.client, 'GET', '/api/v1/runs/' + queued['id'])
+            if current['state'] == 'completed': break
+            require(current['state'] not in {'partial','failed','cancelled','interrupted'}, 'REPEATED_SUSPICIOUS_COMPLETION')
+            require(time.monotonic() < deadline, 'REPEATED_DISPATCH_DEADLINE')
+            time.sleep(0.25)
         samples.append(round(time.monotonic() - started, 3))
+    require(max(response_samples) < 5, 'APPLICATION_RESPONSIVENESS')
+    oversized = driver.create()
+    # Ingress must reject an oversized declaration before receiving any bytes.
+    connection = HTTPConnection(ORIGIN.removeprefix('http://'), timeout=5)
+    try:
+        connection.putrequest('PUT', '/api/v1/investigations/' + oversized['id'] + '/input')
+        connection.putheader('Content-Length', '4194305')
+        connection.putheader('Content-Type', 'application/octet-stream')
+        connection.endheaders()
+        response = connection.getresponse()
+        require(response.status == 413, 'OVERSIZED_INPUT_REJECTION')
+        response.read()
+    finally:
+        connection.close()
+    driver.cancel(oversized['current_run_id'])
     deadline = time.monotonic() + 10
     while docker("ps", "-aq", "--filter", "label=phishkeen.instance=" + record()["instance"], "--filter", "label=phishkeen.role=worker"):
         require(time.monotonic() < deadline, "WORKER_CLEANUP")
         time.sleep(0.1)
     output = {"all_passed": True, "fixture_only": True, "image": record()["image"], "cases": rows,
               "repeated_dispatch_seconds": samples, "median_seconds": statistics.median(samples),
-              "maximum_seconds": max(samples), "worker_removed": True, "limits_unchanged": True}
+              "maximum_seconds": max(samples), "repeated_fixture": "suspicious",
+              "responsive_session_probes": len(response_samples),
+              "maximum_session_response_seconds": round(max(response_samples), 4),
+              "oversized_input_rejected": True, "worker_removed": True, "limits_unchanged": True}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     with args.report.open("x") as stream:
         json.dump(output, stream, indent=2)

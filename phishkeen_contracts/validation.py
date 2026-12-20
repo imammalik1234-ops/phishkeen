@@ -111,9 +111,39 @@ def validator(name):
     return Draft202012Validator(schema, format_checker=FORMATS)
 
 
+@lru_cache(maxsize=1)
+def worker_validators():
+    """Index disjoint v1 message branches without weakening their schemas.
+
+    Every alternative requires its own unique string type constant. Therefore
+    only that branch can match; validating all 21 alternatives for every ACK
+    wastes the same absolute budget used by analysis and result transfer.
+    Fail closed if a future schema no longer has this discriminator property.
+    """
+    definition = BUNDLE["$defs"]["WorkerMessage"]
+    require(set(definition) == {"oneOf"}, "WORKER_SCHEMA_DISCRIMINATOR")
+    result = {}
+    for index, branch in enumerate(definition["oneOf"]):
+        discriminator = branch.get("properties", {}).get("type", {})
+        kind = discriminator.get("const")
+        require(branch.get("type") == "object" and "type" in branch.get("required", [])
+                and set(discriminator) == {"const"} and isinstance(kind, str)
+                and kind not in result, "WORKER_SCHEMA_DISCRIMINATOR")
+        schema = {"$schema": BUNDLE["$schema"], "$defs": BUNDLE["$defs"],
+                  "$ref": "#/$defs/WorkerMessage/oneOf/" + str(index)}
+        result[kind] = Draft202012Validator(schema, format_checker=FORMATS)
+    require(bool(result), "WORKER_SCHEMA_DISCRIMINATOR")
+    return result
+
+
 def validate(name, value):
     bounds(value, collection_limit=256 if name == "WorkerMessage" else 1024)
-    error = next(validator(name).iter_errors(value), None)
+    selected = validator(name)
+    if name == "WorkerMessage":
+        kind = value.get("type") if isinstance(value, dict) else None
+        require(isinstance(kind, str) and kind in worker_validators(), "SCHEMA_INVALID")
+        selected = worker_validators()[kind]
+    error = next(selected.iter_errors(value), None)
     if error:
         raise ContractError("SCHEMA_INVALID", error.absolute_path)
     return value
