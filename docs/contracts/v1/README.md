@@ -1,9 +1,7 @@
 # Contracts v1.0.0
 
-**Status:** tested Day 2 baseline for implementation; runtime deployment and
-operational-limit qualification remain provisional. MUST/MUST NOT denote
-normative invariants. Examples and synthetic fixture manifests are not deployed
-capabilities or qualification evidence.
+MUST/MUST NOT denote normative invariants. Examples and synthetic fixture
+manifests define schema behavior and are not independently qualified evidence.
 
 ## Sources of truth
 
@@ -70,25 +68,13 @@ backup digest excludes only `manifest_sha256`. HMAC domain separation is in ipc.
 
 ## Implementation and execution
 
-```powershell
-wsl.exe -d Ubuntu -- python3 -B /mnt/c/Users/imamm/Documents/GitHub/PhishKeen/tools/check_contracts.py
+The versioned documents define structural contracts; runtime invariants are also
+enforced in `phishkeen_contracts` and the application/worker adapters. To run the
+complete synthetic regression suite from the repository root:
+
+```sh
+.venv/app/bin/python -B tools/test_all.py
 ```
 
-The runner executes all contract tests and the 12 existing repository tests,
-records interpreter/dependency versions and exact commands under `results/`, and
-compares pre-existing files with `results/initial-state.json`. Do not recapture or
-overwrite that baseline. The dependency versions already present in WSL are
-recorded in `requirements-validation.txt`; no environment installation occurred.
-Tests never start Docker, load models, parse real email, access URLs, or implement
-HTTP/database services. Negative cases are deterministic mutations of synthetic
-fixtures in `tests/contracts/fixtures/`.
-
-## Day 3 boundary
-
-Day 3 can implement admission against these exact IDs, routes, errors and states.
-It MUST enforce actual incoming bytes before parsing, finalize and hash input
-before queueing, freeze the effective run manifest, and stop dispatch if no
-approved authenticated worker registration mechanism exists. This package does
-not implement that upload, parsing, storage, UI, or orchestration. Browser/LAN
-qualification and the lifecycle approval remain open; schema/HMAC validity cannot
-substitute for them.
+Tests use deterministic synthetic fixtures under `tests/contracts/fixtures/`.
+They do not require real email collections or external schema resolution.

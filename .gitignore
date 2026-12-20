@@ -46,3 +46,23 @@ __pycache__/
 /reports/dataset-inspection/phase1-quality-review.json
 /reports/dataset-inspection/phase1-record-qualification.json
 /reports/dataset-inspection/phase1-ingestion-summary.json
+
+# Internal working notes and qualification output are kept locally, not published.
+/reports/
+/AGENTS.md
+/BATCH*_IMPLEMENTATION_REPORT.md
+/BATCH*_SESSION_CHECKPOINT.md
+/DAY*_REPORT.md
+/docs/implementation/product-redesign/
+/docs/implementation/release-qualification.md
+/docs/implementation/batch4-requirements.md
+/docs/contracts/v1/results/
+/docs/implementation/offline-parser.md
+/docs/implementation/product-design.md
+
+# Retained legacy prototype uses local datasets and untracked model artifacts;
+# the supported application is packaged from the phishkeen_* modules.
+/main.py
+/phishing_ui.py
+/requirements.txt
+/.streamlit/

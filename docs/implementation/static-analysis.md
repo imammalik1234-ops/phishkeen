@@ -1,9 +1,7 @@
 # Offline threat-analysis implementation
 
-Batch 3 started after the owner's functional acceptance of Batch 2 on 15 December
-2026. The scope carried from the approved Batch 2 direction is advanced URL, QR,
-impersonation and attachment analysis plus runtime reliability. The
-[release ledger](release-qualification.md) retains outstanding release gates.
+The offline analysis profile combines URL, QR, identity and selected attachment
+observations while keeping analyzer coverage and limitations explicit.
 
 ## Static rule foundation
 
@@ -73,7 +71,7 @@ objects metadata-only. Historical JSON descriptor views and immutable snapshots
 remain supported; email HTML, raster decoders and extracted URLs never become
 active browser content.
 
-## Limits and release gates
+## Limits and inspection boundaries
 
 The profile retains 4 MiB input, 128 MIME parts, 512 KiB derived bytes and the
 15-second whole-run analysis budget. Static processing additionally bounds encoded
@@ -84,8 +82,3 @@ reader's work remains bounded by pixels and the external process deadline; the
 emitted-symbol cap does not interrupt an in-progress native call. Limit/unsupported
 gaps produce truthful incomplete coverage. ZIP directories are inspected without
 extracting member data; PDF active-name observations are lexical only.
-
-The preserved [15 December handoff](../../BATCH3_SESSION_CHECKPOINT.md) records the
-unfinished checkpoint and its original failure. The 16 December resume separates
-valid-From complete fixtures from missing-From partial fixtures and asserts all
-five analyzer coverage records through real sockets and durable storage.

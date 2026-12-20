@@ -1,4 +1,4 @@
-# Batch 2 persistence implementation
+# Persistence implementation
 
 `phishkeen_app.storage.Store` owns SQLite and an object directory in a private
 Linux filesystem directory. Its lifetime exclusive flock prevents concurrent

@@ -1,11 +1,9 @@
 # Application and worker integration
 
-The local implementation has component, container, native Windows Chrome and
-fault/recovery evidence. The [implementation report](../../BATCH2_IMPLEMENTATION_REPORT.md)
-records historical Batch 2 evidence. The [Batch 3 report](../../BATCH3_IMPLEMENTATION_REPORT.md)
-and [static-analysis specification](static-analysis.md) describe the current
-engine profile and image-specific qualification. Component tests alone do
-not establish container isolation, browser qualification or release readiness.
+The implementation separates browser guards, upload/orchestration services,
+worker IPC, report storage and the trusted host lifecycle controller. Component
+tests cover protocol and state invariants; local qualification tools verify
+container and browser behavior separately.
 
 The FastAPI factory is `phishkeen_app.application.create_app`. HTTP handlers,
 browser guards, upload/orchestration services, reports, storage and escaped views
@@ -98,8 +96,6 @@ remove host/kernel/supply-chain risks. The watchdog enforces finite lifetimes;
 restart reconciles only this installation's explicitly labelled worker containers.
 
 Component tests exercise the actual Unix socket framing, authenticated complete
-worker/parser/object/SQLite workflow and application HTTP/browser guards. Docker
-runtime qualification, integrated ingress workflow and automated browser tests
-are recorded separately under `reports/batch2/` and `reports/batch3/`.
-Batch 2 manual pairing acceptance is complete. Batch 3 manual acceptance and the
-remaining [release gates](release-qualification.md) are tracked separately.
+worker/parser/object/SQLite workflow and application HTTP/browser guards. The
+README summarizes local runtime and browser qualification. It does not certify
+remote hosting or multi-user deployment.
