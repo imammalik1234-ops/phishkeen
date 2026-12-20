@@ -1,0 +1,78 @@
+{
+  "image": "sha256:9ec7a21da366d2a778ffd0a75a2d8b13ebd1f0083363d57c755a9699c12f62bd",
+  "python_host": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "app_controls": {
+    "uid": 10001,
+    "network": {
+      "ipv4_tcp": 1,
+      "ipv4_udp": 1,
+      "ipv6_tcp": 1,
+      "ipv6_udp": 1
+    },
+    "unix_socket": true,
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "docker_socket_present": false,
+    "state_present": true,
+    "http_present": true,
+    "control_present": true,
+    "cgroups": {
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "pids.max": "32",
+      "cpu.max": "50000 100000",
+      "io.max": "unavailable"
+    },
+    "root_write": 30
+  },
+  "worker_controls": {
+    "uid": 10002,
+    "network": {
+      "ipv4_tcp": 1,
+      "ipv4_udp": 1,
+      "ipv6_tcp": 1,
+      "ipv6_udp": 1
+    },
+    "unix_socket": true,
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "docker_socket_present": false,
+    "state_present": false,
+    "http_present": false,
+    "control_present": false,
+    "cgroups": {
+      "memory.max": "536870912",
+      "memory.swap.max": "0",
+      "pids.max": "32",
+      "cpu.max": "50000 100000",
+      "io.max": "unavailable"
+    },
+    "root_write": 30
+  },
+  "loopback_publication": true,
+  "complete_workflow_seconds": 7.26,
+  "partial_workflow_seconds": 7.141,
+  "snapshot_sha256": "ce91a7263243bf7ad8d0c574efd8264c43644f9e1f70830075541f92d33a3ca0",
+  "run_id": "run_96636128-e5cf-43bf-bbde-bcba53342082",
+  "investigation_id": "inv_606e7763-f2f5-4743-abfc-4c95b32998ef",
+  "save_receipt": {
+    "snapshot_id": "snap_7e8d7ac3-e068-4509-9ff0-81df2437b784",
+    "saved_at": "2026-12-20T06:18:59.091020Z",
+    "expires_at": "2027-01-19T06:18:59.091058Z"
+  },
+  "part_count": 9,
+  "worker_removed": true,
+  "temporary_input_removed": true,
+  "sqlite_integrity": "ok",
+  "email_content_inert": true,
+  "browser_automation": null,
+  "saved_report_after_restart": false,
+  "cleanup_convergence": {
+    "first_probe_temporary_available": 1,
+    "probes": 2,
+    "settled_seconds": 1.714,
+    "deadline_seconds": 10
+  }
+}

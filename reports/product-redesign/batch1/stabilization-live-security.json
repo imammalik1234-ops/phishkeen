@@ -1,0 +1,20 @@
+{
+  "reference": {
+    "wall_seconds": 0.6825597129991365,
+    "cpu_seconds": 0.33257306100000006
+  },
+  "discriminated": {
+    "wall_seconds": 0.0915114760009601,
+    "cpu_seconds": 0.040403838000000025
+  },
+  "cpu_ratio": 0.12148860728079242,
+  "iterations": 100,
+  "all_passed": true,
+  "image": "sha256:9ec7a21da366d2a778ffd0a75a2d8b13ebd1f0083363d57c755a9699c12f62bd",
+  "fixture_only": true,
+  "network": "none",
+  "persistent_mounts": false,
+  "cpus": 0.5,
+  "memory_bytes": 536870912,
+  "pids": 32
+}
